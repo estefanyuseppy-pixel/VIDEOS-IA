@@ -8,7 +8,7 @@ Las personas generadas con IA no deben parecerse a las personas reales: son recr
 Orden sugerido para publicar: Video 3 (lun) → Video 2 (mié) → Video 1 (dom 21 o lun 22, antes del aniversario del 24).
 
 ---------------------------------------------------------------
-## VIDEO 1 — "Cayó 3 kilómetros… y sobrevivió" (≈50 s)
+## VIDEO 1 — "Cayó 3 kilómetros… y sobrevivió" (≈55 s)
 Texto en pantalla (0-2 s): CAYÓ DEL CIELO… Y SOBREVIVIÓ
 
 ### Guion 1
