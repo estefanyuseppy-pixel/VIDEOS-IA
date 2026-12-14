@@ -1,0 +1,138 @@
+{
+ "titulo": "Cachalote vs calamar colosal (versión alternativa)",
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "paleta": {
+  "fondo": [
+   "#08121f",
+   "#000000"
+  ],
+  "fondo2": [
+   "#3a0a0a",
+   "#0a0000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#cfcfcf",
+  "bacteria": "#ffe14d",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "cachalote": "dato",
+  "calamar": "rojo",
+  "colosal": "rojo",
+  "gana": "dato"
+ },
+ "audio": {
+  "bpm": 128,
+  "tono": -3,
+  "vol_musica": 0.65,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Cachalote contra calamar colosal. ¿Quién gana?",
+  "En esta esquina: el cachalote. Pesa más de 40 toneladas y baja a más de mil metros.",
+  "Su arma: un sonar. Sus clics están entre los sonidos más fuertes del reino animal.",
+  "En la otra esquina: el calamar colosal. Casi 500 kilos y ojos más grandes que tu cabeza.",
+  "Su arma: ganchos que giran en sus tentáculos.",
+  "Y los científicos creen que esos ojos gigantes le sirven para ver venir al cachalote.",
+  "¿El resultado? Hay cachalotes con cicatrices de ganchos en la piel…",
+  "pero los restos del calamar aparecen dentro de su estómago.",
+  "Gana el cachalote. Pero no sin pelear.",
+  "¿Qué otra pelea quieres ver? Escríbela."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "vs"
+  },
+  {
+   "frases": [
+    1,
+    2
+   ],
+   "tipo": "ficha",
+   "quien": "cachalote",
+   "paso": 2.4,
+   "datos": [
+    [
+     "PESO",
+     "+40 toneladas"
+    ],
+    [
+     "PROFUNDIDAD",
+     "+1.000 m"
+    ],
+    [
+     "ARMA",
+     "sonar"
+    ]
+   ]
+  },
+  {
+   "frases": [
+    3,
+    4
+   ],
+   "tipo": "ficha",
+   "quien": "calamar",
+   "paso": 1.6,
+   "datos": [
+    [
+     "PESO",
+     "≈ 500 kg"
+    ],
+    [
+     "OJOS",
+     "≈ 27 cm"
+    ],
+    [
+     "ARMA",
+     "ganchos"
+    ]
+   ]
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ojo"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cazador"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "estomago",
+   "texto": "RESTOS EN SU ESTÓMAGO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cazador",
+   "etiqueta": "GANA: EL CACHALOTE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿OTRA PELEA?",
+   "personaje": "calamar"
+  }
+ ]
+}

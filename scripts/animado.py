@@ -363,7 +363,10 @@ def esc_globo(d, t, dur, P, a):
 
 def esc_cta(d, t, dur, P, a):
     burbuja(d, W / 2, 1050, pop(t, 0.1), a["texto"])
-    bacteria(d, W / 2 + 230, 1380, 1.1 * pop(t, 0.4), t, P["bacteria"], boca=True)
+    if a.get("personaje") == "calamar":
+        calamar(d, W / 2 + 250, 1250, 0.45 * pop(t, 0.4), t)
+    else:
+        bacteria(d, W / 2 + 230, 1380, 1.1 * pop(t, 0.4), t, P["bacteria"], boca=True)
 
 
 def esc_numero(d, t, dur, P, a):
@@ -539,6 +542,221 @@ def esc_lista(d, t, dur, P, a):
         cx, cy, r = W / 2, 640, 70
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=hx("#ffffff"), width=8)
         d.pieslice([cx - r + 12, cy - r + 12, cx + r - 12, cy + r - 12], -90, -90 + 360 * k, fill=hx(P["rojo"]))
+
+
+# ---------------------------------------------------------------- escenas: océano profundo
+def particulas(d, t, n=60, color="#9fc3ff"):
+    rnd = random.Random(21)
+    for _ in range(n):
+        x = (rnd.uniform(0, W) + t * rnd.uniform(-8, 8)) % W
+        y = (rnd.uniform(0, H) - t * rnd.uniform(10, 40)) % H
+        r = rnd.uniform(2, 6)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx(color, int(rnd.uniform(40, 140))))
+
+
+def calamar(d, cx, cy, s, t, color="#e8463a", ojo=1.0):
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    for i in range(10):  # brazos y tentáculos (abajo)
+        largo = (520 if i in (4, 5) else 330) * s
+        x0 = cx + (i - 4.5) * 16 * s
+        pts = []
+        for k in range(13):
+            f = k / 12
+            pts.append((x0 + (i - 4.5) * 14 * s * f + math.sin(t * 3 + i + f * 5) * 26 * s * f,
+                        cy + 120 * s + largo * f))
+        d.line(pts, fill=hx(color), width=max(3, int((22 - 10 * (i in (4, 5))) * s)), joint="curve")
+    d.ellipse([cx - 95 * s, cy - 420 * s, cx + 95 * s, cy + 40 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    d.polygon([(cx - 90 * s, cy - 330 * s), (cx - 190 * s, cy - 300 * s), (cx - 60 * s, cy - 420 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(cx + 90 * s, cy - 330 * s), (cx + 190 * s, cy - 300 * s), (cx + 60 * s, cy - 420 * s)], fill=hx(color), outline=hx("#111111"))
+    d.ellipse([cx - 110 * s, cy - 30 * s, cx + 110 * s, cy + 150 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    rnd = random.Random(1)
+    for _ in range(18):
+        x, y = cx + rnd.uniform(-70, 70) * s, cy + rnd.uniform(-380, 20) * s
+        d.ellipse([x - 7 * s, y - 7 * s, x + 7 * s, y + 7 * s], fill=hx("#ffffff", 90))
+    r = 52 * s * ojo
+    ex, ey = cx + 30 * s, cy + 60 * s
+    d.ellipse([ex - r, ey - r, ex + r, ey + r], fill=hx("#f4f1e6"), outline=hx("#111111"), width=lw)
+    d.ellipse([ex - r * 0.65, ey - r * 0.65, ex + r * 0.65, ey + r * 0.65], fill=hx("#d69a2d"))
+    d.ellipse([ex - r * 0.32, ey - r * 0.32, ex + r * 0.32, ey + r * 0.32], fill=hx("#111111"))
+
+
+def cachalote(d, cx, cy, s, t, mira=1, color="#4a5f9e"):
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 2.5) * 20 * s
+    cabeza = [(cx + m * 330 * s, cy - 120 * s), (cx + m * 360 * s, cy + 90 * s), (cx - m * 40 * s, cy + 120 * s),
+              (cx - m * 60 * s, cy - 130 * s)]
+    cuerpo = [(cx - m * 60 * s, cy - 130 * s), (cx - m * 40 * s, cy + 120 * s), (cx - m * 380 * s, cy + 40 * s + ond),
+              (cx - m * 400 * s, cy - 10 * s + ond)]
+    cola = [(cx - m * 390 * s, cy + 15 * s + ond), (cx - m * 520 * s, cy - 80 * s + ond * 2), (cx - m * 470 * s, cy + 20 * s + ond),
+            (cx - m * 520 * s, cy + 110 * s + ond * 2)]
+    for pol in (cuerpo, cola, cabeza):
+        d.polygon(pol, fill=hx(color), outline=hx("#111111"))
+    d.line([(cx + m * 40 * s, cy + 100 * s), (cx + m * 300 * s, cy + 92 * s)], fill=hx("#20294a"), width=max(2, int(8 * s)))
+    ex, ey = cx + m * 40 * s, cy + 40 * s
+    d.ellipse([ex - 12 * s, ey - 12 * s, ex + 12 * s, ey + 12 * s], fill=hx("#ffffff"), outline=hx("#111111"))
+    d.ellipse([ex - 5 * s, ey - 5 * s, ex + 5 * s, ey + 5 * s], fill=hx("#111111"))
+    rnd = random.Random(6)
+    for _ in range(8):  # cicatrices
+        x = cx + m * rnd.uniform(0, 300) * s
+        y = cy + rnd.uniform(-90, 60) * s
+        d.arc([x - 22 * s, y - 22 * s, x + 22 * s, y + 22 * s], 0, 300, fill=hx("#c9d1ea"), width=max(1, int(4 * s)))
+
+
+def medidor(d, prof):
+    d.rounded_rectangle([60, 1650, 400, 1760], 18, fill=hx("#000000", 150), outline=hx("#9fc3ff"), width=3)
+    d.text((80, 1668), "PROFUNDIDAD", font=fuente(22, True), fill=hx("#9fc3ff"))
+    d.text((80, 1700), f"{int(prof):,} m".replace(",", "."), font=fuente(46), fill=hx("#ffffff"))
+
+
+def esc_abismo(d, t, dur, P, a):
+    particulas(d, t)
+    prof = lerp(a.get("desde", 0), a.get("hasta", 2000), ease_out(t / max(dur, 0.1)))
+    medidor(d, prof)
+    if a.get("silueta"):
+        al = int(90 * clamp((t - 0.8) / 1.5))
+        rr = 300 + 20 * math.sin(t * 2)
+        d.ellipse([W / 2 - rr, 1100 - rr * 1.6, W / 2 + rr, 1100 + rr * 1.6], fill=hx("#000000", al))
+        ex = W / 2 + 40
+        d.ellipse([ex - 40, 1180 - 40, ex + 40, 1180 + 40], fill=hx("#d69a2d", min(255, al * 3)))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 620, a["etiqueta"], pop(t, 0.3), tam=44)
+
+
+def esc_calamar(d, t, dur, P, a):
+    particulas(d, t, 40)
+    calamar(d, W / 2, 1020 + math.sin(t * 1.5) * 20, a.get("s", 1.0) * pop(t, 0.05, 0.6), t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1720, a["etiqueta"], pop(t, 0.6), sub=a.get("sub"), tam=46)
+    if a.get("medida"):
+        k = ease_out((t - 0.5) / 1.0)
+        x = 170
+        d.line([(x, 560), (x, 560 + 1100 * k)], fill=hx(P["dato"]), width=6)
+        for y in (560, 560 + 1100 * k):
+            d.line([(x - 24, y), (x + 24, y)], fill=hx(P["dato"]), width=6)
+        if k > 0.95:
+            texto_centrado(d, x + 10, 1120, a["medida"], 54, P["dato"], borde=6, color_borde="#111111")
+
+
+def esc_estomago(d, t, dur, P, a):
+    particulas(d, t, 30)
+    cachalote(d, W / 2 + 40, 1050, 0.9 * pop(t, 0.05, 0.5), t, mira=-1)
+    r = 160 * pop(t, 0.7, 0.4)
+    if r > 3:  # lupa sobre el estómago
+        cx, cy = W / 2 + 110, 1080
+        r = r * 0.8
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#3a1c22"), outline=hx(P["dato"]), width=8)
+        for i in range(2):
+            pts = [(cx - r * 0.6 + k * r * 0.12, cy - 30 + i * 60 + math.sin(t * 3 + k) * 12) for k in range(11)]
+            d.line(pts, fill=hx("#e8463a"), width=max(3, int(r / 10)), joint="curve")
+    etiqueta(d, W / 2, 1600, a.get("texto", "1925 · DENTRO DE UN CACHALOTE"), pop(t, 1.0), tam=40)
+
+
+def esc_ojo(d, t, dur, P, a):
+    k = pop(t, 0.1, 0.5)
+    r = 270 * k
+    cx, cy = W / 2 - 170, 1150
+    if r > 3:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#f4f1e6"), outline=hx("#111111"), width=8)
+        d.ellipse([cx - r * 0.65, cy - r * 0.65, cx + r * 0.65, cy + r * 0.65], fill=hx("#d69a2d"))
+        d.ellipse([cx - r * 0.3, cy - r * 0.3, cx + r * 0.3, cy + r * 0.3], fill=hx("#111111"))
+    s = pop(t, 0.8, 0.4)
+    if s > 0.02:  # cabeza humana a escala (~20 cm de alto vs 27 cm)
+        hx_, hy = W / 2 + 290, 1150
+        hr = 200 * s
+        d.ellipse([hx_ - hr * 0.75, hy - hr, hx_ + hr * 0.75, hy + hr], fill=hx("#e9b88a"), outline=hx("#111111"), width=6)
+        for ex in (-0.3, 0.3):
+            d.ellipse([hx_ + ex * hr - 12, hy - hr * 0.15 - 12, hx_ + ex * hr + 12, hy - hr * 0.15 + 12], fill=hx("#111111"))
+        d.arc([hx_ - hr * 0.3, hy + hr * 0.1, hx_ + hr * 0.3, hy + hr * 0.5], 20, 160, fill=hx("#111111"), width=6)
+        texto_centrado(d, hx_, hy + hr + 70, "TU CABEZA", 40, "#ffffff", media=True)
+    texto_centrado(d, cx, cy + 340, "27 cm", 70 * max(k, 0.01), P["dato"], borde=6, color_borde="#111111")
+
+
+def esc_ganchos(d, t, dur, P, a):
+    particulas(d, t, 30)
+    pts = [(80 + k * 90, 1150 + math.sin(t * 2 + k * 0.6) * 60) for k in range(12)]
+    d.line(pts, fill=hx("#e8463a"), width=70, joint="curve")
+    for i, (x, y) in enumerate(pts[2:11]):
+        s = pop(t, 0.3 + i * 0.12, 0.3)
+        if s <= 0.02:
+            continue
+        ang = t * 4 + i
+        r = 34 * s
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#f2d7c4"), outline=hx("#111111"), width=4)
+        x2, y2 = x + math.cos(ang) * r * 1.5, y + math.sin(ang) * r * 1.5
+        d.line([(x, y), (x2, y2)], fill=hx("#111111"), width=8)
+        d.arc([x2 - 16 * s, y2 - 16 * s, x2 + 16 * s, y2 + 16 * s], math.degrees(ang), math.degrees(ang) + 200, fill=hx("#111111"), width=7)
+    etiqueta(d, W / 2, 760, a.get("texto", "GANCHOS QUE GIRAN"), pop(t, 0.2), fondo_c=P["dato"], tam=46)
+
+
+def esc_cazador(d, t, dur, P, a):
+    particulas(d, t)
+    x = lerp(W + 500, W / 2 + 60, ease_out(t / max(dur * 0.8, 0.5)))
+    cachalote(d, x, 950, 0.8, t, mira=-1)
+    calamar(d, lerp(W / 2 - 200, 180, ease_out((t - 0.5) / max(dur, 0.5))), 1350, 0.55, t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 620, a["etiqueta"], pop(t, 0.3), tam=44)
+
+
+def esc_rov(d, t, dur, P, a):
+    particulas(d, t, 50)
+    x, y = W / 2 - 200 + math.sin(t) * 30, 820
+    d.polygon([(x + 120, y + 20), (W + 100, y - 200), (W + 100, y + 520)], fill=hx("#fff4b8", 50))
+    d.rounded_rectangle([x - 160, y - 100, x + 120, y + 100], 20, fill=hx("#ffd23f"), outline=hx("#111111"), width=6)
+    d.rectangle([x - 140, y + 100, x + 100, y + 130], fill=hx("#666666"), outline=hx("#111111"), width=4)
+    d.ellipse([x + 80, y - 30, x + 150, y + 40], fill=hx("#fffbe0"), outline=hx("#111111"), width=5)
+    for px in (x - 120, x + 60):
+        d.rectangle([px, y - 140, px + 40, y - 100], fill=hx("#444444"), outline=hx("#111111"), width=3)
+    calamar(d, W / 2 + 320, 1020 + math.sin(t * 2) * 20, 0.38 * pop(t, 0.8, 0.5), t)
+    if t > 0.4 and int(t * 2) % 2 == 0:
+        d.ellipse([60, 560, 100, 600], fill=hx("#ff3030"))
+        d.text((120, 580), "REC", font=fuente(40), fill=hx("#ffffff"), anchor="lm")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1600, a["etiqueta"], pop(t, 0.5), sub=a.get("sub"), tam=46)
+
+
+def esc_peso(d, t, dur, P, a):
+    particulas(d, t, 20)
+    cx, cy = W / 2, 1250
+    d.polygon([(cx - 60, cy + 380), (cx + 60, cy + 380), (cx, cy)], fill=hx("#bfbfbf"), outline=hx("#111111"))
+    incl = math.sin(t * 3) * 0.05 * max(0, 1 - t / 2)
+    x1, y1 = cx - 340, cy - math.sin(incl) * 340
+    x2, y2 = cx + 340, cy + math.sin(incl) * 340
+    d.line([(x1, y1), (x2, y2)], fill=hx("#d9d9d9"), width=16)
+    for x, y in ((x1, y1), (x2, y2)):
+        d.chord([x - 150, y + 60, x + 150, y + 170], 0, 180, fill=hx("#9a9a9a"), outline=hx("#111111"))
+        d.line([(x, y), (x - 130, y + 115)], fill=hx("#9a9a9a"), width=4)
+        d.line([(x, y), (x + 130, y + 115)], fill=hx("#9a9a9a"), width=4)
+    calamar(d, x1, y1 - 230, 0.42 * pop(t, 0.1), t)
+    etiqueta(d, x2, y2 - 10, a.get("derecha", "CABALLO"), pop(t, 0.5), tam=44, sub=a.get("sub_der"))
+    texto_centrado(d, cx, 700, a.get("grande", "495 kg"), 150 * max(pop(t, 0.2), 0.01), P["dato"], borde=10, color_borde="#111111")
+
+
+def esc_vs(d, t, dur, P, a):
+    particulas(d, t, 30)
+    s1, s2 = pop(t, 0.05, 0.4), pop(t, 0.35, 0.4)
+    cachalote(d, lerp(-300, 330, ease_out(t / 0.6)), 900, 0.6 * max(s1, 0.01), t, mira=1)
+    calamar(d, lerp(W + 300, W - 280, ease_out((t - 0.3) / 0.6)), 1150, 0.45 * max(s2, 0.01), t)
+    texto_centrado(d, W / 2, 1450, "VS", 260 * max(pop(t, 0.7, 0.3), 0.01), P["rojo"], borde=14, color_borde="#111111")
+
+
+def esc_ficha(d, t, dur, P, a):
+    particulas(d, t, 30)
+    if a["quien"] == "cachalote":
+        cachalote(d, W / 2 + 80, 820, 0.75 * pop(t, 0.05), t, mira=-1)
+    else:
+        calamar(d, W / 2, 800, 0.5 * pop(t, 0.05), t)
+    d.rounded_rectangle([110, 1180, W - 110, 1180 + 110 * len(a["datos"]) + 40], 30, fill=hx("#000000", 150), outline=hx(P["dato"]), width=4)
+    for i, (k, v) in enumerate(a["datos"]):
+        s = pop(t, 0.4 + i * a.get("paso", 0.9), 0.3)
+        if s <= 0.02:
+            continue
+        y = 1250 + i * 110
+        d.text((160, y), k, font=fuente(38, True), fill=hx("#9fc3ff"), anchor="lm")
+        d.text((W - 160, y), v, font=fuente(48 * max(s, 0.3)), fill=hx(P["dato"]), anchor="rm")
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

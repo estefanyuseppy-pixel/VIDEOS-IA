@@ -1,0 +1,42 @@
+{
+  "titulo": "El calamar colosal (réplica mejorada)",
+  "referencia": "Tema de @dateunshortxtra (calamar del fondo del mar). Guion, comparaciones, voz, gráficos y música originales.",
+  "voz": "es-MX-JorgeNeural",
+  "velocidad": "+6%",
+  "gancho": "100 AÑOS SIN VERLO VIVO",
+  "gancho_dur": 2.4,
+  "aviso_ia": "Voz y animación hechas con IA",
+  "estilo_sub": "arriba",
+  "palabras_sub": 4,
+  "portada_t": 1.5,
+  "paleta": {"fondo": ["#0b1a3a", "#02040c"], "fondo2": ["#123a7a", "#061633"],
+             "texto": "#ffffff", "dato": "#c8f53b", "rojo": "#ff4a3d", "gris": "#9aa3c0",
+             "bacteria": "#7ed957", "plastico": "#5aa9ff"},
+  "resaltar": {"colosal": "rojo", "cachalote": "rojo", "ganchos": "rojo", "vivo": "dato", "antártida": "dato"},
+  "audio": {"bpm": 84, "tono": -5, "vol_musica": 0.55, "vol_fx": 0.45},
+  "guion": [
+    "Durante 100 años, nadie había visto vivo al calamar más pesado del planeta.",
+    "Lo descubrieron en 1925… dentro del estómago de un cachalote.",
+    "Solo encontraron pedazos de sus brazos. Pero eso bastó para saber que era enorme.",
+    "Se llama calamar colosal y vive en las aguas heladas alrededor de la Antártida.",
+    "Un adulto puede pesar casi 500 kilos: más o menos lo mismo que un caballo.",
+    "Y sus ojos miden unos 27 centímetros: más grandes que tu cabeza.",
+    "Son los ojos más grandes de todo el reino animal.",
+    "En sus tentáculos no tiene solo ventosas: tiene ganchos que giran.",
+    "Su gran enemigo es el cachalote, que baja a cazarlo en la oscuridad total.",
+    "Y en 2025, por fin, un robot submarino lo grabó vivo por primera vez.",
+    "Era una cría de apenas 30 centímetros.",
+    "¿Te atreverías a bajar a buscar a un adulto? Te leo."
+  ],
+  "escenas": [
+    {"frases": [0], "tipo": "abismo", "desde": 0, "hasta": 600, "silueta": true},
+    {"frases": [1, 2], "tipo": "estomago", "texto": "1925 · DENTRO DE UN CACHALOTE"},
+    {"frases": [3], "tipo": "calamar", "etiqueta": "CALAMAR COLOSAL", "sub": "océano Antártico", "s": 1.0},
+    {"frases": [4], "tipo": "peso", "grande": "≈ 500 kg", "derecha": "CABALLO", "sub_der": "≈ 500 kg"},
+    {"frases": [5, 6], "tipo": "ojo"},
+    {"frases": [7], "tipo": "ganchos", "texto": "GANCHOS QUE GIRAN"},
+    {"frases": [8], "tipo": "cazador", "etiqueta": "SU ENEMIGO: EL CACHALOTE"},
+    {"frases": [9, 10], "tipo": "rov", "etiqueta": "2025 · PRIMER VIDEO", "sub": "una cría de unos 30 cm"},
+    {"frases": [11], "tipo": "abismo", "desde": 600, "hasta": 2000, "silueta": true, "etiqueta": "¿BAJARÍAS?"}
+  ]
+}
