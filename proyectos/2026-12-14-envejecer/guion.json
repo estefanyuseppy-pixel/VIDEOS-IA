@@ -1,0 +1,29 @@
+{
+  "titulo": "¿Por qué envejecemos?",
+  "inspiracion": "Tema visto en @dateunshortxtra (ciencia/curiosidades). Guion, voz y visuales originales.",
+  "voz": "es-MX-JorgeNeural",
+  "velocidad": "+8%",
+  "gancho_pantalla": "UN MURCIÉLAGO DE 7 GRAMOS\nVIVE 41 AÑOS",
+  "aviso_ia": "Imágenes generadas con IA",
+  "guion": [
+    "Un ratón vive unos dos años… pero un murciélago más pequeño que él puede vivir 41.",
+    "Entonces, ¿por qué envejecemos, si el cuerpo se repara solo todos los días?",
+    "Cada día, tus células sufren miles de daños pequeños.",
+    "Y tu cuerpo los arregla… pero no todos.",
+    "Con los años, esos errores se van acumulando. Eso es envejecer.",
+    "Lo curioso es que cada especie repara a un ritmo distinto.",
+    "El tiburón de Groenlandia puede pasar de los 250 años.",
+    "La rata topo desnuda vive más de 30 años y casi no muestra señales de vejez.",
+    "Y los científicos los estudian para entender cómo lo hacen.",
+    "¿Te gustaría vivir 200 años? Te leo."
+  ],
+  "escenas": [
+    {"frases": [0], "prompt": "Ratón y pequeño murciélago lado a lado sobre una rama, de noche, estilo documental, vertical 9:16"},
+    {"frases": [1], "prompt": "Rostro humano dividido: mitad joven, mitad anciano, iluminación dramática, vertical 9:16"},
+    {"frases": [2, 3], "prompt": "Células humanas brillantes vistas al microscopio, algunas dañadas siendo reparadas, estilo 3D, vertical 9:16"},
+    {"frases": [4], "prompt": "Reloj de arena con arena brillante cayendo sobre fondo oscuro, vertical 9:16"},
+    {"frases": [5, 6], "prompt": "Tiburón de Groenlandia nadando lento en aguas heladas y oscuras, vertical 9:16"},
+    {"frases": [7, 8], "prompt": "Rata topo desnuda en un túnel de tierra, estilo documental, vertical 9:16"},
+    {"frases": [9], "prompt": "Persona muy anciana y sonriente mirando un atardecer, cálido, vertical 9:16"}
+  ]
+}

@@ -36,3 +36,9 @@ app, anotar seguidores y vistas de sus 3 videos más vistos y quedarse con las q
 - https://www.libertaddigital.com/chic/viajar-comer/2026-05-29/de-asesor-financiero-a-arrasar-en-tiktok-recreando-la-historia-con-ia-7410111/
 - https://maldita.es/malditatecnologia/20231023/videos-tiktok-sucesos-tragicos-inteligencia-artificial-derechos/
 - https://maldita.es/malditobulo/20231213/tiktok-teorias-famosos/
+
+## Agregada el 14 dic 2026 (pedida por Giuseppe)
+| 10 | [@dateunshortxtra](https://www.tiktok.com/@dateunshortxtra) ("Date un Short Xtra") | Ciencia y curiosidades del mundo (ej. "¿por qué envejecemos si el cuerpo se repara?", animales longevos) | Pregunta intrigante + datos comparativos sorprendentes; otras cuentas repostean sus videos (señal de alto alcance) | Videos con ~300 mil de interacción |
+
+Pendiente: lista de sus videos más virales (tiktok.com bloqueado en la sesión; Giuseppe enviará capturas o enlaces).
+Tema ya adaptado con guion propio: `proyectos/2026-12-14-envejecer/guion.json`.
