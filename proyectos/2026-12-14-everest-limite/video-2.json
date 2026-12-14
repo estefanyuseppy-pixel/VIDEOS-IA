@@ -1,0 +1,98 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La Tierra tiene un límite (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#0a1a2e",
+   "#000000"
+  ],
+  "fondo2": [
+   "#2e0f08",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "límite": "dato",
+  "marte,": "rojo",
+  "everest": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -2,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "La Tierra tiene un límite para sus montañas.",
+  "El Everest mide 8.849 metros, y es difícil que veamos una mucho más alta.",
+  "Su peso hunde la corteza, como un barco cargado.",
+  "La lluvia y los ríos la desgastan sin parar.",
+  "En Marte, con menos gravedad, hay un volcán casi tres veces más alto.",
+  "Aquí, la gravedad nos pone un tope. ¿Escalarías el Everest? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "everest",
+   "base": 1450,
+   "regla": false
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "everest",
+   "base": 1450
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "hundir"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "erosion"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "marte",
+   "base": 1450
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿SUBIRÍAS?",
+   "personaje": "montana"
+  }
+ ],
+ "descripcion_tiktok": "La Tierra tiene un límite para sus montañas 🏔️ Y en Marte hay una casi 3 veces más alta que el Everest.",
+ "hashtags": "#everest #ciencia #montañas #marte #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "LA TIERRA TIENE",
+  "linea2": "UN LÍMITE",
+  "escena": "marte",
+  "args": {},
+  "etiqueta": "EVEREST VS MARTE"
+ }
+}

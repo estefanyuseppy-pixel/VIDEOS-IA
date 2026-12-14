@@ -1,0 +1,157 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Hormigas que usan a sus bebés como pegamento (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (hormigas tejedoras). Guion, voz, gráficos y música originales. Fuentes: Van Mele 2008 (revisión sobre Oecophylla en control biológico), FAO AGRIS.",
+ "gancho": "SUS BEBÉS SON PEGAMENTO",
+ "paleta": {
+  "fondo": [
+   "#16301c",
+   "#050d07"
+  ],
+  "fondo2": [
+   "#2a2410",
+   "#0a0803"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcf3f",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "larvas": "dato",
+  "larva": "dato",
+  "seda": "dato",
+  "pegamento.": "dato",
+  "tejedoras": "dato",
+  "304.": "dato"
+ },
+ "audio": {
+  "bpm": 100,
+  "tono": -1,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Estas hormigas usan a sus propios bebés como pistolas de pegamento.",
+  "Se llaman hormigas tejedoras y viven en los árboles de Asia, África y Australia.",
+  "Su casa no es un hormiguero bajo tierra: es un nido hecho con hojas vivas.",
+  "Primero, muchas obreras se agarran unas a otras formando cadenas, y jalan las hojas hasta juntarlas.",
+  "Pero falta algo que las pegue. Y las hormigas adultas no pueden fabricar seda.",
+  "Sus larvas, sí.",
+  "Entonces una obrera toma a una larva con la boca, la pasa de un borde al otro… y la larva va soltando hilos de seda.",
+  "Así construyen nido tras nido. Una sola colonia puede ocupar varios árboles.",
+  "Y hay más: en China las usaban para proteger los naranjos de las plagas.",
+  "Se considera el registro escrito más antiguo de control de plagas con animales: del año 304.",
+  "¿Qué otro animal crees que trabaja así en equipo? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "larva"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "nido",
+   "etiqueta": "HORMIGAS TEJEDORAS",
+   "sub": "Asia · África · Australia"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "nido",
+   "n": 14,
+   "etiqueta": "NIDO DE HOJAS VIVAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "hojas",
+   "juntar": true,
+   "cadena": true,
+   "etiqueta": "CADENAS DE HORMIGAS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "hojas",
+   "k": 1.0,
+   "etiqueta": "¿Y EL PEGAMENTO?"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "larva",
+   "etiqueta": "LAS LARVAS SÍ"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "hojas",
+   "k": 1.0,
+   "seda": true,
+   "etiqueta": "LA LARVA PEGA LAS HOJAS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "nido",
+   "n": 18,
+   "etiqueta": "UNA COLONIA, VARIOS ÁRBOLES"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "naranjo",
+   "plaga": true,
+   "etiqueta": "CHINA: CONTRA LAS PLAGAS"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "fecha",
+   "anio": "304",
+   "texto": "EL REGISTRO MÁS ANTIGUO",
+   "y_texto": 1150
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿CUÁL MÁS?",
+   "personaje": "hormiga"
+  }
+ ],
+ "descripcion_tiktok": "Estas hormigas usan a sus bebés como pistola de pegamento 🐜🍃 Y así construyen casas con hojas vivas. Es real.",
+ "hashtags": "#hormigas #insectos #naturaleza #ciencia #datoscuriosos #sabiasque #animales",
+ "portada": {
+  "linea1": "SUS BEBÉS SON",
+  "linea2": "PEGAMENTO",
+  "escena": "hojas",
+  "args": {
+   "k": 1.0,
+   "seda": true
+  },
+  "etiqueta": "HORMIGAS TEJEDORAS"
+ }
+}

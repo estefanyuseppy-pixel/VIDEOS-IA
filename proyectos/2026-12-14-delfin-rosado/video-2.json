@@ -1,0 +1,99 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "No le quites el sombrero (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#2a0a2a",
+   "#000000"
+  ],
+  "fondo2": [
+   "#0a1a2a",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ff8fc4",
+  "rojo": "#ff3b30",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "sombrero.": "dato",
+  "delfín": "dato",
+  "peligro.": "rojo"
+ },
+ "audio": {
+  "bpm": 116,
+  "tono": -1,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Si ves a este hombre en una fiesta, no le quites el sombrero.",
+  "Según la leyenda del Amazonas, es un delfín rosado.",
+  "Sale del río de noche, baila, enamora… y vuelve al agua antes del amanecer.",
+  "El sombrero esconde el agujero por donde respira.",
+  "La leyenda es leyenda. Pero el delfín rosado es real… y está en peligro.",
+  "¿En tu pueblo cuentan esta historia? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "transforma",
+   "cambio": 0.0
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "transforma",
+   "cambio": 0.9
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "fiesta"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "transforma",
+   "cambio": 0.0
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "alerta",
+   "etiqueta": "EN PELIGRO",
+   "y_etiqueta": 1500
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿LA CONOCÍAS?",
+   "personaje": "delfin"
+  }
+ ],
+ "descripcion_tiktok": "Si ves a este hombre en una fiesta, no le quites el sombrero 🎩🐬 Leyenda del Amazonas.",
+ "hashtags": "#leyendas #amazonas #delfinrosado #mitos #ecuador #historias",
+ "portada": {
+  "linea1": "NO LE QUITES",
+  "linea2": "EL SOMBRERO",
+  "escena": "fiesta",
+  "args": {},
+  "etiqueta": "LEYENDA DEL AMAZONAS"
+ }
+}

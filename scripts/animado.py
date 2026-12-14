@@ -377,6 +377,12 @@ def esc_cta(d, t, dur, P, a):
         r = 90 * pop(t, 0.4)
         if r > 2:
             d.ellipse([W / 2 + 200 - r, 1450 - r, W / 2 + 200 + r, 1450 + r], fill=hx("#7fd3ff"), outline=hx("#111111"), width=5)
+    elif a.get("personaje") == "hormiga":
+        hormiga(d, W / 2 + 180, 1450, 1.4 * pop(t, 0.4), t, larva=True)
+    elif a.get("personaje") == "montana":
+        montana(d, W / 2 + 150, 1650, 420 * pop(t, 0.4), 520, "#8a7a6a")
+    elif a.get("personaje") == "delfin":
+        delfin(d, W / 2 + 60, 1450, 0.8 * pop(t, 0.4), t, mira=-1)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -1539,6 +1545,285 @@ def esc_entierro(d, t, dur, P, a):
         d.line([(x + 60, y + 60), (x + 160, y + 160)], fill=hx("#ffffff"), width=20)
     if a.get("etiqueta"):
         etiqueta(d, W / 2, 720, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: hormigas tejedoras
+def hormiga(d, cx, cy, s, t, ang=0.0, color="#d9822b", larva=False):
+    if s <= 0.02:
+        return
+    ca, sa = math.cos(ang), math.sin(ang)
+    P_ = lambda x, y: (cx + (x * ca - y * sa) * s, cy + (x * sa + y * ca) * s)
+    lw = max(2, int(4 * s))
+    for k, lx in enumerate((-10, 8, 26)):  # patas
+        mv = math.sin(t * 12 + k) * 8
+        for sg in (-1, 1):
+            d.line([P_(lx, 0), P_(lx - 18 + mv, sg * 45), P_(lx - 26 + mv, sg * 62)], fill=hx("#3a2410"), width=lw)
+    for x, r in ((-55, 30), (5, 20), (52, 24)):  # abdomen, tórax, cabeza
+        x0, y0 = P_(x, 0)
+        d.ellipse([x0 - r * s, y0 - r * 0.8 * s, x0 + r * s, y0 + r * 0.8 * s], fill=hx(color), outline=hx("#3a2410"), width=lw)
+    for sg in (-1, 1):
+        d.line([P_(70, sg * 8), P_(100, sg * 30)], fill=hx("#3a2410"), width=lw)
+    if larva:
+        x0, y0 = P_(98, 0)
+        d.ellipse([x0 - 28 * s, y0 - 16 * s, x0 + 28 * s, y0 + 16 * s], fill=hx("#f6f1e1"), outline=hx("#3a2410"), width=lw)
+
+
+def hoja(d, cx, cy, s, ang=0.0, color="#4f9a3f"):
+    ca, sa = math.cos(ang), math.sin(ang)
+    pts = []
+    for k in range(21):
+        f = k / 20
+        x = lerp(-1, 1, f) * 230 * s
+        y = math.sin(math.pi * f) * 110 * s
+        pts.append((x, y))
+    for k in range(20, -1, -1):
+        f = k / 20
+        pts.append((lerp(-1, 1, f) * 230 * s, -math.sin(math.pi * f) * 110 * s))
+    pts = [(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in pts]
+    d.polygon(pts, fill=hx(color), outline=hx("#1f4a1a"))
+    d.line([(cx - 220 * s * ca, cy - 220 * s * sa), (cx + 220 * s * ca, cy + 220 * s * sa)], fill=hx("#2e6b2a"), width=max(2, int(5 * s)))
+
+
+def esc_hojas(d, t, dur, P, a):
+    k = ease_out((t - 0.3) / max(dur * 0.8, 0.6)) if a.get("juntar") else a.get("k", 0.0)
+    gap = lerp(260, 40, k)
+    hoja(d, W / 2, 1150 - gap / 2 - 110, 1.4, 0)
+    hoja(d, W / 2, 1150 + gap / 2 + 110, 1.4, 0, "#5aab48")
+    if a.get("cadena"):
+        for i in range(4):
+            x = W / 2 - 300 + i * 200
+            hormiga(d, x, 1150, 0.95, t + i, ang=math.pi / 2)
+    if a.get("seda"):
+        for i in range(int(8 * k) + 1):
+            x = W / 2 - 280 + i * 70
+            d.line([(x, 1150 - gap / 2 - 5), (x + 30, 1150 + gap / 2 + 5)], fill=hx("#ffffff", 220), width=4)
+        hormiga(d, W / 2 - 300 + 560 * (t * 0.3 % 1), 1150, 0.6, t, ang=0, larva=True)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1680), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_larva(d, t, dur, P, a):
+    hormiga(d, W / 2 - 120, 1150, 2.2 * pop(t, 0.05), t, ang=0, larva=True)
+    k = clamp((t - 0.6) / 1.5)
+    x0, y0 = W / 2 - 120 + 98 * 2.2 + 60, 1150
+    for i in range(3):
+        pts = [(x0 + f * 300 * k, y0 + math.sin(f * 9 + t * 4 + i) * 20 + (i - 1) * 18) for f in [j / 20 for j in range(21)]]
+        d.line(pts, fill=hx("#ffffff", 230), width=5)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1520, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_nido(d, t, dur, P, a):
+    d.rectangle([W / 2 - 30, 1250, W / 2 + 30, 1800], fill=hx("#6b4a2a"), outline=hx("#111111"), width=4)
+    s = pop(t, 0.1, 0.6)
+    for i in range(14):
+        ang = i / 14 * 2 * math.pi
+        hoja(d, W / 2 + math.cos(ang) * 150 * s, 1050 + math.sin(ang) * 120 * s, 0.55 * max(s, 0.01), ang + 0.4, "#4f9a3f" if i % 2 else "#5aab48")
+    rnd = random.Random(3)
+    for i in range(int(a.get("n", 10))):
+        ang = rnd.uniform(0, 2 * math.pi) + t * 0.6
+        hormiga(d, W / 2 + math.cos(ang) * 300, 1050 + math.sin(ang) * 240, 0.35, t + i, ang=ang + math.pi / 2)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_naranjo(d, t, dur, P, a):
+    d.rectangle([W / 2 - 40, 1250, W / 2 + 40, 1750], fill=hx("#6b4a2a"), outline=hx("#111111"), width=4)
+    d.ellipse([W / 2 - 360, 720, W / 2 + 360, 1330], fill=hx("#2e7d32"), outline=hx("#111111"), width=5)
+    rnd = random.Random(7)
+    for i in range(12):
+        x, y = rnd.uniform(W / 2 - 280, W / 2 + 280), rnd.uniform(800, 1250)
+        r = 34 * pop(t, 0.2 + i * 0.05)
+        if r > 2:
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#ff9f1a"), outline=hx("#b35900"), width=3)
+    for i in range(6):
+        f = (t * 0.25 + i / 6) % 1
+        hormiga(d, W / 2, lerp(1720, 1280, f), 0.3, t + i, ang=-math.pi / 2)
+    if a.get("plaga"):
+        k = clamp((t - 0.8) / 1.5)
+        for i in range(5):
+            x, y = W / 2 - 250 + i * 120, 900 + (i % 2) * 200
+            d.ellipse([x - 22, y - 14, x + 22, y + 14], fill=hx("#9acd32", int(255 * (1 - k))), outline=hx("#111111", int(255 * (1 - k))))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: montañas
+def montana(d, cx, base, alto, ancho, color="#7a6a5a", nieve=True):
+    d.polygon([(cx - ancho / 2, base), (cx, base - alto), (cx + ancho / 2, base)], fill=hx(color), outline=hx("#111111"))
+    if nieve and alto > 60:
+        f = 0.25
+        d.polygon([(cx - ancho / 2 * f, base - alto * (1 - f)), (cx, base - alto), (cx + ancho / 2 * f, base - alto * (1 - f)),
+                   (cx + ancho * 0.05, base - alto * (1 - f) + 30), (cx - ancho * 0.05, base - alto * (1 - f) + 20)], fill=hx("#f4f6fb"))
+
+
+def esc_everest(d, t, dur, P, a):
+    k = ease_out((t - 0.2) / max(dur * 0.6, 0.6))
+    base = a.get("base", 1650)
+    montana(d, W / 2 - 300, base, 380 * k, 600, "#6a5c4f")
+    montana(d, W / 2 + 330, base, 440 * k, 620, "#6a5c4f")
+    montana(d, W / 2, base, a.get("alto", 820) * k, 760, "#8a7a6a")
+    if a.get("regla", True):
+        x = 120
+        d.line([(x, base), (x, base - a.get("alto", 820) * k)], fill=hx(P["dato"]), width=8)
+        d.text((x + 20, base - a.get("alto", 820) * k), f"{int(8849 * ease_out((t - 0.2) / 0.9)):,} m".replace(",", "."), font=fuente(54), fill=hx(P["dato"]), anchor="lm",
+               stroke_width=5, stroke_fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_hundir(d, t, dur, P, a):
+    k = ease_out((t - 0.3) / max(dur * 0.7, 0.6))
+    manto = 1250
+    d.rectangle([0, manto, W, H], fill=hx("#c2552d"))
+    for i in range(6):
+        y = manto + 80 + i * 90
+        d.arc([100 + (i % 2) * 200, y - 30, 500 + (i % 2) * 200, y + 30], 0, 180, fill=hx("#e07a4a"), width=6)
+    hund = 160 * k
+    d.polygon([(W / 2 - 330, manto - 40 + hund * 0.3), (W / 2 + 330, manto - 40 + hund * 0.3), (W / 2 + 250, manto + 120 + hund), (W / 2 - 250, manto + 120 + hund)],
+              fill=hx("#6a5c4f"), outline=hx("#111111"))  # raíz de la corteza
+    montana(d, W / 2, manto - 40 + hund * 0.3, 560, 660, "#8a7a6a")
+    for sg in (-1, 1):
+        x = W / 2 + sg * 420
+        d.line([(x, 800), (x, 1050)], fill=hx(P["dato"]), width=12)
+        d.polygon([(x - 28, 1040), (x + 28, 1040), (x, 1090)], fill=hx(P["dato"]))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_erosion(d, t, dur, P, a):
+    k = clamp((t - 0.2) / max(dur, 0.5))
+    montana(d, W / 2, 1600, lerp(760, 620, k), 820, "#8a7a6a")
+    rnd = random.Random(5)
+    for i in range(40):
+        x = rnd.uniform(80, W - 80)
+        y = (rnd.uniform(500, 1600) + t * 700) % 1100 + 500
+        d.line([(x, y), (x - 8, y + 34)], fill=hx("#9fc3ff", 200), width=4)
+    for i in range(6):
+        f = (t * 0.4 + i / 6) % 1
+        x = lerp(W / 2 + 60, W / 2 + 380, f)
+        y = lerp(1100, 1580, f)
+        d.ellipse([x - 16, y - 12, x + 16, y + 12], fill=hx("#5a4a3a"), outline=hx("#111111"))
+    d.line([(W / 2 + 40, 1100), (W / 2 + 200, 1350), (W / 2 + 420, 1600)], fill=hx("#2b6fff"), width=14)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1720), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_marte(d, t, dur, P, a):
+    k = ease_out((t - 0.2) / max(dur * 0.7, 0.6))
+    base = a.get("base", 1600)
+    d.rectangle([0, base, W, base + 30], fill=hx("#6a5c4f"))
+    montana(d, 260, base, 250 * k, 260, "#8a7a6a")
+    texto_centrado(d, 260, base + 70, "EVEREST", 40, "#ffffff", borde=4, color_borde="#111111")
+    alto = 250 * 2.8 * k
+    d.polygon([(380, base), (520, base - alto), (900, base - alto), (1040, base)], fill=hx("#c4552d"), outline=hx("#111111"))
+    d.ellipse([620, base - alto - 20, 800, base - alto + 20], fill=hx("#8a3a1d"), outline=hx("#111111"))
+    texto_centrado(d, 710, base + 70, "OLIMPO (MARTE)", 40, P["rojo"], borde=4, color_borde="#111111")
+    r = 90
+    d.ellipse([60, 560, 60 + 2 * r, 560 + 2 * r], fill=hx("#c4552d"), outline=hx("#111111"), width=4)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_maunakea(d, t, dur, P, a):
+    mar, fondo_m = 1200, 1560
+    k = ease_out((t - 0.2) / max(dur * 0.7, 0.6))
+    d.rectangle([0, mar, W, fondo_m], fill=hx("#2b6fff", 170))
+    d.rectangle([0, fondo_m, W, H], fill=hx("#3a2a1f"))
+    d.rectangle([0, mar, 470, fondo_m], fill=hx("#5a4a3a"))
+    top = fondo_m - 612 * k
+    d.polygon([(560, fondo_m), (800, top), (1040, fondo_m)], fill=hx("#4a3f36"), outline=hx("#111111"))
+    montana(d, 240, mar, 530 * k, 420, "#8a7a6a")
+    texto_centrado(d, 240, mar + 50, "EVEREST", 40, "#ffffff", borde=4, color_borde="#111111")
+    texto_centrado(d, 800, fondo_m + 50, "MAUNA KEA", 40, P["dato"], borde=4, color_borde="#111111")
+    d.line([(1050, fondo_m), (1050, top)], fill=hx(P["dato"]), width=8)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: delfín rosado
+def delfin(d, cx, cy, s, t, mira=1, color="#f29bb8"):
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 3) * 14 * s
+    lw = max(2, int(5 * s))
+    cuerpo = []
+    for k in range(21):
+        f = k / 20
+        cuerpo.append((cx + m * lerp(220, -260, f) * s, cy - 85 * s * math.sin(math.pi * min(1, f * 1.1 + 0.05)) + ond * f))
+    for k in range(20, -1, -1):
+        f = k / 20
+        cuerpo.append((cx + m * lerp(220, -260, f) * s, cy + 70 * s * math.sin(math.pi * min(1, f * 1.1 + 0.05)) + ond * f))
+    d.polygon(cuerpo, fill=hx(color), outline=hx("#111111"))
+    d.line([(cx + m * 210 * s, cy - 10 * s), (cx + m * 330 * s, cy + 5 * s), (cx + m * 215 * s, cy + 25 * s)], fill=hx("#111111"), width=lw)
+    d.polygon([(cx + m * 210 * s, cy - 12 * s), (cx + m * 330 * s, cy + 5 * s), (cx + m * 215 * s, cy + 25 * s)], fill=hx(color))
+    d.ellipse([cx + m * 140 * s - 70 * s, cy - 95 * s, cx + m * 140 * s + 70 * s, cy + 15 * s], fill=hx(color))  # melón
+    d.ellipse([cx + m * 160 * s - 8 * s, cy - 30 * s, cx + m * 160 * s + 8 * s, cy - 14 * s], fill=hx("#111111"))
+    xc, yc = cx - m * 260 * s, cy + ond
+    d.polygon([(xc, yc), (xc - m * 90 * s, yc - 70 * s), (xc - m * 50 * s, yc), (xc - m * 90 * s, yc + 70 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(cx - m * 20 * s, cy - 80 * s), (cx - m * 80 * s, cy - 130 * s), (cx - m * 90 * s, cy - 70 * s)], fill=hx(color), outline=hx("#111111"))
+
+
+def sombrero(d, cx, top, s, color="#f2efe6"):
+    d.ellipse([cx - 90 * s, top + 40 * s, cx + 90 * s, top + 70 * s], fill=hx(color), outline=hx("#111111"), width=3)
+    d.rounded_rectangle([cx - 52 * s, top - 30 * s, cx + 52 * s, top + 58 * s], 16 * s, fill=hx(color), outline=hx("#111111"), width=3)
+    d.rectangle([cx - 52 * s, top + 30 * s, cx + 52 * s, top + 46 * s], fill=hx("#c2185b"))
+
+
+def esc_delfin(d, t, dur, P, a):
+    agua(d, a.get("agua", 1000), t, "#6b4a2a", 200)
+    delfin(d, W / 2, a.get("y", 1250) + math.sin(t * 2) * 20, a.get("s", 1.3) * pop(t, 0.05, 0.5), t, mira=a.get("mira", 1),
+           color=a.get("color", "#f29bb8"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_transforma(d, t, dur, P, a):
+    k = clamp((t - a.get("cambio", 1.0)) / 0.6)
+    agua(d, 1500, t, "#6b4a2a", 200)
+    if k < 1:
+        delfin(d, W / 2, 1300 - 200 * k, 1.1 * (1 - k), t)
+    if k > 0:
+        persona(d, W / 2, 1500, 1.7 * k, "#f2efe6")
+        sombrero(d, W / 2, 1500 - 330 * 1.7 * k - 40 * k, 1.5 * k)
+    for i in range(10):  # destellos
+        if 0.05 < k < 0.95:
+            ang = i / 10 * 2 * math.pi + t * 3
+            x, y = W / 2 + math.cos(ang) * 300, 1150 + math.sin(ang) * 300
+            d.regular_polygon((x, y, 22), 4, rotation=45, fill=hx("#fff36b"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_fiesta(d, t, dur, P, a):
+    for i in range(12):  # banderines
+        x = 40 + i * 90
+        col = ("#ff4a6a", "#ffcf3f", "#4ad6ff", "#7ed957")[i % 4]
+        d.polygon([(x, 640), (x + 80, 640), (x + 40, 720)], fill=hx(col), outline=hx("#111111"))
+    d.line([(40, 640), (W - 40, 640)], fill=hx("#ffffff"), width=4)
+    for i, (x, c) in enumerate(((W / 2 - 280, "#ffcf3f"), (W / 2 + 280, "#4ad6ff"))):
+        persona(d, x, 1500 + math.sin(t * 6 + i) * 10, 1.2, c)
+    persona(d, W / 2, 1520, 1.5, "#f2efe6")
+    sombrero(d, W / 2, 1520 - 330 * 1.5 - 40, 1.3)
+    for i in range(5):  # notas
+        f = (t * 0.5 + i / 5) % 1
+        x, y = 200 + i * 170, lerp(1250, 800, f)
+        d.ellipse([x - 18, y - 12, x + 18, y + 12], fill=hx("#ffffff", int(255 * (1 - f))))
+        d.line([(x + 16, y), (x + 16, y - 60)], fill=hx("#ffffff", int(255 * (1 - f))), width=5)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1680), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_alerta(d, t, dur, P, a):
+    agua(d, 1150, t, "#6b4a2a", 200)
+    delfin(d, W / 2, 1350, 1.0, t, color="#f29bb8")
+    s = pop(t, 0.3, 0.4)
+    if s > 0.02:
+        d.regular_polygon((W / 2, 820, 160 * s), 3, fill=hx(P["rojo"]), outline=hx("#111111"))
+        texto_centrado(d, W / 2, 845, "!", 160 * s, "#ffffff")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.6), fondo_c=P["rojo"], texto_c="#ffffff", tam=48, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

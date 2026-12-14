@@ -1,0 +1,141 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La leyenda del delfín rosado (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (delfín rosado). Se cuenta como leyenda amazónica. Guion, voz, gráficos y música originales. Fuentes: Folklore USC, WWF, El Comercio, Vistazo, Telemundo.",
+ "gancho": "CUIDADO CON EL DEL SOMBRERO",
+ "paleta": {
+  "fondo": [
+   "#1a1030",
+   "#05030a"
+  ],
+  "fondo2": [
+   "#2a1a10",
+   "#0a0603"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ff8fc4",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "delfín": "dato",
+  "sombrero": "dato",
+  "leyenda": "dato",
+  "peligro": "rojo",
+  "ecuador,": "dato",
+  "bufeo": "dato"
+ },
+ "audio": {
+  "bpm": 92,
+  "tono": -2,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "En el Amazonas dicen que, si ves a un hombre con sombrero en una fiesta, podría ser un delfín.",
+  "Cuenta la leyenda que el bufeo colorado, el delfín rosado del río, sale del agua de noche convertido en un hombre apuesto.",
+  "Viste de blanco y nunca se quita el sombrero, porque debajo esconde el agujero por donde respira.",
+  "Baila toda la noche, enamora a las muchachas… y antes del amanecer vuelve al río.",
+  "Por eso, en muchos pueblos de la Amazonía, le tienen respeto y hasta miedo.",
+  "Pero el delfín rosado es real: se llama Inia geoffrensis y es el delfín de río más grande.",
+  "De jóvenes son grises, y de adultos se vuelven rosados.",
+  "Hoy está en peligro de extinción. Y una de sus amenazas es que lo cazan para hacer amuletos de amor.",
+  "En Ecuador, hay comunidades que lo protegen en su santuario natural.",
+  "¿Conocías esta leyenda? Cuéntame la de tu pueblo."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "fiesta"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "transforma",
+   "cambio": 1.4,
+   "etiqueta": "CUENTA LA LEYENDA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "transforma",
+   "cambio": 0.0,
+   "etiqueta": "¿QUÉ ESCONDE EL SOMBRERO?"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "fiesta",
+   "etiqueta": "BAILA TODA LA NOCHE"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "delfin",
+   "etiqueta": "RESPETO Y MIEDO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "delfin",
+   "etiqueta": "INIA GEOFFRENSIS",
+   "sub": "el delfín de río más grande"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "delfin",
+   "color": "#8a8f99",
+   "etiqueta": "DE JÓVENES: GRISES"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "alerta",
+   "etiqueta": "EN PELIGRO DE EXTINCIÓN"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "delfin",
+   "etiqueta": "ECUADOR LO PROTEGE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TU PUEBLO?",
+   "personaje": "delfin"
+  }
+ ],
+ "descripcion_tiktok": "Cuenta la leyenda que en el Amazonas, el hombre del sombrero en la fiesta… podría ser un delfín rosado 🐬🎩 La leyenda es leyenda, pero el delfín es real y está en peligro.",
+ "hashtags": "#leyendas #amazonas #delfinrosado #ecuador #mitos #historias #naturaleza",
+ "portada": {
+  "linea1": "EL HOMBRE DEL",
+  "linea2": "SOMBRERO",
+  "escena": "transforma",
+  "args": {
+   "cambio": 0.0
+  },
+  "etiqueta": "LEYENDA AMAZÓNICA"
+ }
+}

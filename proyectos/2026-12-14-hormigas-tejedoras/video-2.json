@@ -1,0 +1,102 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Su bebé es su pistola de silicona (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#1e2a08",
+   "#000000"
+  ],
+  "fondo2": [
+   "#2a1a04",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "bebé": "dato",
+  "pegamento.": "dato",
+  "seda,": "dato",
+  "larva": "dato"
+ },
+ "audio": {
+  "bpm": 124,
+  "tono": 0,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Imagina usar a tu bebé como pistola de pegamento.",
+  "Eso hacen las hormigas tejedoras.",
+  "Forman cadenas con sus cuerpos para juntar dos hojas.",
+  "Luego agarran a una larva y la pasan por el borde, como si fuera un tubo de silicona.",
+  "La larva suelta seda, y las hojas quedan pegadas.",
+  "Así, hoja por hoja, construyen su casa en lo alto de los árboles.",
+  "Trabajo en equipo nivel experto. ¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "larva"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "nido"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "hojas",
+   "juntar": true,
+   "cadena": true
+  },
+  {
+   "frases": [
+    3,
+    4
+   ],
+   "tipo": "hojas",
+   "k": 1.0,
+   "seda": true
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "nido",
+   "n": 18
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "hormiga"
+  }
+ ],
+ "descripcion_tiktok": "Imagina usar a tu bebé como pistola de silicona 😳🐜 Eso hacen las hormigas tejedoras.",
+ "hashtags": "#hormigas #naturaleza #insectos #datoscuriosos #ciencia #animales",
+ "portada": {
+  "linea1": "SU BEBÉ ES SU",
+  "linea2": "PEGAMENTO",
+  "escena": "larva",
+  "args": {},
+  "etiqueta": "Y ES REAL"
+ }
+}

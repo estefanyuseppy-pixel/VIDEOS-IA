@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué no hay montañas más altas que el Everest (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (límite de las montañas). Guion, voz, gráficos y música originales. Fuentes: Live Science, NBC News, UCL (2024), Scientific American.",
+ "gancho": "¿POR QUÉ NO MÁS ALTAS?",
+ "paleta": {
+  "fondo": [
+   "#0d2a44",
+   "#020a12"
+  ],
+  "fondo2": [
+   "#1a2a3a",
+   "#05090d"
+  ],
+  "texto": "#ffffff",
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "everest": "dato",
+  "marte": "rojo",
+  "olimpo": "rojo",
+  "erosión.": "dato",
+  "peso.": "dato"
+ },
+ "audio": {
+  "bpm": 90,
+  "tono": -3,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "¿Por qué no hay montañas más altas que el Everest?",
+  "El Everest mide 8.849 metros. Y sigue creciendo un poquito, porque la India sigue empujando contra Asia.",
+  "Entonces, ¿por qué no crece para siempre? Por tres frenos.",
+  "Primero: su propio peso. Una montaña gigante hunde la corteza debajo de ella, como un barco cargado en el agua.",
+  "Segundo: la erosión. La lluvia, el hielo y los ríos la van gastando sin parar.",
+  "Y tercero: la roca tiene un límite. Si la montaña es demasiado alta, su base empieza a ceder.",
+  "La prueba está en Marte: con menos gravedad, el volcán Olimpo mide casi tres veces más que el Everest.",
+  "Ojo: si mides desde el fondo del mar, el Mauna Kea de Hawái pasa de los 10.000 metros.",
+  "Pero sobre el nivel del mar, el Everest sigue siendo el rey.",
+  "¿Sabías esto? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "everest",
+   "regla": false
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "everest",
+   "etiqueta": "LA INDIA EMPUJA A ASIA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "lista",
+   "items": [
+    "1. SU PESO",
+    "2. LA EROSIÓN",
+    "3. LA ROCA"
+   ],
+   "paso": 0.5
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "hundir",
+   "etiqueta": "SE HUNDE COMO UN BARCO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "erosion",
+   "etiqueta": "LA EROSIÓN LA GASTA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hundir",
+   "etiqueta": "LA BASE CEDE"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "marte",
+   "etiqueta": "MENOS GRAVEDAD"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "maunakea",
+   "etiqueta": "DESDE EL FONDO DEL MAR",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "everest",
+   "etiqueta": "EL REY"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "montana"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué no hay montañas más altas que el Everest? 🏔️ La Tierra le pone tres frenos. En Marte hay una casi 3 veces más alta.",
+ "hashtags": "#everest #montañas #ciencia #geografia #datoscuriosos #sabiasque #marte",
+ "portada": {
+  "linea1": "¿POR QUÉ NO HAY",
+  "linea2": "MÁS ALTAS?",
+  "escena": "everest",
+  "args": {
+   "regla": true
+  },
+  "etiqueta": "LA TIERRA TIENE UN LÍMITE"
+ }
+}
