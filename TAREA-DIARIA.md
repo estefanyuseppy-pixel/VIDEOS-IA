@@ -1,4 +1,4 @@
-# Tarea diaria — producción automática (primera vez: lun 14 dic 2026, 12:00 mediodía; luego cada día 5:41 am, hora de Ecuador)
+# Tarea diaria — producción automática (todos los días 5:41 am, hora de Ecuador, desde el 14 dic 2026)
 
 Objetivo: cuando Giuseppe despierte, tener en el chat un ZIP con 3 temas nuevos × 2 versiones
 (6 videos), portadas, guiones y descripciones cortas para TikTok.
