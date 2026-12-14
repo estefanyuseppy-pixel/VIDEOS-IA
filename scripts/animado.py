@@ -1006,6 +1006,17 @@ def main():
     proc.stdin.close()
     proc.wait()
 
+    if g.get("portada"):  # portada diseñada: escena + título grande
+        pc = g["portada"]
+        img = fondo(*P["fondo"]).copy()
+        d = ImageDraw.Draw(img, "RGBA")
+        ESCENAS[pc.get("escena", escenas[0]["tipo"])](d, pc.get("t", 2.0), 4.0, P, pc.get("args", escenas[0]))
+        texto_centrado(d, W / 2, 250, pc["linea1"], 92, "#ffffff", borde=6, color_borde="#111111")
+        texto_centrado(d, W / 2, 390, pc["linea2"], 150, P["dato"], borde=12, color_borde="#111111")
+        if pc.get("etiqueta"):
+            etiqueta(d, W / 2, 1760, pc["etiqueta"], 1.0, fondo_c="#ffffff", tam=40)
+        img.convert("RGB").save(salida.with_name(salida.stem + "-portada.png"))
+
     print("4/4 Exportando…")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video_tmp), "-i", str(tmp / "mezcla.wav"),
                     "-af", "loudnorm=I=-14:TP=-1.0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
