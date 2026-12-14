@@ -80,7 +80,7 @@ del nicho (9 cuentas anotadas, seguidores por verificar en la app):
 - Giuseppe los está publicando. **Siguiente paso:** cuando traiga los números, llenar
   `investigacion/resultados.md`, elegir el formato ganador y producir más de ese formato.
 - Pendientes: temas T-Rex y Titán (referencias 2 y 3); Los 33 necesita imágenes.
-- **Tarea programada diaria (00:00 Ecuador):** seguir `TAREA-DIARIA.md` (3 temas virales de la
+- **Tarea programada (primera: 14 dic 12:00 mediodía; luego diaria 5:41 am, Ecuador):** seguir `TAREA-DIARIA.md` (3 temas virales de la
   competencia × 2 versiones, zip para el celular). `www.tiktok.com` está permitido en el entorno
   `videos-ia` para leer títulos y vistas con yt-dlp (no se descargan videos).
 
