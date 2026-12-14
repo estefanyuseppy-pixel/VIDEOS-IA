@@ -1,0 +1,194 @@
+{
+ "titulo": "Orcas que le regalan comida a humanos (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (orcas que regalan comida). Guion, voz, gráficos y música originales. Fuente: Towers, Visser y Prigollini, Journal of Comparative Psychology, 2025.",
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho": "UNA ORCA TE TRAE UN REGALO",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0e4f6e",
+   "#031a2a"
+  ],
+  "texto": "#ffffff",
+  "dato": "#7fe3ff",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#ffcf3f"
+ },
+ "resaltar": {
+  "orca": "dato",
+  "orcas": "dato",
+  "regalo": "plastico",
+  "nunca": "rojo",
+  "depredador": "rojo"
+ },
+ "audio": {
+  "bpm": 90,
+  "tono": -2,
+  "vol_musica": 0.55,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Una orca salvaje se acerca a tu bote… y te ofrece un pescado.",
+  "Parece un cuento, pero los científicos lo documentaron 34 veces.",
+  "Pasó durante 20 años, en Canadá, Alaska, California, Nueva Zelanda, Argentina y Noruega.",
+  "En 21 casos la gente estaba en un bote. En 11, nadando. Y en 2, desde la orilla.",
+  "Y no solo regalaban peces: también focas, aves, tortugas, rayas… y hasta una tira de alga.",
+  "Lo más raro: casi siempre la orca soltaba el regalo… y se quedaba esperando a ver qué hacías.",
+  "Y en 7 ocasiones, cuando la persona no lo aceptaba, la orca volvía a intentarlo.",
+  "Entre orcas, compartir comida es una forma de crear lazos con su grupo.",
+  "Por eso los investigadores creen que podría ser curiosidad… o un intento de conocernos.",
+  "Eso sí: piden no aceptar nunca el regalo. Una orca sigue siendo un depredador salvaje.",
+  "¿Tú lo aceptarías? Te leo."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "regalo"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "contador",
+   "desde": 0,
+   "hasta": 34,
+   "unidad": "CASOS DOCUMENTADOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "lista",
+   "items": [
+    "CANADÁ",
+    "ALASKA",
+    "CALIFORNIA",
+    "NUEVA ZELANDA",
+    "ARGENTINA",
+    "NORUEGA"
+   ],
+   "paso": 0.5
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "barras",
+   "maximo": 21,
+   "titulo": "¿DÓNDE ESTABA LA GENTE?",
+   "filas": [
+    [
+     "EN UN BOTE",
+     21,
+     "dato"
+    ],
+    [
+     "NADANDO",
+     11,
+     "plastico"
+    ],
+    [
+     "DESDE LA ORILLA",
+     2,
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "regalos",
+   "items": [
+    [
+     "foca",
+     "FOCAS"
+    ],
+    [
+     "ave",
+     "AVES"
+    ],
+    [
+     "tortuga",
+     "TORTUGAS"
+    ],
+    [
+     "pez",
+     "PECES"
+    ],
+    [
+     "alga",
+     "¡ALGA!"
+    ]
+   ]
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "espera",
+   "etiqueta": "ESPERA TU REACCIÓN"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "numero",
+   "n": "7",
+   "sub": "VECES LO VOLVIÓ A INTENTAR"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "familia",
+   "etiqueta": "ASÍ CREAN LAZOS"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "regalo",
+   "pregunta": "¿AMIGOS?"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "peligro",
+   "etiqueta": "NO LO ACEPTES"
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿LO TOMAS?",
+   "personaje": "orca"
+  }
+ ],
+ "descripcion_tiktok": "34 veces, orcas salvajes intentaron regalarle comida a personas 🐋🎁 Y se quedaban esperando tu reacción. Caso documentado por científicos en 2025. ¿Tú lo aceptarías?",
+ "hashtags": "#orcas #animales #ciencia #datoscuriosos #oceano #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "UNA ORCA TE",
+  "linea2": "REGALA COMIDA",
+  "escena": "regalo",
+  "args": {
+   "etiqueta": ""
+  },
+  "etiqueta": "34 CASOS REALES"
+ }
+}

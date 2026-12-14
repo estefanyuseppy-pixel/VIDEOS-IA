@@ -1,0 +1,138 @@
+{
+ "titulo": "Top 5 regalos de orcas a humanos (versión alternativa)",
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "paleta": {
+  "fondo": [
+   "#06243b",
+   "#000000"
+  ],
+  "fondo2": [
+   "#0a3050",
+   "#00050a"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#cfcfcf",
+  "bacteria": "#ffe14d",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "orcas": "dato",
+  "orca": "dato",
+  "alga": "dato",
+  "uno": "rojo"
+ },
+ "audio": {
+  "bpm": 124,
+  "tono": -1,
+  "vol_musica": 0.65,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Cosas que orcas salvajes le han regalado a personas. La número uno no tiene sentido.",
+  "Número cinco: una foca.",
+  "Número cuatro: un ave marina.",
+  "Número tres: una tortuga marina.",
+  "Número dos: una medusa.",
+  "Y número uno… una simple tira de alga.",
+  "Son 34 casos reales, reunidos por científicos en un estudio publicado en 2025.",
+  "En casi todos, la orca soltó el regalo… y se quedó esperando la reacción de la persona.",
+  "Los científicos piden no aceptarlo nunca. ¿Qué crees que quería? Escríbelo."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "regalo"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "ranking",
+   "n": 5,
+   "icono": "foca",
+   "etiqueta": "UNA FOCA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "ranking",
+   "n": 4,
+   "icono": "ave",
+   "etiqueta": "UN AVE MARINA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ranking",
+   "n": 3,
+   "icono": "tortuga",
+   "etiqueta": "UNA TORTUGA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ranking",
+   "n": 2,
+   "icono": "medusa",
+   "etiqueta": "UNA MEDUSA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ranking",
+   "n": 1,
+   "icono": "alga",
+   "etiqueta": "¿ALGA?"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "contador",
+   "desde": 0,
+   "hasta": 34,
+   "unidad": "CASOS REALES · 2025"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "espera"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cta",
+   "texto": "¿QUÉ QUERÍA?",
+   "personaje": "orca"
+  }
+ ],
+ "descripcion_tiktok": "El regalo número 1 no tiene sentido 😂🐋 Orcas salvajes le han ofrecido comida a personas en 34 casos reales. ¿Qué crees que querían?",
+ "hashtags": "#orcas #top5 #animales #datoscuriosos #oceano #sabiasque",
+ "portada": {
+  "linea1": "REGALOS DE",
+  "linea2": "ORCAS: TOP 5",
+  "escena": "ranking",
+  "args": {
+   "n": 1,
+   "icono": "alga",
+   "etiqueta": "¿ALGA?"
+  },
+  "etiqueta": "EL #1 NO TIENE SENTIDO"
+ }
+}

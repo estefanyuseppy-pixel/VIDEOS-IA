@@ -1,0 +1,148 @@
+{
+ "titulo": "El caracol zombi (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (caracol zombi). Guion, voz, gráficos y música originales. Fuentes: Live Science, Animal Diversity Web, Discover Wildlife.",
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho": "NO ES UNA ORUGA",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "paleta": {
+  "fondo": [
+   "#16301c",
+   "#050d07"
+  ],
+  "fondo2": [
+   "#1f3d2a",
+   "#07140b"
+  ],
+  "texto": "#ffffff",
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#9be564",
+  "plastico": "#ffcf3f"
+ },
+ "resaltar": {
+  "parásito": "rojo",
+  "gusano": "rojo",
+  "caracol": "dato",
+  "pájaro": "plastico",
+  "pájaros": "plastico",
+  "oruga": "dato"
+ },
+ "audio": {
+  "bpm": 96,
+  "tono": -4,
+  "vol_musica": 0.55,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Este caracol tiene los ojos latiendo… y no es él quien manda.",
+  "Lo controla un parásito: un gusano llamado Leucochloridium.",
+  "Todo empieza con la caca de un pájaro, llena de huevos del gusano.",
+  "El caracol se la come sin saberlo… y los huevos se abren dentro de él.",
+  "Las crías crecen y se meten en sus tentáculos, justo donde están sus ojos.",
+  "Ahí laten, con rayas de colores, igualito a una oruga gordita.",
+  "Y algo cambia: el caracol infectado se va a lugares más iluminados y más altos.",
+  "Justo donde los pájaros lo pueden ver.",
+  "Un pájaro arranca el tentáculo pensando que es una oruga…",
+  "y el gusano llega a su destino: dentro del pájaro, donde se hace adulto y pone huevos.",
+  "Los huevos salen en la caca… y el ciclo vuelve a empezar.",
+  "Y muchas veces el caracol sobrevive: el tentáculo le vuelve a crecer.",
+  "¿Sabías que existía esto? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "caracol"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tentaculo",
+   "etiqueta": "LEUCOCHLORIDIUM"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "comer",
+   "pajaro": true,
+   "etiqueta": "CACA CON HUEVOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "comer",
+   "etiqueta": "SE LA COME"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "caracol",
+   "etiqueta": "LAS CRÍAS SUBEN A LOS OJOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "tentaculo",
+   "etiqueta": "PARECE UNA ORUGA"
+  },
+  {
+   "frases": [
+    6,
+    7
+   ],
+   "tipo": "subir",
+   "pajaro": true,
+   "etiqueta": "MÁS LUZ · MÁS ALTO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "ataque"
+  },
+  {
+   "frases": [
+    9,
+    10
+   ],
+   "tipo": "ciclo",
+   "gusano": true
+  },
+  {
+   "frases": [
+    11
+   ],
+   "tipo": "crece",
+   "etiqueta": "LE VUELVE A CRECER"
+  },
+  {
+   "frases": [
+    12
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "caracol"
+  }
+ ],
+ "descripcion_tiktok": "Este caracol no controla sus propios ojos 🐌😳 Un gusano parásito los hace latir como una oruga para que un pájaro se lo coma. Es real.",
+ "hashtags": "#caracolzombi #parasitos #naturaleza #ciencia #datoscuriosos #sabiasque #animales",
+ "portada": {
+  "linea1": "EL CARACOL",
+  "linea2": "ZOMBI",
+  "escena": "caracol",
+  "args": {},
+  "etiqueta": "SUS OJOS LATEN"
+ }
+}

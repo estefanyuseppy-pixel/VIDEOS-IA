@@ -365,6 +365,12 @@ def esc_cta(d, t, dur, P, a):
     burbuja(d, W / 2, 1050, pop(t, 0.1), a["texto"])
     if a.get("personaje") == "calamar":
         calamar(d, W / 2 + 250, 1250, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "orca":
+        orca(d, W / 2 + 80, 1420, 0.6 * pop(t, 0.4), t, mira=-1, presa="pez")
+    elif a.get("personaje") == "caracol":
+        caracol(d, W / 2 + 120, 1420, 0.8 * pop(t, 0.4), t)
+    elif a.get("personaje") == "persona":
+        figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
         bacteria(d, W / 2 + 230, 1380, 1.1 * pop(t, 0.4), t, P["bacteria"], boca=True)
 
@@ -372,6 +378,8 @@ def esc_cta(d, t, dur, P, a):
 def esc_numero(d, t, dur, P, a):
     s = pop(t, 0.0, 0.4)
     texto_centrado(d, W / 2, 960, a["n"], 520 * max(s, 0.01), a.get("color", P["dato"]), borde=12, color_borde="#111111")
+    if a.get("sub"):
+        etiqueta(d, W / 2, a.get("y_sub", 1330), a["sub"], pop(t, 0.35), tam=50)
 
 
 # ---------------------------------------------------------------- escenas: memoria
@@ -757,6 +765,493 @@ def esc_ficha(d, t, dur, P, a):
         y = 1250 + i * 110
         d.text((160, y), k, font=fuente(38, True), fill=hx("#9fc3ff"), anchor="lm")
         d.text((W - 160, y), v, font=fuente(48 * max(s, 0.3)), fill=hx(P["dato"]), anchor="rm")
+
+
+# ---------------------------------------------------------------- escenas: orcas
+def orca(d, cx, cy, s, t, mira=1, presa=None):
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 2.6) * 18 * s
+    lw = max(2, int(5 * s))
+    cuerpo = []
+    for k in range(25):
+        f = k / 24
+        x = cx + m * lerp(300, -330, f) * s
+        grosor = (115 * math.sin(math.pi * min(1, f * 1.15 + 0.08))) * s
+        cuerpo.append((x, cy - grosor + ond * f))
+    for k in range(24, -1, -1):
+        f = k / 24
+        x = cx + m * lerp(300, -330, f) * s
+        grosor = (95 * math.sin(math.pi * min(1, f * 1.15 + 0.08))) * s
+        cuerpo.append((x, cy + grosor + ond * f))
+    d.polygon(cuerpo, fill=hx("#14161c"), outline=hx("#000000"))
+    # vientre blanco
+    vientre = [(cx + m * 280 * s, cy + 20 * s), (cx + m * 120 * s, cy + 80 * s), (cx - m * 120 * s, cy + 70 * s),
+               (cx - m * 40 * s, cy + 30 * s), (cx + m * 200 * s, cy + 10 * s)]
+    d.polygon(vientre, fill=hx("#f4f4f0"))
+    # parche del ojo
+    d.ellipse([cx + m * 150 * s - 45 * s, cy - 55 * s, cx + m * 150 * s + 45 * s, cy - 25 * s], fill=hx("#f4f4f0"))
+    d.ellipse([cx + m * 205 * s - 9 * s, cy - 20 * s, cx + m * 205 * s + 9 * s, cy - 2 * s], fill=hx("#000000"))
+    # aleta dorsal
+    d.polygon([(cx + m * 20 * s, cy - 105 * s), (cx - m * 30 * s, cy - 330 * s), (cx - m * 110 * s, cy - 95 * s)],
+              fill=hx("#14161c"), outline=hx("#000000"))
+    # aleta pectoral
+    d.polygon([(cx + m * 120 * s, cy + 60 * s), (cx + m * 40 * s, cy + 190 * s + ond), (cx + m * 30 * s, cy + 70 * s)],
+              fill=hx("#14161c"))
+    # cola
+    xc, yc = cx - m * 330 * s, cy + ond
+    d.polygon([(xc, yc), (xc - m * 120 * s, yc - 90 * s), (xc - m * 70 * s, yc), (xc - m * 120 * s, yc + 90 * s)],
+              fill=hx("#14161c"), outline=hx("#000000"))
+    # silla gris
+    d.chord([cx - 120 * s, cy - 120 * s, cx + 40 * s, cy - 60 * s], 180, 360, fill=hx("#6d7280"))
+    if presa:
+        icono(d, presa, cx + m * 330 * s, cy + 40 * s, 0.55 * s, t)
+
+
+def bote(d, cx, cy, s, t, gente=2):
+    sube = math.sin(t * 2) * 8 * s
+    cy += sube
+    d.polygon([(cx - 260 * s, cy - 40 * s), (cx + 260 * s, cy - 40 * s), (cx + 190 * s, cy + 60 * s), (cx - 200 * s, cy + 60 * s)],
+              fill=hx("#f2efe6"), outline=hx("#111111"))
+    d.rectangle([cx - 260 * s, cy - 52 * s, cx + 260 * s, cy - 36 * s], fill=hx("#ff6a3d"), outline=hx("#111111"))
+    for i in range(gente):
+        x = cx - 90 * s + i * 150 * s
+        d.rounded_rectangle([x - 34 * s, cy - 150 * s, x + 34 * s, cy - 50 * s], 18 * s, fill=hx("#ffcf3f"), outline=hx("#111111"), width=3)
+        d.ellipse([x - 28 * s, cy - 210 * s, x + 28 * s, cy - 154 * s], fill=hx("#e9b88a"), outline=hx("#111111"), width=3)
+
+
+def agua(d, y, t, color="#1f6fb5", alfa=170):
+    pts = [(0, H)]
+    for k in range(0, 41):
+        x = k / 40 * W
+        pts.append((x, y + math.sin(t * 2 + k * 0.6) * 12))
+    pts.append((W, H))
+    d.polygon(pts, fill=hx(color, alfa))
+    d.line(pts[1:-1], fill=hx("#bfe3ff"), width=6)
+
+
+def icono(d, tipo, cx, cy, s, t):
+    """Dibujitos simples de presas/regalos."""
+    if s <= 0.02:
+        return
+    lw = max(2, int(4 * s))
+    if tipo == "pez":
+        d.ellipse([cx - 90 * s, cy - 40 * s, cx + 90 * s, cy + 40 * s], fill=hx("#9fc3ff"), outline=hx("#111111"), width=lw)
+        d.polygon([(cx - 80 * s, cy), (cx - 150 * s, cy - 50 * s), (cx - 150 * s, cy + 50 * s)], fill=hx("#9fc3ff"), outline=hx("#111111"))
+        d.ellipse([cx + 45 * s, cy - 15 * s, cx + 63 * s, cy + 3 * s], fill=hx("#111111"))
+    elif tipo == "foca":
+        d.ellipse([cx - 140 * s, cy - 50 * s, cx + 100 * s, cy + 60 * s], fill=hx("#8a8f99"), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + 50 * s, cy - 90 * s, cx + 160 * s, cy + 10 * s], fill=hx("#8a8f99"), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + 110 * s, cy - 60 * s, cx + 126 * s, cy - 44 * s], fill=hx("#111111"))
+        d.polygon([(cx - 130 * s, cy), (cx - 200 * s, cy - 40 * s), (cx - 200 * s, cy + 50 * s)], fill=hx("#8a8f99"), outline=hx("#111111"))
+    elif tipo == "ave":
+        d.ellipse([cx - 90 * s, cy - 45 * s, cx + 70 * s, cy + 55 * s], fill=hx("#2b2b2b"), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + 30 * s, cy - 100 * s, cx + 110 * s, cy - 20 * s], fill=hx("#2b2b2b"), outline=hx("#111111"), width=lw)
+        d.chord([cx - 70 * s, cy - 20 * s, cx + 60 * s, cy + 60 * s], 0, 180, fill=hx("#ffffff"))
+        d.polygon([(cx + 105 * s, cy - 70 * s), (cx + 160 * s, cy - 55 * s), (cx + 105 * s, cy - 45 * s)], fill=hx("#ffb02e"))
+        d.ellipse([cx + 70 * s, cy - 75 * s, cx + 84 * s, cy - 61 * s], fill=hx("#ffffff"))
+    elif tipo == "tortuga":
+        for ax, ay in ((-90, -50), (90, -50), (-90, 60), (90, 60)):
+            d.ellipse([cx + ax * s - 35 * s, cy + ay * s - 22 * s, cx + ax * s + 35 * s, cy + ay * s + 22 * s], fill=hx("#7bc47f"), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + 100 * s, cy - 30 * s, cx + 170 * s, cy + 30 * s], fill=hx("#7bc47f"), outline=hx("#111111"), width=lw)
+        d.ellipse([cx - 120 * s, cy - 80 * s, cx + 120 * s, cy + 80 * s], fill=hx("#3f8f4f"), outline=hx("#111111"), width=lw)
+        for k in range(5):
+            a = k / 5 * 2 * math.pi
+            d.regular_polygon((cx + math.cos(a) * 55 * s, cy + math.sin(a) * 35 * s, 26 * s), 6, fill=hx("#2e6b3a"))
+    elif tipo == "medusa":
+        for k in range(6):
+            x0 = cx - 70 * s + k * 28 * s
+            pts = [(x0 + math.sin(t * 4 + k + f * 6) * 14 * s, cy + f * 170 * s) for f in [i / 10 for i in range(11)]]
+            d.line(pts, fill=hx("#f6a6ff"), width=max(2, int(6 * s)))
+        d.chord([cx - 110 * s, cy - 110 * s, cx + 110 * s, cy + 50 * s], 180, 360, fill=hx("#f6a6ff", 220), outline=hx("#111111"))
+    elif tipo == "alga":
+        pts = [(cx + math.sin(t * 3 + f * 6) * 30 * s, cy + 130 * s - f * 260 * s) for f in [i / 12 for i in range(13)]]
+        d.line(pts, fill=hx("#6fbf3a"), width=max(4, int(30 * s)), joint="curve")
+        for i, (x, y) in enumerate(pts[2::2]):
+            sg = 1 if i % 2 else -1
+            d.ellipse([x + sg * 10 * s - 30 * s, y - 14 * s, x + sg * 10 * s + 30 * s, y + 14 * s], fill=hx("#8fd65a"))
+
+
+def esc_regalo(d, t, dur, P, a):
+    particulas(d, t, 25, "#ffffff")
+    agua(d, 1180, t)
+    bote(d, W / 2 + 230, 1150, 1.0, t, a.get("gente", 2))
+    sube = ease_out((t - 0.2) / 1.0)
+    orca(d, W / 2 - 120, lerp(1700, 1330, sube), 0.85, t, mira=1, presa=a.get("presa", "pez"))
+    agua(d, 1180, t, "#1f6fb5", 90)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 680, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46)
+    if a.get("pregunta"):
+        burbuja(d, W / 2 + 200, 800, 0.6 * pop(t, 0.6), a["pregunta"])
+
+
+def esc_regalos(d, t, dur, P, a):
+    particulas(d, t, 30)
+    orca(d, W / 2, 1180, 0.7 * pop(t, 0.05), t, mira=1)
+    items = a["items"]  # [[icono, texto]]
+    for i, (ic, txt) in enumerate(items):
+        ang = -math.pi / 2 + i / len(items) * 2 * math.pi
+        x, y = W / 2 + math.cos(ang) * 360, 1180 + math.sin(ang) * 420
+        s = pop(t, 0.3 + i * a.get("paso", 0.45))
+        if s > 0.02:
+            icono(d, ic, x, y - 30, 0.55 * s, t)
+            texto_centrado(d, x, y + 70, txt, 40 * s, "#ffffff", borde=5, color_borde="#111111")
+
+
+def esc_espera(d, t, dur, P, a):
+    particulas(d, t, 40)
+    orca(d, W / 2 - 160, 1150, 0.8, t, mira=1)
+    sube = math.sin(t * 2) * 15
+    icono(d, a.get("presa", "pez"), W / 2 + 300, 1200 + sube, 0.7, t)
+    n = int(t * 2.5) % 4
+    texto_centrado(d, W / 2 + 120, 850, "." * n + " " * (3 - n), 140, "#ffffff")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1520, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46)
+
+
+def esc_familia(d, t, dur, P, a):
+    particulas(d, t, 40)
+    for i, (x, y, s) in enumerate(((W / 2 - 150, 880, 0.55), (W / 2 + 180, 1140, 0.7), (W / 2 - 200, 1400, 0.45))):
+        orca(d, x + math.sin(t + i) * 30, y, s * pop(t, 0.1 + i * 0.2), t + i, mira=1 if i != 1 else -1)
+    k = (t * 0.6) % 1
+    icono(d, "pez", lerp(W / 2 - 40, W / 2 + 20, k), lerp(950, 1300, k), 0.35, t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1680, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44)
+
+
+def esc_peligro(d, t, dur, P, a):
+    particulas(d, t, 30)
+    orca(d, W / 2, 1300, 0.85, t, mira=-1, presa=a.get("presa"))
+    s = pop(t, 0.3, 0.4)
+    if s > 0.02:
+        cx, cy, r = W / 2, 820, 170 * s
+        d.regular_polygon((cx, cy, r), 3, fill=hx(P["rojo"]), outline=hx("#111111"))
+        texto_centrado(d, cx, cy + 25 * s, "!", 170 * s, "#ffffff")
+    etiqueta(d, W / 2, 1650, a.get("etiqueta", "NO LO ACEPTES"), pop(t, 0.6), fondo_c=P["rojo"], texto_c="#ffffff", tam=50)
+
+
+def esc_ranking(d, t, dur, P, a):
+    particulas(d, t, 30)
+    s = pop(t, 0.0, 0.4)
+    texto_centrado(d, W / 2, 700, f"#{a['n']}", 230 * max(s, 0.01), P["dato"], borde=12, color_borde="#111111")
+    icono(d, a["icono"], W / 2, 1120, 1.5 * pop(t, 0.25, 0.4), t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1420, a["etiqueta"], pop(t, 0.45), tam=54)
+
+
+# ---------------------------------------------------------------- escenas: caracol zombi
+def caracol(d, cx, cy, s, t, infectado=True, sin_ojo=False, mira=1):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(5 * s))
+    # cuerpo
+    d.rounded_rectangle([cx - 260 * s, cy + 40 * s, cx + 230 * s, cy + 120 * s], 40 * s, fill=hx("#d9c7a3"), outline=hx("#111111"), width=lw)
+    # concha (espiral)
+    sx, sy = cx - m * 60 * s, cy - 40 * s
+    d.ellipse([sx - 170 * s, sy - 160 * s, sx + 170 * s, sy + 150 * s], fill=hx("#b9773a"), outline=hx("#111111"), width=lw)
+    for k in range(1, 4):
+        r = 160 * s * (1 - k * 0.24)
+        d.arc([sx - r + k * 10 * s, sy - r, sx + r + k * 10 * s, sy + r], 0, 300, fill=hx("#7a4a1f"), width=max(2, int(8 * s)))
+    # tentáculos (ojos)
+    hx0 = cx + m * 200 * s
+    for j, dx in enumerate((-20, 40)):
+        base = (hx0 + m * dx * s * 0.3, cy + 50 * s)
+        tip = (hx0 + m * (dx + 40) * s, cy - 170 * s + math.sin(t * 3 + j) * 8 * s)
+        if infectado and j == 1 and not sin_ojo:
+            # tentáculo hinchado con bandas que laten
+            pul = 1 + 0.18 * math.sin(t * 2 * math.pi * 1.3)
+            ancho = 46 * s * pul
+            d.line([base, tip], fill=hx("#9be564"), width=int(ancho * 2))
+            for b in range(5):
+                f = (b / 5 + t * 0.6) % 1
+                x = lerp(base[0], tip[0], f)
+                y = lerp(base[1], tip[1], f)
+                d.ellipse([x - ancho, y - 14 * s, x + ancho, y + 14 * s], fill=hx("#2f7d32"))
+            d.ellipse([tip[0] - ancho, tip[1] - ancho, tip[0] + ancho, tip[1] + ancho], fill=hx("#9be564"), outline=hx("#111111"), width=lw)
+        elif j == 1 and sin_ojo:
+            tip = (lerp(base[0], tip[0], 0.35), lerp(base[1], tip[1], 0.35))
+            d.line([base, tip], fill=hx("#d9c7a3"), width=int(18 * s))
+        else:
+            d.line([base, tip], fill=hx("#d9c7a3"), width=int(16 * s))
+            d.ellipse([tip[0] - 14 * s, tip[1] - 14 * s, tip[0] + 14 * s, tip[1] + 14 * s], fill=hx("#2b2b2b"))
+
+
+def pajaro(d, cx, cy, s, t, mira=1, aleteo=True):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    al = math.sin(t * 14) * 60 * s if aleteo else 0
+    d.ellipse([cx - 110 * s, cy - 60 * s, cx + 90 * s, cy + 60 * s], fill=hx("#4a7bd1"), outline=hx("#111111"), width=lw)
+    d.polygon([(cx - m * 100 * s, cy), (cx - m * 190 * s, cy - 40 * s), (cx - m * 190 * s, cy + 40 * s)], fill=hx("#2f5aa8"), outline=hx("#111111"))
+    d.polygon([(cx - 40 * s, cy - 20 * s), (cx + 40 * s, cy - 20 * s), (cx - 10 * s, cy - 110 * s - al)], fill=hx("#2f5aa8"), outline=hx("#111111"))
+    hx1 = cx + m * 90 * s
+    d.ellipse([hx1 - 50 * s, cy - 90 * s, hx1 + 50 * s, cy + 10 * s], fill=hx("#4a7bd1"), outline=hx("#111111"), width=lw)
+    d.polygon([(hx1 + m * 40 * s, cy - 50 * s), (hx1 + m * 110 * s, cy - 35 * s), (hx1 + m * 40 * s, cy - 20 * s)], fill=hx("#ffb02e"), outline=hx("#111111"))
+    d.ellipse([hx1 + m * 10 * s - 9 * s, cy - 58 * s, hx1 + m * 10 * s + 9 * s, cy - 40 * s], fill=hx("#111111"))
+
+
+def huevos(d, cx, cy, s, t, n=9, color="#f5e6a8"):
+    rnd = random.Random(4)
+    for i in range(n):
+        x, y = cx + rnd.uniform(-70, 70) * s, cy + rnd.uniform(-30, 30) * s
+        r = 13 * s
+        d.ellipse([x - r, y - r * 0.8, x + r, y + r * 0.8], fill=hx(color), outline=hx("#111111"), width=2)
+
+
+def caca(d, cx, cy, s):
+    d.ellipse([cx - 110 * s, cy - 40 * s, cx + 110 * s, cy + 40 * s], fill=hx("#f2f2ee"), outline=hx("#111111"), width=3)
+    d.ellipse([cx - 50 * s, cy - 30 * s, cx + 40 * s, cy + 10 * s], fill=hx("#5a4e3a"))
+
+
+def suelo(d, y, color="#2e5e2a"):
+    d.rectangle([0, y, W, H], fill=hx(color))
+    for i in range(30):
+        x = i * 38 + 10
+        d.line([(x, y), (x + 8, y - 30 - (i * 7) % 25)], fill=hx("#4f9a3f"), width=6)
+
+
+def esc_caracol(d, t, dur, P, a):
+    suelo(d, 1450)
+    caracol(d, W / 2, 1270, 1.25 * pop(t, 0.05, 0.5), t, infectado=a.get("infectado", True), sin_ojo=a.get("sin_ojo", False))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1640, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+    if a.get("pregunta"):
+        texto_centrado(d, W / 2, 700, a["pregunta"], 120 * max(pop(t, 0.2), 0.01), P["dato"], borde=10, color_borde="#111111")
+
+
+def esc_tentaculo(d, t, dur, P, a):
+    cx, y0, y1 = W / 2, a.get("y0", 1650), 650
+    pul = 1 + 0.15 * math.sin(t * 2 * math.pi * 1.3)
+    ancho = 170 * pul
+    d.rounded_rectangle([cx - ancho, y1, cx + ancho, y0], int(ancho), fill=hx("#9be564"), outline=hx("#111111"), width=8)
+    for b in range(7):
+        f = (b / 7 + t * 0.35) % 1
+        y = lerp(y0 - 60, y1 + 60, f)
+        d.ellipse([cx - ancho + 10, y - 38, cx + ancho - 10, y + 38], fill=hx("#2f7d32"))
+    d.ellipse([cx - 40, y1 + 30, cx + 40, y1 + 110], fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 560, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46)
+
+
+def esc_comer(d, t, dur, P, a):
+    suelo(d, 1450)
+    caca(d, W / 2 + 230, 1420, 1.1)
+    huevos(d, W / 2 + 230, 1405, 0.9, t, 7)
+    x = lerp(-200, W / 2 - 60, ease_out(t / max(dur * 0.6, 0.5)))
+    caracol(d, x, 1300, 0.9, t, infectado=a.get("infectado", False))
+    if a.get("pajaro"):
+        y = lerp(500, 820, ease_out(t / 1.0))
+        pajaro(d, W / 2 + 200, y, 0.9, t, mira=-1)
+        k = clamp((t - 0.8) / 0.8)
+        if k > 0:
+            caca(d, W / 2 + 230, lerp(880, 1420, k ** 2), 0.8 * (1 - 0.2 * k))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 650, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44)
+
+
+def esc_subir(d, t, dur, P, a):
+    k = ease_out(t / max(dur * 0.9, 0.5))
+    d.ellipse([W - 330, 520, W - 130, 720], fill=hx("#ffd84a"))
+    for i in range(10):
+        ang = i / 10 * 2 * math.pi + t * 0.3
+        d.line([(W - 230 + math.cos(ang) * 120, 620 + math.sin(ang) * 120), (W - 230 + math.cos(ang) * 170, 620 + math.sin(ang) * 170)],
+               fill=hx("#ffd84a"), width=8)
+    d.rectangle([W / 2 - 30, 700, W / 2 + 30, 1750], fill=hx("#4f9a3f"), outline=hx("#111111"), width=4)
+    d.ellipse([W / 2 - 10, 640, W / 2 + 190, 740], fill=hx("#6fbf3a"), outline=hx("#111111"), width=4)
+    suelo(d, 1720)
+    caracol(d, W / 2 + 40, lerp(1600, 800, k), 0.6, t, infectado=True)
+    if a.get("pajaro") and t > 1.0:
+        pajaro(d, lerp(-200, 200, ease_out((t - 1.0) / 1.0)), 1100, 0.8, t, mira=1)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2 - 200, 1500, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=40)
+
+
+def esc_ataque(d, t, dur, P, a):
+    suelo(d, 1450)
+    golpe = a.get("golpe", 1.0)
+    caracol(d, W / 2 - 120, 1300, 1.0, t, infectado=True, sin_ojo=t > golpe)
+    if t < golpe:
+        x, y = lerp(W + 200, W / 2 + 160, ease_out(t / golpe)), lerp(500, 1000, ease_out(t / golpe))
+    else:
+        k = ease_out((t - golpe) / 1.0)
+        x, y = lerp(W / 2 + 160, W + 300, k), lerp(1000, 450, k)
+    pajaro(d, x, y, 1.0, t, mira=-1)
+    if t > golpe:
+        d.line([(x - 110, y - 30), (x - 110, y + 60)], fill=hx("#9be564"), width=40)
+        texto_centrado(d, W / 2, 700, "¡ÑAM!", 150 * max(pop(t, golpe, 0.3), 0.01), P["rojo"], borde=10, color_borde="#111111")
+
+
+def esc_ciclo(d, t, dur, P, a):
+    cx, cy, r = W / 2, a.get("cy", 1130), 400
+    nodos = [("pajaro", "PÁJARO"), ("caca", "HUEVOS EN LA CACA"), ("caracol", "CARACOL")]
+    k = ease_out((t - 0.2) / max(dur * 0.7, 0.6))
+    d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * k, fill=hx(P["dato"]), width=14)
+    for i, (tipo, txt) in enumerate(nodos):
+        ang = -math.pi / 2 + i / 3 * 2 * math.pi
+        x, y = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+        s = pop(t, 0.1 + i * a.get("paso", 0.6))
+        if s <= 0.02:
+            continue
+        d.ellipse([x - 150 * s, y - 150 * s, x + 150 * s, y + 150 * s], fill=hx("#ffffff", 40), outline=hx("#ffffff"), width=5)
+        if tipo == "pajaro":
+            pajaro(d, x, y + 10, 0.6 * s, t)
+        elif tipo == "caca":
+            caca(d, x, y, 0.7 * s)
+            huevos(d, x, y - 5, 0.55 * s, t, 6)
+        else:
+            caracol(d, x + 20, y - 20, 0.4 * s, t)
+        texto_centrado(d, x, y + 190 * s, txt, 38 * s, "#ffffff", borde=5, color_borde="#111111", ancho_max=min(440, 2 * (W - x) - 60, 2 * x - 60))
+    if a.get("gusano"):
+        ang = -math.pi / 2 + (t * 0.8 % 1) * 2 * math.pi
+        x, y = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+        d.ellipse([x - 22, y - 22, x + 22, y + 22], fill=hx(P["rojo"]), outline=hx("#111111"), width=4)
+
+
+def esc_crece(d, t, dur, P, a):
+    suelo(d, 1450)
+    caracol(d, W / 2, 1270, 1.2, t, infectado=False)
+    k = ease_out((t - 0.3) / max(dur * 0.8, 0.5))
+    # el tentáculo vuelve a crecer: dibujar flecha de crecimiento
+    x, y = W / 2 + 270, 1320
+    d.line([(x, y - 30), (x + 40, y - 30 - 260 * k)], fill=hx("#d9c7a3"), width=18)
+    texto_centrado(d, W / 2 + 330, 1000 - 200 * k, "+", 120 * max(pop(t, 0.3), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 660, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44)
+
+
+# ---------------------------------------------------------------- escenas: trasplante de brazos
+def figura(d, cx, base, s, brazos=0.0, color="#3f6bff", brillo=False, abrazo=0.0):
+    """Persona genérica (no representa a nadie real). brazos 0..1 = aparecen."""
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    if brazos > 0.01:
+        for sg in (-1, 1):
+            hombro = (cx + sg * 60 * s, base - 210 * s)
+            codo = (cx + sg * lerp(85, 120, abrazo) * s, base - lerp(130, 190, abrazo) * s)
+            mano = (cx + sg * lerp(95, 40, abrazo) * s, base - lerp(55, 175, abrazo) * s)
+            col = hx(P_BRILLO if brillo else "#e9b88a", int(255 * brazos))
+            d.line([hombro, codo, mano], fill=col, width=int(30 * s), joint="curve")
+            d.ellipse([mano[0] - 18 * s, mano[1] - 18 * s, mano[0] + 18 * s, mano[1] + 18 * s], fill=col)
+    persona(d, cx, base, s, color)
+    if brazos < 0.99 and not brillo:
+        for sg in (-1, 1):  # muñones
+            d.ellipse([cx + sg * 58 * s - 16 * s, base - 225 * s, cx + sg * 58 * s + 16 * s, base - 190 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+
+
+P_BRILLO = "#c8f53b"
+
+
+def esc_brazos(d, t, dur, P, a):
+    ap = clamp((t - a.get("aparecen", 99)) / 0.8)
+    figura(d, W / 2, 1520, 2.4 * pop(t, 0.05, 0.5), brazos=ap, brillo=0 < ap < 1)
+    if ap >= 1:
+        figura(d, W / 2, 1520, 2.4, brazos=1.0)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1660, a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", "#f2efe6"), tam=46, sub=a.get("sub"))
+    if a.get("arriba"):
+        etiqueta(d, W / 2, 620, a["arriba"], pop(t, 0.3), fondo_c=P["dato"], tam=46)
+
+
+def esc_rayo(d, t, dur, P, a):
+    # poste y cables
+    for x in (220, 860):
+        d.rectangle([x - 18, 620, x + 18, 1650], fill=hx("#8a6a4a"), outline=hx("#111111"), width=4)
+        d.rectangle([x - 110, 660, x + 110, 690], fill=hx("#8a6a4a"), outline=hx("#111111"), width=4)
+    for dy in (0, 40):
+        pts = [(220 + 110 * (-1) ** i, 660 + dy) for i in range(1)]
+        d.line([(110, 665 + dy), (W - 110, 665 + dy)], fill=hx("#222222"), width=5)
+    persona(d, W / 2, 1650, 1.2, "#ff8a3d")
+    if t > a.get("chispa", 0.8):
+        rnd = random.Random(int(t * 12))
+        x, y = W / 2, 680
+        pts = [(x, y)]
+        for _ in range(6):
+            x += rnd.uniform(-60, 60)
+            y += 110
+            pts.append((x, y))
+        d.line(pts, fill=hx("#fff36b"), width=14)
+        d.line(pts, fill=hx("#ffffff"), width=5)
+        if int(t * 12) % 2 == 0:
+            d.rectangle([0, 0, W, H], fill=hx("#ffffff", 40))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1760, a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=44)
+
+
+def esc_quirofano(d, t, dur, P, a):
+    oy = a.get("dy", 0)
+    # lámpara
+    d.ellipse([W / 2 - 220, (560 + oy), W / 2 + 220, (700 + oy)], fill=hx("#e6e6e6"), outline=hx("#111111"), width=5)
+    d.polygon([(W / 2 - 200, (650 + oy)), (W / 2 + 200, (650 + oy)), (W / 2 + 380, (1350 + oy)), (W / 2 - 380, (1350 + oy))], fill=hx("#fff6c8", 35))
+    d.rounded_rectangle([140, (1260 + oy), W - 140, (1340 + oy)], 20, fill=hx("#9fd3c7"), outline=hx("#111111"), width=5)
+    d.rectangle([W / 2 - 20, (1340 + oy), W / 2 + 20, (1560 + oy)], fill=hx("#8a8f99"), outline=hx("#111111"), width=4)
+    # equipo médico
+    for i in range(5):
+        x = 190 + i * 175
+        persona(d, x, (1260 + oy) - (0 if i % 2 else 20), 0.7 * pop(t, 0.1 + i * 0.1), "#2fa38f")
+    k = ease_out((t - 0.2) / max(dur * 0.7, 0.6))
+    horas = int(round(a.get("horas", 15) * k))
+    d.rounded_rectangle([110, (1420 + oy), 470, (1600 + oy)], 24, fill=hx("#000000", 160), outline=hx(P["dato"]), width=4)
+    d.text((290, (1460 + oy)), "HORAS", font=fuente(30, True), fill=hx("#9fc3ff"), anchor="mm")
+    d.text((290, (1535 + oy)), f"{horas}", font=fuente(90), fill=hx(P["dato"]), anchor="mm")
+    d.rounded_rectangle([W - 470, (1420 + oy), W - 110, (1600 + oy)], 24, fill=hx("#000000", 160), outline=hx(P["dato"]), width=4)
+    d.text((W - 290, (1460 + oy)), "ESPECIALISTAS", font=fuente(30, True), fill=hx("#9fc3ff"), anchor="mm")
+    d.text((W - 290, (1535 + oy)), f"≈{int(round(a.get('equipo', 50) * k))}", font=fuente(90), fill=hx(P["dato"]), anchor="mm")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, (1720 + oy), a["etiqueta"], pop(t, 0.4), tam=40)
+
+
+def esc_nervio(d, t, dur, P, a):
+    k = ease_out((t - 0.2) / max(dur * 0.9, 0.6))
+    y = 1150
+    d.rounded_rectangle([120, y - 70, W - 120, y + 70], 70, fill=hx("#e9b88a"), outline=hx("#111111"), width=6)
+    x1 = lerp(160, W - 160, k)
+    pts = [(lerp(160, x1, f / 30), y + math.sin(f * 0.9 + t * 3) * 14) for f in range(31)]
+    d.line(pts, fill=hx(P["dato"]), width=14)
+    d.ellipse([x1 - 20, y - 20, x1 + 20, y + 20], fill=hx(P["dato"]), outline=hx("#111111"), width=4)
+    texto_centrado(d, W / 2, 800, a.get("grande", "≈ 1 mm"), 150 * max(pop(t, 0.1), 0.01), P["dato"], borde=10, color_borde="#111111")
+    texto_centrado(d, W / 2, 920, a.get("sub", "POR DÍA"), 56 * max(pop(t, 0.2), 0.01), "#ffffff", media=True, borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1420, a["etiqueta"], pop(t, 0.5), tam=42)
+
+
+def esc_pastillas(d, t, dur, P, a):
+    rnd = random.Random(8)
+    for i in range(14):
+        s = pop(t, 0.1 + i * 0.06)
+        if s <= 0.02:
+            continue
+        x, y = rnd.uniform(160, W - 160), rnd.uniform(750, 1400)
+        ang = rnd.uniform(0, math.pi)
+        dx, dy = math.cos(ang) * 60 * s, math.sin(ang) * 60 * s
+        d.line([(x - dx, y - dy), (x, y)], fill=hx("#ffffff"), width=int(50 * s))
+        d.line([(x, y), (x + dx, y + dy)], fill=hx(P["rojo"]), width=int(50 * s))
+    etiqueta(d, W / 2, 1560, a.get("etiqueta", "DE POR VIDA"), pop(t, 0.6), fondo_c=P["dato"], tam=54)
+
+
+def esc_logros(d, t, dur, P, a):
+    figura(d, 250, 1500, 1.3, brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
+    for i, txt in enumerate(a["items"]):
+        s = pop(t, 0.2 + i * a.get("paso", 0.8))
+        if s <= 0.02:
+            continue
+        y = 800 + i * 230
+        d.rounded_rectangle([450, y - 75, 1010, y + 75], 30, fill=hx(P["dato"]), outline=hx("#111111"), width=5)
+        texto_centrado(d, 730, y, "✓ " + txt if False else txt, 50 * s, "#111111", ancho_max=520)
+        d.ellipse([420, y - 34, 488, y + 34], fill=hx("#ffffff"), outline=hx("#111111"), width=4)
+        d.line([(436, y), (452, y + 18), (474, y - 18)], fill=hx("#1b9e3e"), width=8)
+
+
+def esc_fecha(d, t, dur, P, a):
+    s = pop(t, 0.0, 0.4)
+    texto_centrado(d, W / 2, 720, a["anio"], 260 * max(s, 0.01), P["dato"], borde=14, color_borde="#111111")
+    if a.get("figura") is not None:
+        figura(d, W / 2, a.get("base", 1450), 1.5 * pop(t, 0.2), brazos=a["figura"])
+    if a.get("texto"):
+        etiqueta(d, W / 2, a.get("y_texto", 1540), a["texto"], pop(t, 0.4), tam=46)
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

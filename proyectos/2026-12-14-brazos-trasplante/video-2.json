@@ -1,0 +1,134 @@
+{
+ "titulo": "La línea de tiempo de sus nuevos brazos (versión alternativa)",
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "paleta": {
+  "fondo": [
+   "#1a1a2e",
+   "#000000"
+  ],
+  "fondo2": [
+   "#2e1a1a",
+   "#050000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#cfcfcf",
+  "bacteria": "#ffe14d",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "brazos": "dato",
+  "bien": "dato",
+  "nadie": "rojo",
+  "1998.": "rojo",
+  "2021.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": 1,
+  "vol_musica": 0.65,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "23 años sin brazos. Mira cómo cambió su vida.",
+  "1998. Un electricista islandés recibe una descarga mientras repara una línea eléctrica.",
+  "Le amputan los dos brazos.",
+  "Nadie en el mundo había trasplantado nunca dos brazos con hombros.",
+  "2021. En Lyon, Francia, unos 50 especialistas lo intentan durante 15 horas.",
+  "Y sale bien.",
+  "Después de meses de terapia, empieza a mover sus nuevos brazos.",
+  "Hoy puede abrazar a sus nietos y andar en bicicleta.",
+  "Se llama Felix Gretarsson. ¿Qué es lo primero que harías tú? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "brazos",
+   "aparecen": 1.3
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "rayo"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "fecha",
+   "anio": "1998",
+   "figura": 0.0,
+   "base": 1380,
+   "texto": "SIN BRAZOS",
+   "y_texto": 1465
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "numero",
+   "n": "0",
+   "sub": "TRASPLANTES ASÍ",
+   "y_sub": 1330
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "quirofano",
+   "horas": 15,
+   "equipo": 50,
+   "dy": -160
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "brazos",
+   "aparecen": 0.3,
+   "arriba": "PRIMERO DEL MUNDO"
+  },
+  {
+   "frases": [
+    6,
+    7
+   ],
+   "tipo": "logros",
+   "items": [
+    "MOVER LOS BRAZOS",
+    "ABRAZAR A SUS NIETOS",
+    "ANDAR EN BICI"
+   ],
+   "paso": 1.4
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "persona"
+  }
+ ],
+ "descripcion_tiktok": "1998: pierde los dos brazos. 2021: recibe dos nuevos 🙌 El primer trasplante de ambos brazos y hombros del mundo. ¿Qué harías tú primero?",
+ "hashtags": "#historiasreales #trasplante #medicina #superacion #historias #viral",
+ "portada": {
+  "linea1": "1998 → 2021",
+  "linea2": "BRAZOS NUEVOS",
+  "escena": "brazos",
+  "args": {
+   "aparecen": 0.0
+  },
+  "etiqueta": "HISTORIA REAL"
+ }
+}

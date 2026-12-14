@@ -1,0 +1,158 @@
+{
+ "titulo": "23 años sin brazos y le trasplantaron dos nuevos (réplica mejorada)",
+ "referencia": "Tema de @kevin_barranco (trasplante de brazos). Guion, voz, gráficos y música originales. Fuentes: RTÉ, Iceland Monitor, Yahoo News/PA, Aleteia.",
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho": "23 AÑOS SIN BRAZOS",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.8,
+ "paleta": {
+  "fondo": [
+   "#0d2f36",
+   "#030b0d"
+  ],
+  "fondo2": [
+   "#123a44",
+   "#041013"
+  ],
+  "texto": "#ffffff",
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fe3ff"
+ },
+ "resaltar": {
+  "brazos": "dato",
+  "mundo": "dato",
+  "rechace": "rojo",
+  "descarga": "rojo"
+ },
+ "audio": {
+  "bpm": 82,
+  "tono": 0,
+  "vol_musica": 0.55,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Perdió los dos brazos… y 23 años después le pusieron unos nuevos.",
+  "En 1998, Felix Gretarsson, un electricista de Islandia, recibió una descarga mientras reparaba una línea eléctrica.",
+  "Sus brazos quedaron tan dañados que los médicos tuvieron que amputarlos.",
+  "Pasaron muchos años hasta que un equipo aceptó intentar algo que nunca se había hecho.",
+  "En enero de 2021, en Lyon, Francia, por fin llegó el día.",
+  "Unos 50 especialistas trabajaron durante unas 15 horas.",
+  "Le trasplantaron los dos brazos completos, con hombros incluidos. Era la primera vez en el mundo.",
+  "Los nervios crecen muy lento, más o menos un milímetro por día… así que avanzó de a poco.",
+  "Hoy puede doblar sus nuevos bíceps, abrazar a su familia y hasta andar en bicicleta.",
+  "Pero tendrá que tomar medicamentos toda su vida para que su cuerpo no los rechace.",
+  "¿Te imaginas volver a abrazar después de 23 años? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "brazos",
+   "aparecen": 1.4
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "rayo",
+   "etiqueta": "1998 · ISLANDIA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "brazos",
+   "etiqueta": "AMPUTADOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tiempo",
+   "grande": "23 AÑOS",
+   "etiqueta": "1998 → 2021",
+   "vel": 0.8
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "fecha",
+   "anio": "2021",
+   "texto": "LYON, FRANCIA",
+   "y_texto": 1150
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "quirofano",
+   "horas": 15,
+   "equipo": 50
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "brazos",
+   "aparecen": 0.5,
+   "arriba": "BRAZOS + HOMBROS",
+   "etiqueta": "PRIMERO DEL MUNDO",
+   "color_etq": "#c8f53b"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "nervio",
+   "etiqueta": "LOS NERVIOS CRECEN LENTO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "logros",
+   "items": [
+    "DOBLAR EL BÍCEPS",
+    "ABRAZAR",
+    "ANDAR EN BICI"
+   ],
+   "paso": 1.0
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "pastillas",
+   "etiqueta": "MEDICAMENTOS DE POR VIDA"
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "persona"
+  }
+ ],
+ "descripcion_tiktok": "Perdió los dos brazos en 1998 y en 2021 recibió el primer trasplante de ambos brazos y hombros del mundo 💪 Hoy puede volver a abrazar. Historia real.",
+ "hashtags": "#historiasreales #medicina #trasplante #superacion #ciencia #sabiasque #historias",
+ "portada": {
+  "linea1": "23 AÑOS SIN",
+  "linea2": "BRAZOS",
+  "escena": "brazos",
+  "args": {
+   "aparecen": 0.0,
+   "arriba": "Y LE PUSIERON NUEVOS"
+  },
+  "etiqueta": "HISTORIA REAL"
+ }
+}

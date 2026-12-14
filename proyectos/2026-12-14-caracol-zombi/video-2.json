@@ -1,0 +1,120 @@
+{
+ "titulo": "¿Oruga o caracol? (versión alternativa)",
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 0.8,
+ "paleta": {
+  "fondo": [
+   "#2a1240",
+   "#05000a"
+  ],
+  "fondo2": [
+   "#1b2a12",
+   "#020500"
+  ],
+  "texto": "#ffffff",
+  "dato": "#9be564",
+  "rojo": "#ff3b8a",
+  "gris": "#cfcfcf",
+  "bacteria": "#9be564",
+  "plastico": "#ffcf3f"
+ },
+ "resaltar": {
+  "oruga": "dato",
+  "caracol": "dato",
+  "gusano": "rojo",
+  "zombi": "rojo",
+  "pájaro": "plastico"
+ },
+ "audio": {
+  "bpm": 120,
+  "tono": -3,
+  "vol_musica": 0.65,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Esto es una oruga?",
+  "No. Es el ojo de un caracol… secuestrado por un gusano.",
+  "El gusano entra cuando el caracol come caca de pájaro con sus huevos.",
+  "Sus crías llenan los tentáculos y laten con colores, para parecer comida.",
+  "Y el caracol, como hipnotizado, sube a donde más se le ve.",
+  "Un pájaro lo ataca, se traga al gusano… y el gusano crece dentro del pájaro.",
+  "Pájaro, caca, caracol, pájaro. Un ciclo perfecto.",
+  "Le dicen el caracol zombi. ¿Te da miedo o curiosidad? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tentaculo",
+   "y0": 1450
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "caracol"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "comer",
+   "pajaro": true,
+   "etiqueta": "CACA CON HUEVOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tentaculo",
+   "y0": 1450,
+   "etiqueta": "PARECE COMIDA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "subir"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ataque"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "ciclo",
+   "cy": 1020,
+   "paso": 0.35,
+   "gusano": true
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿MIEDO?",
+   "personaje": "caracol"
+  }
+ ],
+ "descripcion_tiktok": "¿Oruga o caracol? 🐛🐌 Spoiler: es un caracol controlado por un gusano. Le dicen el caracol zombi.",
+ "hashtags": "#caracolzombi #parasitos #naturaleza #datoscuriosos #ciencia #animales",
+ "portada": {
+  "linea1": "¿ESTO ES UNA",
+  "linea2": "ORUGA?",
+  "escena": "tentaculo",
+  "args": {
+   "y0": 1600
+  },
+  "etiqueta": "NO. MIRA BIEN"
+ }
+}
