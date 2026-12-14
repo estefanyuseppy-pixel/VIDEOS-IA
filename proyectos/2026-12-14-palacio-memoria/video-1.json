@@ -1,0 +1,41 @@
+{
+  "titulo": "El truco de memoria de 2.500 años (réplica mejorada)",
+  "referencia": "Tema y estilo inspirados en @dateunshortxtra. Guion, voz, gráficos y música originales.",
+  "voz": "es-MX-JorgeNeural",
+  "velocidad": "+6%",
+  "gancho": "EL TRUCO DE 2.500 AÑOS",
+  "gancho_dur": 2.4,
+  "aviso_ia": "Voz y animación hechas con IA",
+  "estilo_sub": "arriba",
+  "palabras_sub": 4,
+  "paleta": {"fondo": ["#141a33", "#070912"], "fondo2": ["#2437c4", "#0f1a6e"],
+             "texto": "#ffffff", "dato": "#c8f53b", "rojo": "#ff4a3d", "gris": "#9aa3c0",
+             "bacteria": "#7ed957", "plastico": "#5aa9ff"},
+  "resaltar": {"memoria": "rojo", "techo": "rojo", "simónides": "dato", "lugares": "rojo", "hipocampo": "dato", "palacio": "rojo"},
+  "audio": {"bpm": 98, "tono": -2, "vol_musica": 0.5, "vol_fx": 0.45},
+  "guion": [
+    "Un techo se derrumbó hace 2.500 años… y así nació el mejor truco de memoria del mundo.",
+    "Cuenta la leyenda que el poeta griego Simónides salió un momento de un banquete.",
+    "Y justo entonces, el techo se vino abajo.",
+    "Nadie podía reconocer a los invitados… pero él sí.",
+    "Recordaba exactamente en qué lugar estaba sentado cada uno.",
+    "Y así descubrió algo: el cerebro recuerda muchísimo mejor los lugares.",
+    "Hoy se llama el palacio de la memoria: imaginas tu casa, y en cada cuarto dejas algo que quieres recordar.",
+    "Los taxistas de Londres hacen algo parecido: tienen que memorizar unas 25.000 calles.",
+    "Y cuando escanearon su cerebro, una parte del hipocampo era más grande que la de otras personas.",
+    "En 2017, gente común practicó este truco 30 minutos al día.",
+    "En seis semanas pasaron de recordar 26 palabras… a más de 60.",
+    "¿Qué cuarto de tu casa usarías primero? Te leo."
+  ],
+  "escenas": [
+    {"frases": [0], "tipo": "cerebros", "izq": "ANTES", "der": "CON EL TRUCO"},
+    {"frases": [1, 2], "tipo": "templo", "cae": 4.6, "leyenda": "GRECIA · HACE 2.500 AÑOS"},
+    {"frases": [3, 4], "tipo": "mesa", "texto": "RECORDABA CADA LUGAR"},
+    {"frases": [5, 6], "tipo": "casa", "items": ["LECHE", "LLAVES", "PAN", "JABÓN", "LIBRO"]},
+    {"frases": [7], "tipo": "mapa", "hasta": 25000},
+    {"frases": [8], "tipo": "cerebros", "izq": "OTRAS PERSONAS", "der": "TAXISTAS"},
+    {"frases": [9, 10], "tipo": "barras", "maximo": 72, "titulo": "PALABRAS RECORDADAS (DE 72)",
+     "filas": [["Antes de entrenar", 26, "gris"], ["Después de 6 semanas", 62, "dato"]]},
+    {"frases": [11], "tipo": "casa", "items": ["?", "?", "?", "?", "?"]}
+  ]
+}

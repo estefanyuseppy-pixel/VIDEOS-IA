@@ -75,7 +75,7 @@ def fondo(c1, c2, puntos=True):
         rad = 1.2 + 2.6 * (yy / H)
         mask = (cx ** 2 + cy ** 2) < rad ** 2
         arr[mask] = arr[mask] * 0.82
-    return Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
 
 
 # ---------------------------------------------------------------- dibujos
@@ -369,6 +369,176 @@ def esc_cta(d, t, dur, P, a):
 def esc_numero(d, t, dur, P, a):
     s = pop(t, 0.0, 0.4)
     texto_centrado(d, W / 2, 960, a["n"], 520 * max(s, 0.01), a.get("color", P["dato"]), borde=12, color_borde="#111111")
+
+
+# ---------------------------------------------------------------- escenas: memoria
+def persona(d, cx, base, s, color="#3f6bff", piel="#e9b88a", toga=False):
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    d.rectangle([cx - 26 * s, base - 90 * s, cx - 6 * s, base], fill=hx("#2b2b2b"), outline=hx("#111111"), width=lw)
+    d.rectangle([cx + 6 * s, base - 90 * s, cx + 26 * s, base], fill=hx("#2b2b2b"), outline=hx("#111111"), width=lw)
+    if toga:
+        d.polygon([(cx - 60 * s, base - 40 * s), (cx + 60 * s, base - 40 * s), (cx + 44 * s, base - 230 * s),
+                   (cx - 44 * s, base - 230 * s)], fill=hx(color), outline=hx("#111111"))
+    else:
+        d.rounded_rectangle([cx - 50 * s, base - 230 * s, cx + 50 * s, base - 80 * s], 26 * s, fill=hx(color),
+                            outline=hx("#111111"), width=lw)
+    d.ellipse([cx - 46 * s, base - 330 * s, cx + 46 * s, base - 238 * s], fill=hx(piel), outline=hx("#111111"), width=lw)
+    for ex in (-16, 16):
+        d.ellipse([cx + (ex - 6) * s, base - 296 * s, cx + (ex + 6) * s, base - 282 * s], fill=hx("#111111"))
+
+
+def esc_templo(d, t, dur, P, a):
+    cae = a.get("cae", 1.2)
+    cx, base = W / 2, 1500
+    sacude = math.sin(t * 60) * 10 if cae - 0.4 < t < cae + 0.5 else 0
+    caida = ease_out((t - cae) / 0.5) if t > cae else 0
+    # invitados en la mesa
+    d.rectangle([cx - 300, base - 120, cx + 300, base - 90], fill=hx("#8a5a2b"), outline=hx("#111111"), width=4)
+    for i in range(5):
+        persona(d, cx - 240 + i * 120, base, 0.55, color=["#ff4a3d", "#3f6bff", "#c8f53b", "#ffb02e", "#b06bff"][i], toga=True)
+    # columnas y techo
+    for i in range(6):
+        x = cx - 380 + i * 152 + sacude
+        alto = 600 - caida * (120 + 80 * (i % 3))
+        d.rectangle([x - 28, base - alto, x + 28, base], fill=hx("#e9e3d3"), outline=hx("#111111"), width=4)
+    ty = base - 600 + caida * 520 + sacude
+    d.polygon([(cx - 440 + sacude, ty), (cx + 440 + sacude, ty), (cx + sacude, ty - 180)], fill=hx("#d8cfb8"), outline=hx("#111111"))
+    d.rectangle([cx - 440 + sacude, ty, cx + 440 + sacude, ty + 50], fill=hx("#cfc4a8"), outline=hx("#111111"), width=4)
+    if caida > 0:  # polvo
+        rnd = random.Random(2)
+        for _ in range(40):
+            x = cx + rnd.uniform(-480, 480)
+            y = base - rnd.uniform(0, 200) - caida * 60
+            r = rnd.uniform(20, 60) * caida
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#cfc4a8", int(160 * (1 - 0.5 * caida))))
+    # Simónides afuera
+    xs = lerp(cx - 330, 120, ease_out(t / max(cae, 0.3)))
+    persona(d, xs, base + 60, 0.7, color="#ffffff", toga=True)
+    if a.get("leyenda"):
+        etiqueta(d, cx, 600, a["leyenda"], pop(t, 0.2), tam=40)
+
+
+def esc_mesa(d, t, dur, P, a):
+    cx, cy = W / 2, 1150
+    d.rounded_rectangle([cx - 160, cy - 330, cx + 160, cy + 330], 40, fill=hx("#8a5a2b"), outline=hx("#111111"), width=6)
+    asientos = [(-250, -220), (-250, 0), (-250, 220), (250, -220), (250, 0), (250, 220)]
+    colores = ["#ff4a3d", "#3f6bff", "#c8f53b", "#ffb02e", "#b06bff", "#2ee6c5"]
+    for i, (dx, dy) in enumerate(asientos):
+        on = t > 0.4 + i * (max(dur - 0.8, 1) / 6)
+        r = 70
+        d.ellipse([cx + dx - r, cy + dy - r, cx + dx + r, cy + dy + r], fill=hx(colores[i] if on else "#3b4360"),
+                  outline=hx("#111111"), width=5)
+        if on:
+            texto_centrado(d, cx + dx, cy + dy, str(i + 1), 64 * pop(t, 0.4 + i * (max(dur - 0.8, 1) / 6), 0.25) + 1, "#111111")
+    etiqueta(d, cx, 620, a.get("texto", "RECORDABA CADA LUGAR"), pop(t, 0.2), tam=42)
+
+
+def esc_casa(d, t, dur, P, a):
+    """Plano de una casa; los objetos aparecen en cada cuarto."""
+    cuartos = [("PUERTA", 140, 1500, 400, 1700), ("SALA", 140, 1060, 620, 1480), ("COCINA", 640, 1060, 940, 1480),
+               ("BAÑO", 640, 720, 940, 1040), ("CUARTO", 140, 720, 620, 1040)]
+    dy = a.get("dy", 0)
+    cuartos = [(nom, x0, y0 + dy, x1, y1 + dy) for nom, x0, y0, x1, y1 in cuartos]
+    for nom, x0, y0, x1, y1 in cuartos:
+        d.rectangle([x0, y0, x1, y1], fill=hx("#ffffff", 20), outline=hx("#e8e8e8"), width=8)
+        d.text((x0 + 20, y0 + 16), nom, font=fuente(30, True), fill=hx("#9aa3c0"))
+    items = a.get("items", [])
+    mostrar = a.get("mostrar", len(items))
+    nuevo = a.get("nuevo", None)
+    puntos = []
+    for i, it in enumerate(items[:mostrar]):
+        nom, x0, y0, x1, y1 = cuartos[i]
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 20
+        puntos.append((cx, cy))
+        if nuevo is None:
+            s = pop(t, 0.3 + i * max(dur - 0.6, 0.5) / max(len(items), 1))
+        else:
+            s = pop(t, 0.15) if i == nuevo else 1.0
+        if s > 0.02:
+            etiqueta(d, cx, cy, it, s, fondo_c=P["dato"], tam=46)
+    for (x0, y0), (x1, y1) in zip(puntos, puntos[1:]):  # recorrido
+        d.line([(x0, y0 + 60), (x1, y1 + 60)], fill=hx(P["rojo"], 160), width=6)
+
+
+def esc_mapa(d, t, dur, P, a):
+    rnd = random.Random(4)
+    k = ease_out((t - 0.1) / max(0.5, dur * 0.7))
+    lineas = 140
+    for i in range(int(lineas * k)):
+        x0, y0 = rnd.uniform(0, W), rnd.uniform(560, 1800)
+        ang = rnd.uniform(0, math.pi)
+        L = rnd.uniform(150, 600)
+        d.line([(x0, y0), (x0 + math.cos(ang) * L, y0 + math.sin(ang) * L)], fill=hx(P["dato"], 170), width=4)
+    d.line([(0, 1300), (W, 1150)], fill=hx("#2b6fff"), width=34)  # río
+    # taxi
+    x = lerp(-200, W + 200, (t / max(dur, 0.1)))
+    y = 1500
+    d.rounded_rectangle([x - 130, y - 70, x + 130, y + 10], 20, fill=hx("#111111"), outline=hx("#ffffff"), width=4)
+    d.rounded_rectangle([x - 80, y - 120, x + 70, y - 66], 14, fill=hx("#111111"), outline=hx("#ffffff"), width=4)
+    d.rectangle([x - 30, y - 150, x + 30, y - 122], fill=hx("#ffd65a"))
+    d.text((x, y - 136), "TAXI", font=fuente(20), fill=hx("#111111"), anchor="mm")
+    for wx in (-80, 80):
+        d.ellipse([x + wx - 32, y - 10, x + wx + 32, y + 54], fill=hx("#333333"), outline=hx("#ffffff"), width=4)
+    val = int(a.get("hasta", 25000) * k)
+    etiqueta(d, W / 2, 560, f"{val:,}".replace(",", ".") + " CALLES", pop(t, 0.05), fondo_c="#111522", texto_c=P["dato"], tam=60)
+
+
+def cerebro(d, cx, cy, s, hipo=1.0, color="#ff8fa3", c_hipo="#c8f53b"):
+    if s <= 0.02:
+        return
+    rnd = random.Random(8)
+    for _ in range(14):
+        ox, oy = rnd.uniform(-150, 150) * s, rnd.uniform(-80, 80) * s
+        rx, ry = rnd.uniform(70, 110) * s, rnd.uniform(60, 90) * s
+        d.ellipse([cx + ox - rx, cy + oy - ry, cx + ox + rx, cy + oy + ry], fill=hx(color), outline=hx("#111111"), width=max(2, int(5 * s)))
+    for _ in range(14):
+        ox, oy = rnd.uniform(-150, 150) * s, rnd.uniform(-80, 80) * s
+        d.arc([cx + ox - 50 * s, cy + oy - 30 * s, cx + ox + 50 * s, cy + oy + 30 * s], 200, 340, fill=hx("#b0485e"), width=max(2, int(4 * s)))
+    r = 38 * s * hipo
+    d.ellipse([cx + 20 * s - r * 1.4, cy + 40 * s - r, cx + 20 * s + r * 1.4, cy + 40 * s + r], fill=hx(c_hipo), outline=hx("#111111"), width=max(2, int(4 * s)))
+
+
+def esc_cerebros(d, t, dur, P, a):
+    crece = ease_out((t - 0.8) / 1.2)
+    for x, nom, h in ((W / 2 - 250, a.get("izq", "OTRAS PERSONAS"), 1.0), (W / 2 + 250, a.get("der", "TAXISTAS"), 1.0 + 0.45 * crece)):
+        cerebro(d, x, 1150, 0.95 * pop(t, 0.1), h, c_hipo=P["dato"])
+        if t > 0.3:
+            texto_centrado(d, x, 1400, nom, 40 * pop(t, 0.3), "#ffffff", media=True)
+    etiqueta(d, W / 2, 680, "HIPOCAMPO", pop(t, 0.6), fondo_c=P["dato"], tam=46)
+
+
+def esc_barras(d, t, dur, P, a):
+    filas = a["filas"]  # [[texto, valor, color]]
+    maximo = a["maximo"]
+    for i, (txt, val, col) in enumerate(filas):
+        y = 1000 + i * 260
+        k = ease_out((t - 0.3 - i * 0.9) / 1.0)
+        d.text((150, y - 70), txt, font=fuente(40, True), fill=hx("#e8e8e8"))
+        d.rounded_rectangle([150, y - 20, 930, y + 50], 30, fill=hx("#2a2f45"), outline=hx("#111111"), width=4)
+        if k > 0.01:
+            d.rounded_rectangle([156, y - 14, 156 + 768 * val / maximo * k, y + 44], 26, fill=hx(P.get(col, col)))
+            d.text((150 + 768 * val / maximo * k + 20, y + 15), f"{int(val * k)}", font=fuente(56), fill=hx(P.get(col, col)), anchor="lm")
+    if a.get("titulo"):
+        etiqueta(d, W / 2, 700, a["titulo"], pop(t, 0.1), tam=42)
+
+
+def esc_lista(d, t, dur, P, a):
+    items = a["items"]
+    for i, it in enumerate(items):
+        y = 760 + i * 170
+        if a.get("ocultar"):
+            s = pop(t, 0.2 + i * 0.15)
+            etiqueta(d, W / 2, y, "  ?  ", s, fondo_c="#ffffff", tam=70)
+        else:
+            s = pop(t, a.get("t0", 0.1) + i * a.get("paso", 0.55))
+            etiqueta(d, W / 2, y, it, s, fondo_c=P["dato"], tam=70)
+    if a.get("reloj"):
+        k = clamp(t / max(dur, 0.1))
+        cx, cy, r = W / 2, 640, 70
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=hx("#ffffff"), width=8)
+        d.pieslice([cx - r + 12, cy - r + 12, cx + r - 12, cy + r - 12], -90, -90 + 360 * k, fill=hx(P["rojo"]))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

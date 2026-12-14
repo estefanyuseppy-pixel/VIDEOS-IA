@@ -1,0 +1,185 @@
+{
+ "titulo": "Reto de memoria (versión alternativa)",
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "paleta": {
+  "fondo": [
+   "#6a2cff",
+   "#2a0e7a"
+  ],
+  "fondo2": [
+   "#121212",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffe14d",
+  "rojo": "#ff4a3d",
+  "gris": "#cfcfcf",
+  "bacteria": "#ffe14d",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "pan": "dato",
+  "llaves": "dato",
+  "gato": "dato",
+  "reloj": "dato",
+  "guitarra": "dato",
+  "reto": "rojo"
+ },
+ "audio": {
+  "bpm": 120,
+  "tono": 2,
+  "vol_musica": 0.6,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Te reto: recuerda estas cinco cosas.",
+  "Pan. Llaves. Un gato. Un reloj. Una guitarra.",
+  "Difícil, ¿no? Ahora hazlo así.",
+  "Imagina la puerta de tu casa: un pan gigante la está bloqueando.",
+  "En la sala, tus llaves cuelgan del techo.",
+  "En la cocina, un gato está cocinando.",
+  "En el baño, un reloj flota en la ducha.",
+  "Y en tu cama, una guitarra está durmiendo.",
+  "Este truco tiene 2.500 años y lo usan los campeones de memoria.",
+  "Ahora, sin mirar: ¿cuáles eran las cinco cosas? Escríbelas en los comentarios."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "numero",
+   "n": "5"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "lista",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "t0": 0.05,
+   "paso": 0.62,
+   "reloj": true
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cerebros",
+   "izq": "TU CEREBRO",
+   "der": "CON EL TRUCO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "casa",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "mostrar": 1,
+   "nuevo": 0,
+   "dy": -220
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "casa",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "mostrar": 2,
+   "nuevo": 1,
+   "dy": -220
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "casa",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "mostrar": 3,
+   "nuevo": 2,
+   "dy": -220
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "casa",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "mostrar": 4,
+   "nuevo": 3,
+   "dy": -220
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "casa",
+   "items": [
+    "PAN",
+    "LLAVES",
+    "GATO",
+    "RELOJ",
+    "GUITARRA"
+   ],
+   "mostrar": 5,
+   "nuevo": 4,
+   "dy": -220
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "templo",
+   "cae": 0.9
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "lista",
+   "items": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "ocultar": true
+  }
+ ]
+}
