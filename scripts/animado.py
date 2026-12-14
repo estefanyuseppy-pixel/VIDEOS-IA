@@ -369,6 +369,14 @@ def esc_cta(d, t, dur, P, a):
         orca(d, W / 2 + 80, 1420, 0.6 * pop(t, 0.4), t, mira=-1, presa="pez")
     elif a.get("personaje") == "caracol":
         caracol(d, W / 2 + 120, 1420, 0.8 * pop(t, 0.4), t)
+    elif a.get("personaje") == "xolo":
+        xolo(d, W / 2 + 60, 1480, 0.6 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "mesosaurio":
+        mesosaurio(d, W / 2 + 100, 1450, 1.2 * pop(t, 0.4), t)
+    elif a.get("personaje") == "gota":
+        r = 90 * pop(t, 0.4)
+        if r > 2:
+            d.ellipse([W / 2 + 200 - r, 1450 - r, W / 2 + 200 + r, 1450 + r], fill=hx("#7fd3ff"), outline=hx("#111111"), width=5)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -1252,6 +1260,285 @@ def esc_fecha(d, t, dur, P, a):
         figura(d, W / 2, a.get("base", 1450), 1.5 * pop(t, 0.2), brazos=a["figura"])
     if a.get("texto"):
         etiqueta(d, W / 2, a.get("y_texto", 1540), a["texto"], pop(t, 0.4), tam=46)
+
+
+# ---------------------------------------------------------------- escenas: continentes
+SUDAMERICA = [(0.15, 0), (0.5, 0.02), (0.75, 0.18), (1.0, 0.3), (0.95, 0.45), (0.7, 0.65), (0.55, 0.9), (0.4, 1.2),
+              (0.3, 1.45), (0.22, 1.4), (0.25, 1.1), (0.2, 0.8), (0.05, 0.55), (0, 0.3), (0.05, 0.12)]
+AFRICA = [(0.25, 0), (0.6, 0), (0.8, 0.1), (1.0, 0.35), (1.05, 0.45), (0.9, 0.6), (0.85, 0.9), (0.7, 1.15), (0.55, 1.25),
+          (0.45, 1.1), (0.4, 0.8), (0.33, 0.58), (0.12, 0.55), (0, 0.42), (0.05, 0.15)]
+
+
+def continente(d, forma, x0, y0, esc, color, borde="#111111"):
+    pts = [(x0 + px * esc, y0 + py * esc) for px, py in forma]
+    d.polygon(pts, fill=hx(color), outline=hx(borde))
+    d.line(pts + [pts[0]], fill=hx(borde), width=5)
+
+
+def mesosaurio(d, cx, cy, s, t, color="#ff9f43"):
+    if s <= 0.02:
+        return
+    ond = math.sin(t * 5) * 8 * s
+    d.line([(cx - 120 * s, cy + ond), (cx - 40 * s, cy - ond), (cx + 60 * s, cy), (cx + 130 * s, cy - 6 * s)],
+           fill=hx(color), width=int(30 * s), joint="curve")
+    d.ellipse([cx + 110 * s, cy - 20 * s, cx + 170 * s, cy + 12 * s], fill=hx(color))
+    d.ellipse([cx + 140 * s, cy - 14 * s, cx + 150 * s, cy - 4 * s], fill=hx("#111111"))
+    for lx in (-40, 40):
+        d.line([(cx + lx * s, cy + 10 * s), (cx + lx * s - 12 * s, cy + 40 * s)], fill=hx(color), width=int(10 * s))
+
+
+def esc_continentes(d, t, dur, P, a):
+    # junta: 1 = encajados (Pangea), 0 = separados (hoy). anima de 'desde' a 'hasta'
+    k = ease_out((t - 0.3) / max(dur * 0.7, 0.6))
+    j = lerp(a.get("desde", 0.0), a.get("hasta", 0.0), k)
+    esc = a.get("esc", 320)
+    cy = a.get("cy", 900)
+    sep = lerp(260, 0, j)
+    xs = W / 2 - esc * 1.0 - 8 - sep / 2
+    xa = W / 2 - esc * 0.22 + sep / 2
+    if j < 0.98:
+        d.rectangle([0, cy - 120, W, cy + esc * 1.6 + 80], fill=hx("#1f6fb5", 90))
+    continente(d, SUDAMERICA, xs, cy + esc * 0.2, esc, a.get("c1", "#7bc47f"))
+    continente(d, AFRICA, xa, cy, esc, a.get("c2", "#e0b15a"))
+    if a.get("fosiles"):
+        s = pop(t, 0.6)
+        mesosaurio(d, xs + esc * 0.55, cy + esc * 0.2 + esc * 0.75, 0.8 * s, t)
+        mesosaurio(d, xa + esc * 0.62, cy + esc * 0.95, 0.8 * s, t)
+    if a.get("flechas") and j < 0.5:
+        for sg, x in ((-1, xs + esc * 0.3), (1, xa + esc * 0.8)):
+            y = cy - 60
+            d.line([(x, y), (x + sg * 120, y)], fill=hx(P["dato"]), width=12)
+            d.polygon([(x + sg * 150, y), (x + sg * 115, y - 25), (x + sg * 115, y + 25)], fill=hx(P["dato"]))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1680), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_regla(d, t, dur, P, a):
+    k = ease_out((t - 0.3) / max(dur * 0.7, 0.6))
+    x0, y = 140, 1150
+    d.rectangle([x0, y - 60, W - 140, y + 60], fill=hx("#f2d27a"), outline=hx("#111111"), width=5)
+    for i in range(0, 41):
+        x = x0 + i * (W - 280) / 40
+        L = 45 if i % 10 == 0 else (30 if i % 5 == 0 else 18)
+        d.line([(x, y - 60), (x, y - 60 + L)], fill=hx("#111111"), width=3)
+    xf = x0 + (W - 280) * a.get("valor", 0.625) * k
+    d.rectangle([x0, y + 75, xf, y + 105], fill=hx(P["dato"]))
+    texto_centrado(d, W / 2, 820, a.get("grande", "≈ 2,5 cm"), 150 * max(pop(t, 0.1), 0.01), P["dato"], borde=10, color_borde="#111111")
+    texto_centrado(d, W / 2, 950, a.get("sub", "CADA AÑO"), 56 * max(pop(t, 0.2), 0.01), "#ffffff", media=True, borde=5, color_borde="#111111")
+    if a.get("mano"):  # uña
+        cx, cy = W / 2, 1480
+        d.rounded_rectangle([cx - 70, cy - 40, cx + 70, cy + 200], 60, fill=hx("#e9b88a"), outline=hx("#111111"), width=5)
+        d.rounded_rectangle([cx - 48, cy - 20, cx + 48, cy + 70], 30, fill=hx("#ffe4e1"), outline=hx("#111111"), width=4)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1720, a["etiqueta"], pop(t, 0.5), tam=42)
+
+
+def esc_cientifico(d, t, dur, P, a):
+    persona(d, W / 2 - 180, 1500, 1.7 * pop(t, 0.05), "#5a6b8c")
+    burbuja(d, W / 2 + 160, 880, 0.8 * pop(t, 0.4), a.get("dice", "¡SE MUEVEN!"))
+    if a.get("risas"):
+        for i, (x, y) in enumerate(((180, 700), (880, 1250), (230, 1050), (860, 1500))):
+            texto_centrado(d, x, y, "JA JA", 60 * max(pop(t, 0.8 + i * 0.25), 0.01), P["rojo"], borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1680, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: agua dentro de la Tierra
+def esc_tierra_corte(d, t, dur, P, a):
+    cx, cy, R = W / 2, a.get("cy", 1150), 430
+    capas = [(1.0, "#3a8f4a"), (0.93, "#c2552d"), (0.55, "#e8a33a"), (0.3, "#ffd84a")]
+    for f, c in capas:
+        r = R * f * pop(t, 0.05, 0.5)
+        if r > 2:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx(c), outline=hx("#111111"), width=4)
+    if t > 0.4:
+        d.arc([cx - R - 12, cy - R - 12, cx + R + 12, cy + R + 12], 210, 330, fill=hx("#2b6fff"), width=26)
+    if a.get("etiquetas") and t > 0.6:
+        for txt, y in (("OCÉANO Y CORTEZA", cy - R - 60), ("MANTO", cy - R * 0.72), ("NÚCLEO", cy)):
+            texto_centrado(d, cx, y, txt, 38, "#ffffff", borde=5, color_borde="#111111")
+    if a.get("gotas"):
+        for i in range(8):
+            f = (t * 0.5 + i / 8) % 1
+            ang = math.radians(250 + i * 5)
+            r = lerp(R, R * 0.6, f)
+            x, y = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+            d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=hx("#7fd3ff"), outline=hx("#111111"), width=2)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44)
+
+
+def esc_subduccion(d, t, dur, P, a):
+    mar, y0 = 900, 980
+    d.rectangle([0, mar, W, y0], fill=hx("#2b6fff"))
+    d.polygon([(0, y0), (560, y0), (900, 1700), (0, 1700)], fill=hx("#6b4a3a"), outline=hx("#111111"))  # placa que se hunde
+    d.polygon([(560, y0), (W, 820), (W, 1700), (900, 1700)], fill=hx("#8a6a4a"), outline=hx("#111111"))  # placa continental
+    d.polygon([(780, 860), (860, 700), (940, 840)], fill=hx("#5a4a3a"), outline=hx("#111111"))  # volcán
+    k = ease_out(t / max(dur * 0.6, 0.5))
+    for i in range(10):  # agua que baja con la placa
+        f = (t * 0.25 + i / 10) % 1
+        x, y = lerp(150, 820, f), lerp(y0 + 20, 1620, f ** 1.4)
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=hx("#7fd3ff", 220), outline=hx("#111111"), width=2)
+    if a.get("vapor"):
+        for i in range(6):
+            f = (t * 0.6 + i / 6) % 1
+            x, y = 860 + math.sin(f * 8 + i) * 30, lerp(690, 520, f)
+            r = 20 + 30 * f
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#ffffff", int(160 * (1 - f))))
+        d.line([(820, 1500), (860, 760)], fill=hx(P["rojo"]), width=10)
+    texto_centrado(d, 280, 1100, "PLACA", 40 * max(k, 0.01), "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1760), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44)
+
+
+def esc_roca(d, t, dur, P, a):
+    cx, cy = W / 2, 1150
+    rnd = random.Random(2)
+    pts = [(cx + math.cos(i / 10 * 2 * math.pi) * rnd.uniform(260, 330), cy + math.sin(i / 10 * 2 * math.pi) * rnd.uniform(200, 260)) for i in range(10)]
+    d.polygon(pts, fill=hx("#3f6b4f"), outline=hx("#111111"))
+    d.line(pts + [pts[0]], fill=hx("#111111"), width=6)
+    k = clamp((t - 0.3) / max(dur * 0.7, 0.6))
+    for i in range(18):
+        x, y = cx + rnd.uniform(-220, 220), cy + rnd.uniform(-160, 160)
+        s = clamp(k * 18 - i)
+        if s > 0:
+            r = 18 * s
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#7fd3ff"), outline=hx("#111111"), width=2)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 1520, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_oceanos(d, t, dur, P, a):
+    for i, (x, txt) in enumerate(((W / 2 - 230, a.get("izq", "OCÉANOS")), (W / 2 + 230, a.get("der", "MANTO")))):
+        s = pop(t, 0.2 + i * 0.5)
+        r = 190 * s
+        if r > 2:
+            d.ellipse([x - r, 1100 - r, x + r, 1100 + r], fill=hx("#2b6fff" if i == 0 else "#c2552d"), outline=hx("#111111"), width=6)
+            for k in range(3):
+                yy = 1100 - 40 + k * 40
+                d.arc([x - r * 0.6, yy - 20, x + r * 0.6, yy + 20], 0, 180, fill=hx("#7fd3ff"), width=6)
+            texto_centrado(d, x, 1360, txt, 48 * s, "#ffffff", borde=5, color_borde="#111111")
+    texto_centrado(d, W / 2, 1100, a.get("signo", "≈"), 140 * max(pop(t, 0.9), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 750, a["etiqueta"], pop(t, 0.3), tam=44)
+
+
+# ---------------------------------------------------------------- escenas: xoloitzcuintle
+def xolo(d, cx, cy, s, t, mira=1, color="#4a4a52"):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(5 * s))
+    paso = math.sin(t * 6) * 14 * s
+    for lx, ph in ((-110, 1), (-70, -1), (90, -1), (130, 1)):
+        x = cx + m * lx * s
+        d.line([(x, cy + 40 * s), (x + ph * paso * 0.5, cy + 190 * s)], fill=hx(color), width=int(26 * s))
+    d.line([(cx - m * 150 * s, cy - 10 * s), (cx - m * 230 * s, cy - 90 * s + paso)], fill=hx(color), width=int(14 * s))  # cola
+    d.rounded_rectangle([cx - 170 * s, cy - 70 * s, cx + 170 * s, cy + 70 * s], 60 * s, fill=hx(color), outline=hx("#111111"), width=lw)
+    d.line([(cx + m * 130 * s, cy - 40 * s), (cx + m * 190 * s, cy - 150 * s)], fill=hx(color), width=int(60 * s))  # cuello
+    hxx, hy = cx + m * 215 * s, cy - 190 * s
+    d.ellipse([hxx - 70 * s, hy - 55 * s, hxx + 70 * s, hy + 55 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    d.polygon([(hxx + m * 50 * s, hy - 10 * s), (hxx + m * 140 * s, hy + 20 * s), (hxx + m * 50 * s, hy + 45 * s)], fill=hx(color), outline=hx("#111111"))
+    for ex in (-40, 25):  # orejas grandes
+        d.polygon([(hxx + m * ex * s - 25 * s, hy - 40 * s), (hxx + m * ex * s + 25 * s, hy - 40 * s), (hxx + m * ex * s, hy - 150 * s)],
+                  fill=hx(color), outline=hx("#111111"))
+    d.ellipse([hxx + m * 25 * s - 10 * s, hy - 20 * s, hxx + m * 25 * s + 10 * s, hy], fill=hx("#ffd84a"))
+    d.ellipse([hxx + m * 135 * s - 9 * s, hy + 12 * s, hxx + m * 135 * s + 9 * s, hy + 30 * s], fill=hx("#111111"))
+
+
+def alma(d, cx, cy, s, t, alfa=200):
+    if s <= 0.02:
+        return
+    fl = math.sin(t * 3) * 12 * s
+    d.ellipse([cx - 60 * s, cy - 150 * s + fl, cx + 60 * s, cy - 30 * s + fl], fill=hx("#e8f4ff", alfa))
+    d.polygon([(cx - 60 * s, cy - 90 * s + fl), (cx + 60 * s, cy - 90 * s + fl), (cx + 40 * s, cy + 60 * s + fl),
+               (cx, cy + 30 * s + fl), (cx - 40 * s, cy + 60 * s + fl)], fill=hx("#e8f4ff", alfa))
+    for ex in (-22, 22):
+        d.ellipse([cx + ex * s - 9 * s, cy - 105 * s + fl, cx + ex * s + 9 * s, cy - 85 * s + fl], fill=hx("#1b1b2b"))
+
+
+def rio(d, y, t, h=240, color="#2b5fa8"):
+    d.rectangle([0, y, W, y + h], fill=hx(color))
+    for i in range(8):
+        x = ((t * 80 + i * 160) % (W + 200)) - 100
+        d.arc([x - 60, y + 40 + (i % 3) * 60, x + 60, y + 80 + (i % 3) * 60], 200, 340, fill=hx("#9fc3ff"), width=5)
+
+
+def esc_cruce(d, t, dur, P, a):
+    rio(d, 1200, t)
+    d.rectangle([0, 1440, W, H], fill=hx("#3a2a1f"))
+    k = ease_out((t - 0.3) / max(dur * 0.8, 0.6))
+    x = lerp(-150, W - 260, k) if a.get("cruza", True) else W / 2 - 100
+    xolo(d, x, 1260, 0.75, t, color=a.get("color", "#b0603a"))
+    if a.get("alma", True):
+        alma(d, x + 40, 1060, 0.8, t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_niveles(d, t, dur, P, a):
+    n = a.get("n", 9)
+    for i in range(n):
+        s = pop(t, 0.1 + i * a.get("paso", 0.15))
+        if s <= 0.02:
+            continue
+        y = 640 + i * 105
+        w = (820 - i * 50) * s
+        d.rounded_rectangle([W / 2 - w / 2, y, W / 2 + w / 2, y + 85], 20, fill=hx(P["dato"] if i == n - 1 else "#3b2a5a"), outline=hx("#111111"), width=4)
+        texto_centrado(d, W / 2, y + 43, f"NIVEL {i + 1}" if i < n - 1 else a.get("ultimo", "MICTLÁN"), 40 * s, "#ffffff" if i < n - 1 else "#111111")
+    if a.get("alma"):
+        k = clamp(t / max(dur, 0.1))
+        alma(d, W / 2 + 330, 680 + k * 850, 0.5, t)
+
+
+def esc_perros(d, t, dur, P, a):
+    datos = [("#f2f2ee", "BLANCO", "NO"), ("#1b1b1b", "NEGRO", "NO"), ("#b0603a", "BERMEJO", "SÍ")]
+    for i, (c, nom, res) in enumerate(datos):
+        s = pop(t, 0.2 + i * a.get("paso", 0.8))
+        if s <= 0.02:
+            continue
+        y = 760 + i * 330
+        xolo(d, W / 2 - 160, y + 90, 0.45 * s, t + i, color=c if c != "#1b1b1b" else "#2a2a2a")
+        texto_centrado(d, W / 2 + 230, y + 20, nom, 52 * s, "#ffffff", borde=5, color_borde="#111111")
+        texto_centrado(d, W / 2 + 230, y + 95, res, 80 * s, P["dato"] if res == "SÍ" else P["rojo"], borde=6, color_borde="#111111")
+
+
+def cempasuchil(d, cx, cy, s):
+    for i in range(10):
+        ang = i / 10 * 2 * math.pi
+        x, y = cx + math.cos(ang) * 22 * s, cy + math.sin(ang) * 22 * s
+        d.ellipse([x - 20 * s, y - 20 * s, x + 20 * s, y + 20 * s], fill=hx("#ff9f1a"), outline=hx("#b35900"))
+    d.ellipse([cx - 18 * s, cy - 18 * s, cx + 18 * s, cy + 18 * s], fill=hx("#ffcf3f"))
+
+
+def esc_altar(d, t, dur, P, a):
+    d.rectangle([140, 1300, W - 140, 1360], fill=hx("#7a3e9d"), outline=hx("#111111"), width=4)
+    d.rectangle([220, 1100, W - 220, 1300], fill=hx("#9b59b6"), outline=hx("#111111"), width=4)
+    for i in range(7):
+        cempasuchil(d, 200 + i * 113, 1330, 0.9 * pop(t, 0.1 + i * 0.08))
+    for x in (300, W - 300):
+        d.rectangle([x - 18, 980, x + 18, 1100], fill=hx("#f2efe6"), outline=hx("#111111"), width=3)
+        fl = math.sin(t * 9 + x) * 6
+        d.ellipse([x - 16, 935 + fl, x + 16, 985], fill=hx("#ffcf3f"))
+    xolo(d, W / 2 - 60, 1520, 0.6 * pop(t, 0.4), t, color="#4a4a52")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 760, a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46)
+
+
+def esc_entierro(d, t, dur, P, a):
+    d.rectangle([0, 900, W, H], fill=hx("#5a3e2b"))
+    for i in range(20):
+        rnd = random.Random(i)
+        x, y = rnd.uniform(0, W), rnd.uniform(930, 1800)
+        d.ellipse([x - 8, y - 5, x + 8, y + 5], fill=hx("#3e2a1c"))
+    k = ease_out((t - 0.3) / 1.2)
+    d.rounded_rectangle([200, 1150, W - 200, 1550], 40, fill=hx("#3e2a1c", int(255 * k)), outline=hx("#f2efe6", int(255 * k)), width=5)
+    xolo(d, W / 2 - 40, 1360, 0.6 * k, t * 0, color="#b0603a")
+    if a.get("lupa"):
+        x, y = W / 2 + 260, 1000
+        d.ellipse([x - 90, y - 90, x + 90, y + 90], outline=hx("#ffffff"), width=14)
+        d.line([(x + 60, y + 60), (x + 160, y + 160)], fill=hx("#ffffff"), width=20)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 720, a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

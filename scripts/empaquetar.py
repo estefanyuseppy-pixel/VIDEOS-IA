@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Arma el zip del día para el celular.
 
-Uso: python3 scripts/empaquetar.py AAAA-MM-DD
+Uso: python3 scripts/empaquetar.py AAAA-MM-DD [nombre-lote tema1 tema2 ...]
+  (opcional: solo esos temas, en un zip videos-AAAA-MM-DD-<nombre-lote>.zip)
 Busca proyectos/AAAA-MM-DD-*/video-*.json y sus videos ya exportados en
 entregas/AAAA-MM-DD/<tema>-video-N.mp4 (+ -portada.png). Crea:
   entregas/AAAA-MM-DD/videos-AAAA-MM-DD.zip con:
@@ -18,11 +19,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 def main():
     fecha = sys.argv[1]
     ent = RAIZ / "entregas" / fecha
-    zpath = ent / f"videos-{fecha}.zip"
+    lote, temas = (sys.argv[2], set(sys.argv[3:])) if len(sys.argv) > 2 else (None, None)
+    zpath = ent / (f"videos-{fecha}-{lote}.zip" if lote else f"videos-{fecha}.zip")
     guiones, descr, n, faltan = [], [], 0, []
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:
         for carpeta in sorted((RAIZ / "proyectos").glob(f"{fecha}-*")):
             tema = carpeta.name[len(fecha) + 1:]
+            if temas and tema not in temas:
+                continue
             for js in sorted(carpeta.glob("video-*.json")):
                 g = json.loads(js.read_text(encoding="utf-8"))
                 mp4 = ent / f"{tema}-{js.stem}.mp4"

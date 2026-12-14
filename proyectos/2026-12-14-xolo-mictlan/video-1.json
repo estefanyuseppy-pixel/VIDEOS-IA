@@ -1,0 +1,151 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El perro que te lleva al Mictlán (leyenda, réplica mejorada)",
+ "referencia": "Tema de @elgatomacabro (perro y Día de Muertos). Se cuenta como leyenda mexica. Guion, voz, gráficos y música originales. Fuentes: UNAM Global, Expansión, TV Azteca.",
+ "gancho": "NECESITARÁS UN PERRO",
+ "paleta": {
+  "fondo": [
+   "#2a1240",
+   "#07020d"
+  ],
+  "fondo2": [
+   "#3a1a0a",
+   "#0d0402"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffb02e",
+  "rojo": "#ff4a6a",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "mictlán": "dato",
+  "perro": "dato",
+  "bermejo": "dato",
+  "xólotl": "dato",
+  "xoloitzcuintle": "dato",
+  "leyenda": "rojo",
+  "mal": "rojo"
+ },
+ "audio": {
+  "bpm": 80,
+  "tono": -5,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Cuenta la leyenda mexica que, al morir, necesitas un perro para llegar al otro mundo.",
+  "Ese mundo se llamaba Mictlán, el lugar de los muertos. Para llegar había que pasar por nueve niveles.",
+  "Uno de los retos era cruzar un río enorme: el Chiconahuapan.",
+  "Y ahí aparecía un perro, para llevarte sobre su lomo.",
+  "Pero no cualquier perro: según una versión, los blancos no querían mojarse para seguir limpios, y los negros decían que iban a ensuciar el agua.",
+  "Solo el perro de color bermejo, rojizo, aceptaba ayudarte.",
+  "Y algo más: si en vida habías tratado mal a los perros, no te ayudaban a cruzar.",
+  "Por eso al perro sin pelo de México le dicen xoloitzcuintle: por Xólotl, el dios que acompañaba a los muertos.",
+  "Y los arqueólogos han encontrado entierros antiguos de perros acompañando a personas.",
+  "Hoy, el xolo es uno de los símbolos del Día de Muertos.",
+  "¿Qué perro te llevaría a ti? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cruce"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "niveles",
+   "alma": true,
+   "paso": 0.25
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cruce",
+   "cruza": false,
+   "alma": true,
+   "color": "#4a4a52",
+   "etiqueta": "EL RÍO CHICONAHUAPAN"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cruce",
+   "etiqueta": "TE LLEVA EN SU LOMO"
+  },
+  {
+   "frases": [
+    4,
+    5
+   ],
+   "tipo": "perros",
+   "paso": 2.2
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cruce",
+   "cruza": false,
+   "alma": true,
+   "etiqueta": "¿TRATASTE BIEN A LOS PERROS?"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cruce",
+   "cruza": false,
+   "alma": false,
+   "color": "#4a4a52",
+   "etiqueta": "XOLOITZCUINTLE",
+   "sub": "Xólotl + itzcuintli (perro)"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "entierro",
+   "lupa": true,
+   "etiqueta": "ENTIERROS CON PERROS"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "altar",
+   "etiqueta": "DÍA DE MUERTOS"
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿CUÁL TE TOCA?",
+   "personaje": "xolo"
+  }
+ ],
+ "descripcion_tiktok": "Según la leyenda mexica, al morir necesitas un perro para cruzar al Mictlán 🐕🌼 Pero no cualquier perro… Leyenda contada con animación IA.",
+ "hashtags": "#leyendas #mexico #diademuertos #xoloitzcuintle #mictlan #historias #mitos",
+ "portada": {
+  "linea1": "AL MORIR",
+  "linea2": "NECESITAS UN PERRO",
+  "escena": "cruce",
+  "args": {
+   "cruza": false
+  },
+  "etiqueta": "LEYENDA MEXICA"
+ }
+}

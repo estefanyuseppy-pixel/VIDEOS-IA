@@ -1,0 +1,108 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "¿Qué perro te llevaría al Mictlán? (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#1a0a2e",
+   "#000000"
+  ],
+  "fondo2": [
+   "#2e1000",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffb02e",
+  "rojo": "#ff3b6b",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "blanco:": "texto",
+  "bermejo,": "dato",
+  "mictlán.": "dato",
+  "xólotl,": "dato",
+  "no,": "rojo",
+  "tampoco.": "rojo"
+ },
+ "audio": {
+  "bpm": 110,
+  "tono": -4,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Según la leyenda mexica, este perro decide si llegas al más allá.",
+  "Al morir, tu alma debía cruzar un río enorme rumbo al Mictlán.",
+  "Perro blanco: no, no quiere ensuciarse.",
+  "Perro negro: tampoco.",
+  "Perro bermejo, rojizo: él sí te lleva en su lomo.",
+  "Pero solo si en vida trataste bien a los perros.",
+  "Por eso el xoloitzcuintle lleva el nombre de Xólotl, el dios que acompañaba a los muertos.",
+  "¿Tú pasarías la prueba? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cruce",
+   "cruza": false,
+   "alma": false,
+   "y_etiqueta": 700
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cruce",
+   "alma": true
+  },
+  {
+   "frases": [
+    2,
+    3,
+    4
+   ],
+   "tipo": "perros",
+   "paso": 1.6
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cruce",
+   "cruza": false,
+   "alma": true
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "altar"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿PASARÍAS?",
+   "personaje": "xolo"
+  }
+ ],
+ "descripcion_tiktok": "Según la leyenda mexica, el color de este perro decide si llegas al más allá 🐕 ¿Tú pasarías la prueba?",
+ "hashtags": "#leyendas #mexico #diademuertos #xolo #mitos #historias",
+ "portada": {
+  "linea1": "¿QUÉ PERRO",
+  "linea2": "TE SALVARÍA?",
+  "escena": "perros",
+  "args": {},
+  "etiqueta": "LEYENDA MEXICA"
+ }
+}

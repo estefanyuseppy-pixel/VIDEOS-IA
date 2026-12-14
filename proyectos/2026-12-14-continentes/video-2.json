@@ -1,0 +1,125 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Recorta el mapa y mira (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#2a1a08",
+   "#000000"
+  ],
+  "fondo2": [
+   "#08202a",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "encajan.": "dato",
+  "mesosaurio": "dato",
+  "wegener": "dato",
+  "razón": "dato"
+ },
+ "audio": {
+  "bpm": 122,
+  "tono": -1,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Si recortas Sudamérica y África de un mapa… encajan.",
+  "Hace unos 200 millones de años estaban pegadas.",
+  "La prueba: el mesosaurio, un reptil cuyos fósiles solo aparecen en esos dos lugares.",
+  "No podía cruzar el océano. O sea: ese océano todavía no existía.",
+  "Cuando Alfred Wegener lo propuso en 1912, se burlaron de él.",
+  "Hoy sabemos que tenía razón: el Atlántico sigue abriéndose unos centímetros cada año.",
+  "¿Qué otros continentes crees que encajan? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "continentes",
+   "desde": 0,
+   "hasta": 1,
+   "cy": 820
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "numero",
+   "n": "200",
+   "sub": "MILLONES DE AÑOS",
+   "y_sub": 1330
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "continentes",
+   "desde": 1,
+   "hasta": 1,
+   "fosiles": true,
+   "cy": 820
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "continentes",
+   "desde": 1,
+   "hasta": 0.6,
+   "fosiles": true,
+   "cy": 820
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "cientifico",
+   "dice": "¡SE MUEVEN!",
+   "risas": true
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "continentes",
+   "desde": 1,
+   "hasta": 0,
+   "flechas": true,
+   "cy": 820
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿CUÁLES?",
+   "personaje": "mesosaurio"
+  }
+ ],
+ "descripcion_tiktok": "Recorta Sudamérica y África de un mapa… y mira lo que pasa 🧩 Hace 200 millones de años estaban pegadas.",
+ "hashtags": "#ciencia #pangea #geografia #datoscuriosos #sabiasque #mapas",
+ "portada": {
+  "linea1": "RECORTA EL",
+  "linea2": "MAPA Y MIRA",
+  "escena": "continentes",
+  "args": {
+   "desde": 0.5,
+   "hasta": 0.5
+  },
+  "etiqueta": "SUDAMÉRICA + ÁFRICA"
+ }
+}

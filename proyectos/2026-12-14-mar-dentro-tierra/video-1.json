@@ -1,0 +1,145 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el mar no se escurre dentro de la Tierra (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (el mar y el interior de la Tierra). Guion, voz, gráficos y música originales. Fuentes: Live Science, Space.com, Eos (AGU), EurekAlert.",
+ "gancho": "SÍ SE ESCURRE",
+ "paleta": {
+  "fondo": [
+   "#0b2a4a",
+   "#02070f"
+  ],
+  "fondo2": [
+   "#2a1208",
+   "#0a0300"
+  ],
+  "texto": "#ffffff",
+  "dato": "#7fe3ff",
+  "rojo": "#ff7a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "sí": "dato",
+  "serpentinita": "dato",
+  "volcanes": "rojo",
+  "manto": "rojo",
+  "océanos": "dato"
+ },
+ "audio": {
+  "bpm": 86,
+  "tono": -4,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "¿Por qué el mar no se escurre hacia dentro de la Tierra? Spoiler: sí se escurre.",
+  "Pero muy, muy despacio, y por lugares muy específicos.",
+  "El fondo del océano está hecho de placas que se mueven. Donde una placa se hunde debajo de otra, arrastra agua hacia adentro.",
+  "Esa agua no baja como un río: queda atrapada dentro de las rocas, en minerales como la serpentinita.",
+  "Allá abajo, el calor y la presión exprimen esas rocas… y el agua se libera.",
+  "Esa agua ayuda a formar volcanes, que la devuelven a la superficie como vapor.",
+  "Es un ciclo del agua profundo, que tarda millones de años.",
+  "Y lo más loco: algunos estudios calculan que dentro del manto podría haber tanta agua como en todos los océanos. No líquida: atrapada en minerales.",
+  "Los científicos todavía discuten cuánta agua entra y cuánta sale.",
+  "¿Sabías que había agua debajo de tus pies? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tierra_corte",
+   "gotas": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tierra_corte",
+   "etiquetas": true,
+   "gotas": true,
+   "etiqueta": "MUY DESPACIO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "subduccion",
+   "etiqueta": "UNA PLACA SE HUNDE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "roca",
+   "etiqueta": "SERPENTINITA",
+   "sub": "roca con agua atrapada"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "roca",
+   "etiqueta": "CALOR + PRESIÓN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "subduccion",
+   "vapor": true,
+   "etiqueta": "VUELVE A SALIR"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "tierra_corte",
+   "gotas": true,
+   "etiqueta": "MILLONES DE AÑOS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "oceanos",
+   "etiqueta": "SEGÚN ALGUNOS ESTUDIOS"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "oceanos",
+   "izq": "ENTRA",
+   "der": "SALE",
+   "signo": "?",
+   "etiqueta": "AÚN EN DEBATE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "gota"
+  }
+ ],
+ "descripcion_tiktok": "El mar SÍ se mete dentro de la Tierra 🌊🌍 Pero muy despacio… y vuelve a salir por los volcanes. Ciencia real.",
+ "hashtags": "#ciencia #oceano #tierra #volcanes #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "EL MAR SE METE",
+  "linea2": "EN LA TIERRA",
+  "escena": "tierra_corte",
+  "args": {
+   "gotas": true
+  },
+  "etiqueta": "Y VUELVE A SALIR"
+ }
+}

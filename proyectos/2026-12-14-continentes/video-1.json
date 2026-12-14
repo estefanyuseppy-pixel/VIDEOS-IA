@@ -1,0 +1,168 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué Sudamérica y África encajan (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (continentes que encajan). Guion, voz, gráficos y música originales. Fuentes: NASA Earth Observatory (Wegener), NOAA Ocean Explorer (dorsal atlántica).",
+ "gancho": "¿POR QUÉ ENCAJAN?",
+ "paleta": {
+  "fondo": [
+   "#10304a",
+   "#03101b"
+  ],
+  "fondo2": [
+   "#1a2f55",
+   "#050b1a"
+  ],
+  "texto": "#ffffff",
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "wegener": "dato",
+  "pangea": "dato",
+  "mesosaurio": "dato",
+  "burlaron": "rojo",
+  "uñas": "dato"
+ },
+ "audio": {
+  "bpm": 88,
+  "tono": -2,
+  "vol_musica": 0.45,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Mira el mapa: Sudamérica y África encajan como piezas de un rompecabezas. Y no es casualidad.",
+  "Ya en 1596, un cartógrafo llamado Abraham Ortelius notó ese parecido.",
+  "Pero en 1912, el científico alemán Alfred Wegener se atrevió a decir algo más: los continentes se mueven.",
+  "Muchos geólogos se burlaron de él.",
+  "Su prueba favorita: un reptil llamado mesosaurio, cuyos fósiles aparecen solo en el sur de África y en Sudamérica.",
+  "Un reptil así no podía cruzar todo un océano. Entonces, esas tierras alguna vez estuvieron unidas.",
+  "Hace unos 200 millones de años, eran parte de un solo supercontinente: Pangea.",
+  "Wegener murió en 1930, sin que la mayoría le creyera.",
+  "Décadas después, en los años 60, la ciencia le dio la razón: las placas de la Tierra sí se mueven.",
+  "Y siguen moviéndose: el Atlántico se abre unos 2 a 5 centímetros cada año, parecido a lo que crecen tus uñas.",
+  "¿Cómo crees que se verá el mapa dentro de millones de años? Te leo."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "continentes",
+   "desde": 0,
+   "hasta": 1
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "fecha",
+   "anio": "1596",
+   "texto": "ORTELIUS LO NOTÓ",
+   "y_texto": 1150
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cientifico",
+   "dice": "¡SE MUEVEN!",
+   "etiqueta": "ALFRED WEGENER · 1912"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cientifico",
+   "dice": "¡SE MUEVEN!",
+   "risas": true
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "continentes",
+   "desde": 0,
+   "hasta": 0,
+   "fosiles": true,
+   "etiqueta": "MESOSAURIO",
+   "sub": "solo en estos dos lugares"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "continentes",
+   "desde": 0,
+   "hasta": 1,
+   "fosiles": true,
+   "etiqueta": "ESTUVIERON UNIDOS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "numero",
+   "n": "200",
+   "sub": "MILLONES DE AÑOS · PANGEA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "fecha",
+   "anio": "1930",
+   "texto": "MURIÓ SIN QUE LE CREYERAN",
+   "y_texto": 1150
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "continentes",
+   "desde": 1,
+   "hasta": 0,
+   "flechas": true,
+   "etiqueta": "TENÍA RAZÓN"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "regla",
+   "grande": "2 a 5 cm",
+   "sub": "CADA AÑO",
+   "valor": 0.7,
+   "mano": true,
+   "etiqueta": "PARECIDO A TUS UÑAS"
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿Y EL FUTURO?",
+   "personaje": "mesosaurio"
+  }
+ ],
+ "descripcion_tiktok": "Sudamérica y África encajan como rompecabezas 🧩🌎 Un científico lo explicó en 1912… y se burlaron de él. Tenía razón.",
+ "hashtags": "#ciencia #geografia #pangea #datoscuriosos #sabiasque #historia #curiosidades",
+ "portada": {
+  "linea1": "¿POR QUÉ",
+  "linea2": "ENCAJAN?",
+  "escena": "continentes",
+  "args": {
+   "desde": 1,
+   "hasta": 1
+  },
+  "etiqueta": "NO ES CASUALIDAD"
+ }
+}

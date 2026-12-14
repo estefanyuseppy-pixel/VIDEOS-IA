@@ -1,0 +1,110 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El océano se mete en la Tierra (versión alternativa)",
+ "paleta": {
+  "fondo": [
+   "#04182e",
+   "#000000"
+  ],
+  "fondo2": [
+   "#1e0a04",
+   "#000000"
+  ],
+  "texto": "#ffffff",
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "océano": "dato",
+  "volcanes.": "rojo",
+  "océanos.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -2,
+  "vol_musica": 0.55,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "El océano se está metiendo dentro de la Tierra. Y no pasa nada.",
+  "Donde una placa se hunde bajo otra, se lleva agua atrapada en sus rocas.",
+  "Baja cientos de kilómetros.",
+  "Allí el calor la exprime, y vuelve a salir por los volcanes.",
+  "Por eso los mares no se vacían: entra agua y sale agua.",
+  "Algunos estudios dicen que adentro podría haber tanta agua como en todos los océanos.",
+  "¿Te imaginabas un mar escondido bajo tus pies? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tierra_corte",
+   "gotas": true,
+   "cy": 1050
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "subduccion"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "numero",
+   "n": "100s",
+   "sub": "DE KILÓMETROS HACIA ABAJO",
+   "y_sub": 1330
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "subduccion",
+   "vapor": true
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "oceanos",
+   "izq": "ENTRA",
+   "der": "SALE",
+   "signo": "≈"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "oceanos"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "gota"
+  }
+ ],
+ "descripcion_tiktok": "El océano se está metiendo dentro de la Tierra… y está bien 😳🌊 Te explico por qué no se vacía.",
+ "hashtags": "#ciencia #oceano #tierra #datoscuriosos #sabiasque #volcanes",
+ "portada": {
+  "linea1": "EL OCÉANO SE",
+  "linea2": "ESTÁ HUNDIENDO",
+  "escena": "subduccion",
+  "args": {},
+  "etiqueta": "Y NO PASA NADA"
+ }
+}
