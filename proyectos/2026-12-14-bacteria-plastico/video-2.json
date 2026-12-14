@@ -1,0 +1,39 @@
+{
+  "titulo": "La bacteria que come plástico (versión alternativa)",
+  "voz": "es-MX-DaliaNeural",
+  "velocidad": "+10%",
+  "voz_elevenlabs": "PONER_VOICE_ID",
+  "aviso_ia": "Voz y animación hechas con IA",
+  "estilo_sub": "centro",
+  "palabras_sub": 2,
+  "portada_t": 0.9,
+  "inicio_voz": 0.1,
+  "paleta": {"fondo": ["#ff7a2f", "#d9431c"], "fondo2": ["#1c1c1c", "#000000"],
+             "texto": "#ffffff", "dato": "#ffe14d", "rojo": "#ff4a3d", "gris": "#cfcfcf",
+             "bacteria": "#ffe14d", "plastico": "#7fd3ff"},
+  "resaltar": {"bacteria": "dato", "plástico": "dato", "pet": "dato", "ojo": "rojo"},
+  "audio": {"bpm": 122, "tono": 3, "vol_musica": 0.6, "vol_fx": 0.6},
+  "guion": [
+    "Esto se está comiendo una botella de plástico.",
+    "Y no es un animal. Es una bacteria.",
+    "Tres datos que casi nadie conoce.",
+    "Uno: la encontraron en 2016, en un basurero de botellas en Japón.",
+    "Dos: corta el plástico con enzimas, como si fueran tijeras, y se come los pedazos.",
+    "Tres: al principio tardaba semanas. Hoy, versiones mejoradas en laboratorio lo logran en días.",
+    "Pero ojo: no va a limpiar el océano mañana.",
+    "Solo funciona con un tipo de plástico: el PET, el de las botellas.",
+    "Aun así, es una de las pistas más prometedoras que tenemos.",
+    "Comenta BACTERIA si quieres la parte dos."
+  ],
+  "escenas": [
+    {"frases": [0], "tipo": "botella_bacterias", "n": 9, "comer": 1.4},
+    {"frases": [1], "tipo": "revelar", "nombre": "UNA BACTERIA", "sub": "más pequeña que un pelo", "y_etiqueta": 1440},
+    {"frases": [2], "tipo": "numero", "n": "3"},
+    {"frases": [3], "tipo": "lugar", "lugar": "JAPÓN · 2016", "sub": "planta de reciclaje de botellas"},
+    {"frases": [4], "tipo": "tijeras", "corte": 1.4, "come": true},
+    {"frases": [5], "tipo": "tiempo", "grande": "SEMANAS → DÍAS", "etiqueta": "versiones mejoradas", "vel": 0.5, "hasta": 1.0, "bacteria": true},
+    {"frases": [6], "tipo": "globo", "n": 3},
+    {"frases": [7], "tipo": "botella_bacterias", "n": 4, "comer": 0.5},
+    {"frases": [8, 9], "tipo": "cta", "texto": "BACTERIA"}
+  ]
+}

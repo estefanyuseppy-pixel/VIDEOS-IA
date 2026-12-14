@@ -4,3 +4,4 @@
 *.wav
 .env
 _temp/
+__pycache__/

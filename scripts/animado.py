@@ -1,0 +1,633 @@
+#!/usr/bin/env python3
+"""Video explicativo animado (infografía 2D) a partir de un guion JSON.
+
+Uso: python3 scripts/animado.py proyectos/<carpeta>/<guion>.json <salida.mp4>
+
+Todo se dibuja con código (sin clips de terceros): fondos con textura de puntos,
+personajes simples, contadores, cuadrículas y textos animados. Luego se mezcla
+voz + música + efectos de sonido generados aquí mismo.
+"""
+import json
+import math
+import random
+import subprocess
+import sys
+import wave
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).parent))
+import voz  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+SR = 44100
+FUENTE = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+FUENTE_MED = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+
+
+@lru_cache(maxsize=256)
+def fuente(tam, media=False):
+    return ImageFont.truetype(FUENTE_MED if media else FUENTE, max(8, int(tam)))
+
+
+def hx(c, a=255):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+# ---------------------------------------------------------------- animación
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def ease_out(x):
+    x = clamp(x)
+    return 1 - (1 - x) ** 3
+
+
+def ease_back(x):
+    x = clamp(x)
+    c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def pop(t, ini, d=0.35):
+    return ease_back((t - ini) / d) if t > ini else 0.0
+
+
+def lerp(a, b, x):
+    return a + (b - a) * x
+
+
+# ---------------------------------------------------------------- fondos
+@lru_cache(maxsize=16)
+def fondo(c1, c2, puntos=True):
+    a, b = np.array(hx(c1)[:3], float), np.array(hx(c2)[:3], float)
+    y = np.linspace(0, 1, H)[:, None, None]
+    arr = (a * (1 - y) + b * y).repeat(W, axis=1)
+    if puntos:  # textura de semitono, más densa abajo
+        yy, xx = np.mgrid[0:H, 0:W]
+        celda = 14
+        cx, cy = (xx % celda) - celda / 2, (yy % celda) - celda / 2
+        rad = 1.2 + 2.6 * (yy / H)
+        mask = (cx ** 2 + cy ** 2) < rad ** 2
+        arr[mask] = arr[mask] * 0.82
+    return Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
+
+
+# ---------------------------------------------------------------- dibujos
+def texto_centrado(d, x, y, txt, tam, color, media=False, borde=0, color_borde="#000000", ancho_max=960):
+    f = fuente(tam, media)
+    while d.textlength(txt, font=f) > ancho_max and f.size > 20:
+        f = fuente(f.size - 6, media)
+    d.text((x, y), txt, font=f, fill=hx(color), anchor="mm",
+           stroke_width=borde, stroke_fill=hx(color_borde))
+
+
+def bacteria(d, cx, cy, s, t, color="#7ed957", fase=0.0, boca=False):
+    if s <= 0.02:
+        return
+    bob = math.sin(t * 6 + fase) * 6 * s
+    cy = cy + bob
+    w, h = 170 * s, 92 * s
+    for i in range(7):  # cilios
+        ang = math.pi + (i - 3) * 0.22
+        x0 = cx - w / 2 + 6 * s
+        y0 = cy + (i - 3) * 11 * s
+        ondula = math.sin(t * 12 + i + fase) * 10 * s
+        d.line([(x0, y0), (x0 - 38 * s + ondula, y0 + math.sin(ang) * 8 * s)],
+               fill=hx("#1b1b1b"), width=max(2, int(5 * s)))
+    d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=h / 2,
+                        fill=hx(color), outline=hx("#1b1b1b"), width=max(2, int(6 * s)))
+    for k in range(5):  # manchas
+        px = cx - w * 0.25 + k * w * 0.13
+        py = cy + (8 if k % 2 else -14) * s
+        d.ellipse([px - 6 * s, py - 6 * s, px + 6 * s, py + 6 * s], fill=hx("#000000", 40))
+    parpadeo = 0.15 if (int(t * 10 + fase * 3) % 37 == 0) else 1.0
+    for ex in (0.18, 0.36):
+        x = cx + w * ex
+        r = 16 * s
+        d.ellipse([x - r, cy - 18 * s - r * parpadeo, x + r, cy - 18 * s + r * parpadeo],
+                  fill=hx("#ffffff"), outline=hx("#1b1b1b"), width=max(1, int(3 * s)))
+        d.ellipse([x - 7 * s + 3 * s, cy - 18 * s - 7 * s * parpadeo, x + 7 * s + 3 * s,
+                   cy - 18 * s + 7 * s * parpadeo], fill=hx("#1b1b1b"))
+    if boca:
+        abre = (math.sin(t * 14 + fase) + 1) / 2
+        x, y = cx + w * 0.3, cy + 16 * s
+        d.ellipse([x - 16 * s, y - 6 * s - 10 * s * abre, x + 16 * s, y + 6 * s + 10 * s * abre],
+                  fill=hx("#3a0d0d"), outline=hx("#1b1b1b"), width=max(1, int(3 * s)))
+
+
+def botella(d, cx, cy, s, comida=0.0, color="#5aa9ff"):
+    if s <= 0.02:
+        return
+    w, h = 230 * s, 520 * s
+    top = cy - h / 2
+    d.rounded_rectangle([cx - 34 * s, top - 70 * s, cx + 34 * s, top - 30 * s], 8 * s, fill=hx("#e8e8e8"),
+                        outline=hx("#1b1b1b"), width=max(2, int(5 * s)))
+    d.rectangle([cx - 44 * s, top - 34 * s, cx + 44 * s, top + 10 * s], fill=hx(color, 200),
+                outline=hx("#1b1b1b"), width=max(2, int(5 * s)))
+    d.rounded_rectangle([cx - w / 2, top, cx + w / 2, cy + h / 2], 60 * s, fill=hx(color, 170),
+                        outline=hx("#1b1b1b"), width=max(2, int(6 * s)))
+    d.rectangle([cx - w / 2 + 4 * s, cy - 40 * s, cx + w / 2 - 4 * s, cy + 50 * s], fill=hx("#ffffff", 220))
+    d.line([(cx - w / 2 + 40 * s, top + 40 * s), (cx - w / 2 + 40 * s, cy - 60 * s)],
+           fill=hx("#ffffff", 150), width=max(2, int(12 * s)))
+    if comida > 0:  # mordidas
+        rnd = random.Random(7)
+        for _ in range(int(comida * 16)):
+            x = cx + rnd.uniform(-w / 2, w / 2)
+            y = rnd.uniform(top, cy + h / 2)
+            r = rnd.uniform(18, 40) * s
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#111111"))
+
+
+def cuadricula(d, cx, cy, n, cols, llenos, tam, t0, t, color_on, color_off="#3b4360", hueco=8):
+    filas = math.ceil(n / cols)
+    ancho = cols * tam + (cols - 1) * hueco
+    alto = filas * tam + (filas - 1) * hueco
+    x0, y0 = cx - ancho / 2, cy - alto / 2
+    for i in range(n):
+        f, c = divmod(i, cols)
+        x, y = x0 + c * (tam + hueco), y0 + f * (tam + hueco)
+        aparece = clamp((t - t0 - i * 0.004) / 0.2)
+        if aparece <= 0:
+            continue
+        r = tam / 2 * aparece
+        on = i < llenos and t > t0 + 0.8 + i * 0.04
+        col = color_on if on else color_off
+        d.ellipse([x + tam / 2 - r, y + tam / 2 - r, x + tam / 2 + r, y + tam / 2 + r], fill=hx(col))
+
+
+def etiqueta(d, x, y, txt, s=1.0, fondo_c="#f2efe6", texto_c="#111111", tam=44, sub=None):
+    if s <= 0.02:
+        return
+    f = fuente(tam * s)
+    bw = d.textlength(txt, font=f) + 50 * s
+    bh = (tam + 34) * s + (30 * s if sub else 0)
+    d.rectangle([x - bw / 2 + 8 * s, y - bh / 2 + 8 * s, x + bw / 2 + 8 * s, y + bh / 2 + 8 * s], fill=hx("#000000", 120))
+    d.rectangle([x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], fill=hx(fondo_c), outline=hx("#1b1b1b"), width=3)
+    d.text((x, y - (14 * s if sub else 0)), txt, font=f, fill=hx(texto_c), anchor="mm")
+    if sub:
+        d.text((x, y + 24 * s), sub, font=fuente(24 * s, True), fill=hx("#555555"), anchor="mm")
+
+
+def tijeras(d, cx, cy, s, abre, color="#c8f53b"):
+    for sgn in (1, -1):
+        ang = sgn * (0.08 + 0.45 * abre)
+        L = 170 * s
+        x2, y2 = cx + math.cos(ang) * L, cy + math.sin(ang) * L
+        d.line([(cx, cy), (x2, y2)], fill=hx(color), width=int(16 * s))
+        xh, yh = cx - math.cos(-ang) * 70 * s, cy - math.sin(-ang) * 70 * s
+        d.line([(cx, cy), (xh, yh)], fill=hx(color), width=int(12 * s))
+        d.ellipse([xh - 26 * s, yh - 26 * s, xh + 26 * s, yh + 26 * s], outline=hx(color), width=int(10 * s))
+    d.ellipse([cx - 10 * s, cy - 10 * s, cx + 10 * s, cy + 10 * s], fill=hx("#1b1b1b"))
+
+
+def cadena(d, x0, y, n, r, t, corte_t, color="#5aa9ff"):
+    for i in range(n):
+        sep = 0
+        if t > corte_t:
+            sep = ease_out((t - corte_t) / 0.6) * (i - n / 2) * 14
+        x = x0 + i * (2 * r + 4) + sep
+        dy = math.sin(t * 3 + i * 0.6) * 4
+        d.ellipse([x - r, y - r + dy, x + r, y + r + dy], fill=hx(color), outline=hx("#1b1b1b"), width=3)
+        if i < n - 1 and t <= corte_t:
+            d.line([(x + r, y + dy), (x + r + 4, y)], fill=hx("#1b1b1b"), width=4)
+
+
+def fabrica(d, cx, base, s):
+    d.rectangle([cx - 300 * s, base - 260 * s, cx + 300 * s, base], fill=hx("#d8d2c4"), outline=hx("#1b1b1b"), width=5)
+    for i in range(4):
+        x = cx - 300 * s + i * 150 * s
+        d.polygon([(x, base - 260 * s), (x + 150 * s, base - 260 * s), (x + 150 * s, base - 340 * s)],
+                  fill=hx("#bfb6a3"), outline=hx("#1b1b1b"))
+    d.rectangle([cx + 180 * s, base - 520 * s, cx + 240 * s, base - 260 * s], fill=hx("#9c9284"), outline=hx("#1b1b1b"), width=5)
+    for i in range(5):
+        x = cx - 250 * s + i * 100 * s
+        d.rectangle([x, base - 180 * s, x + 60 * s, base - 120 * s], fill=hx("#ffd65a"), outline=hx("#1b1b1b"), width=3)
+
+
+def globo(d, cx, cy, r, t):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#2b6fff"), outline=hx("#1b1b1b"), width=6)
+    rnd = random.Random(3)
+    for _ in range(6):
+        ax = rnd.uniform(-0.6, 0.6) * r + math.sin(t * 0.5) * 30
+        ay = rnd.uniform(-0.6, 0.6) * r
+        pts = []
+        for k in range(9):
+            a = k / 9 * 2 * math.pi
+            rr = rnd.uniform(0.12, 0.25) * r
+            pts.append((cx + ax + math.cos(a) * rr, cy + ay + math.sin(a) * rr))
+        d.polygon(pts, fill=hx("#6fd36b"))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=hx("#1b1b1b"), width=6)
+
+
+def barra(d, cx, y, ancho, prog, color, etiqueta_txt):
+    d.rounded_rectangle([cx - ancho / 2, y - 30, cx + ancho / 2, y + 30], 30, fill=hx("#2a2f45"), outline=hx("#1b1b1b"), width=4)
+    if prog > 0.01:
+        d.rounded_rectangle([cx - ancho / 2 + 6, y - 24, cx - ancho / 2 + 6 + (ancho - 12) * prog, y + 24], 24, fill=hx(color))
+    d.text((cx, y + 80), etiqueta_txt, font=fuente(40, True), fill=hx("#e8e8e8"), anchor="mm")
+
+
+def burbuja(d, cx, cy, s, txt, color="#ffffff"):
+    if s <= 0.02:
+        return
+    w, h = 520 * s, 200 * s
+    d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 50 * s, fill=hx(color), outline=hx("#1b1b1b"), width=6)
+    d.polygon([(cx - 120 * s, cy + h / 2 - 4), (cx - 180 * s, cy + h / 2 + 70 * s), (cx - 40 * s, cy + h / 2 - 4)],
+              fill=hx(color), outline=hx("#1b1b1b"))
+    d.rectangle([cx - 118 * s, cy + h / 2 - 8, cx - 44 * s, cy + h / 2 + 2], fill=hx(color))
+    d.text((cx, cy), txt, font=fuente(64 * s), fill=hx("#111111"), anchor="mm")
+
+
+# ---------------------------------------------------------------- escenas
+def esc_botella_bacterias(d, t, dur, P, a):
+    botella(d, W / 2, 1150, pop(t, 0.05), comida=clamp((t - 0.6) / max(dur - 0.6, 0.1)) * a.get("comer", 1))
+    rnd = random.Random(5)
+    for i in range(a.get("n", 7)):
+        ang = rnd.uniform(0, 2 * math.pi)
+        rad = rnd.uniform(220, 330)
+        x = W / 2 + math.cos(ang + t * 0.4) * rad
+        y = 1150 + math.sin(ang + t * 0.4) * rad * 1.1
+        bacteria(d, x, y, 0.75 * pop(t, 0.3 + i * 0.12), t, P["bacteria"], fase=i, boca=True)
+
+
+def esc_contador(d, t, dur, P, a):
+    k = ease_out((t - 0.2) / max(0.4, min(1.6, dur * 0.6)))
+    val = a["desde"] + (a["hasta"] - a["desde"]) * k
+    txt = a.get("prefijo", "") + f"{int(round(val)):,}".replace(",", ".") + a.get("sufijo", "")
+    s = pop(t, 0.05)
+    if a.get("lluvia"):
+        rnd = random.Random(11)
+        for i in range(26):
+            x = rnd.uniform(80, W - 80)
+            v = rnd.uniform(500, 900)
+            y = ((t * v + rnd.uniform(0, 1600)) % 1900) - 100
+            botella(d, x, y + 300, 0.18, color=P["plastico"])
+    texto_centrado(d, W / 2, 900, txt, 210 * max(s, 0.01), P["dato"], borde=10, color_borde="#0b0b0b")
+    texto_centrado(d, W / 2, 1050, a["unidad"], 46 * max(s, 0.01), "#ffffff", media=True, borde=5, color_borde="#0b0b0b")
+    if a.get("balanza"):
+        cx, cy = W / 2, 1420
+        incl = math.sin(clamp(t / 1.2) * math.pi / 2) * 0.12
+        d.line([(cx, cy), (cx, cy + 260)], fill=hx("#bfbfbf"), width=14)
+        x1, y1 = cx - 300, cy + math.sin(-incl) * -300
+        x2, y2 = cx + 300, cy + math.sin(incl) * -300
+        d.line([(x1, y1), (x2, y2)], fill=hx("#bfbfbf"), width=12)
+        for x, y in ((x1, y1), (x2, y2)):
+            d.line([(x, y), (x - 80, y + 120)], fill=hx("#9a9a9a"), width=4)
+            d.line([(x, y), (x + 80, y + 120)], fill=hx("#9a9a9a"), width=4)
+            d.chord([x - 110, y + 70, x + 110, y + 170], 0, 180, fill=hx("#9a9a9a"))
+        for j in range(5):
+            botella(d, x2 - 60 + j * 30, y2 + 60 - j * 8, 0.12, color=P["plastico"])
+        texto_centrado(d, x1, y1 + 50, "?", 90, "#ffffff")
+
+
+def esc_cuadricula(d, t, dur, P, a):
+    cuadricula(d, W / 2, 1150, a["n"], a["cols"], a["llenos"], a.get("tam", 62), 0.1, t, P["dato"])
+    if t > 0.9:
+        texto_centrado(d, W / 2, 1150 + a.get("y_texto", 470), a["texto"], 58 * pop(t, 0.9), P["dato"])
+
+
+def esc_lugar(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    fabrica(d, W / 2, 1450, s if s > 0 else 0.001)
+    for i in range(10):
+        x = W / 2 - 330 + i * 70
+        botella(d, x, 1520 + math.sin(i) * 10, 0.14 * pop(t, 0.4 + i * 0.05), color=P["plastico"])
+    etiqueta(d, W / 2, 820, a["lugar"], pop(t, 0.5), sub=a.get("sub"))
+
+
+def esc_muestras(d, t, dur, P, a):
+    n, cols = a["n"], a.get("cols", 18)
+    k = ease_out((t - 0.1) / max(0.5, dur * 0.7))
+    visibles = int(n * k)
+    filas = math.ceil(n / cols)
+    tam, hueco = a.get("tam", 38), 8
+    x0 = W / 2 - (cols * tam + (cols - 1) * hueco) / 2
+    y0 = 1150 - (filas * (tam + 14) + (filas - 1) * hueco) / 2
+    for i in range(visibles):
+        f, c = divmod(i, cols)
+        x, y = x0 + c * (tam + hueco), y0 + f * (tam + 14 + hueco)
+        d.rectangle([x, y + 10, x + tam, y + tam + 14], fill=hx("#5b4a3a"), outline=hx("#1b1b1b"), width=2)
+        d.rectangle([x - 2, y, x + tam + 2, y + 12], fill=hx("#9aa0b8"), outline=hx("#1b1b1b"), width=2)
+    if visibles >= n and a.get("resaltar") is not None:
+        i = a["resaltar"]
+        f, c = divmod(i, cols)
+        x, y = x0 + c * (tam + hueco), y0 + f * (tam + 14 + hueco)
+        pul = 1 + 0.1 * math.sin(t * 10)
+        r = 40 * pul
+        d.rectangle([x + tam / 2 - r, y + 24 - r, x + tam / 2 + r, y + 24 + r], outline=hx(P["dato"]), width=6)
+    etiqueta(d, W / 2, 560, f"{visibles} MUESTRAS", pop(t, 0.1), fondo_c="#111522", texto_c=P["dato"], tam=46)
+
+
+def esc_revelar(d, t, dur, P, a):
+    s = pop(t, 0.1, 0.6)
+    r = 360 * s
+    if r > 5:
+        d.ellipse([W / 2 - r, 1100 - r, W / 2 + r, 1100 + r], fill=hx("#ffffff", 30), outline=hx(P["dato"]), width=8)
+    bacteria(d, W / 2 - 20, 1100, 2.0 * s, t, P["bacteria"], boca=True)
+    etiqueta(d, W / 2, a.get("y_etiqueta", 1560), a["nombre"], pop(t, 0.8), sub=a.get("sub"), tam=50)
+
+
+def esc_tijeras(d, t, dur, P, a):
+    corte = a.get("corte", 1.0)
+    cadena(d, 140, 1250, 13, 30, t, corte, P["plastico"])
+    abre = abs(math.sin(t * 5)) if t < corte + 0.3 else 0.5
+    tijeras(d, W / 2 - 40 + math.sin(t) * 40, 1120, pop(t, 0.1), abre, P["dato"])
+    if a.get("come"):
+        bacteria(d, lerp(-150, W / 2 + 120, ease_out((t - corte - 0.4) / 1.2)), 1480, 1.0, t, P["bacteria"], boca=True)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, 760, a["etiqueta"], pop(t, 0.3), tam=40)
+
+
+def esc_tiempo(d, t, dur, P, a):
+    prog = ease_out((t - 0.3) / max(0.3, dur * a.get("vel", 0.8)))
+    texto_centrado(d, W / 2, 900, a["grande"], 170 * max(pop(t, 0.05), 0.01), a.get("color", P["dato"]))
+    barra(d, W / 2, 1200, 780, prog * a.get("hasta", 1.0), a.get("color", P["dato"]), a["etiqueta"])
+    if a.get("bacteria"):
+        bacteria(d, W / 2 - 390 + 780 * prog * a.get("hasta", 1.0), 1340, 0.6, t, P["bacteria"], boca=True)
+
+
+def esc_globo(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    globo(d, W / 2, 1120, 330 * max(s, 0.01), t)
+    rnd = random.Random(9)
+    for i in range(a.get("n", 6)):
+        ang = i / 6 * 2 * math.pi + t * 0.5
+        bacteria(d, W / 2 + math.cos(ang) * 420, 1120 + math.sin(ang) * 420, 0.55 * pop(t, 0.6 + i * 0.1), t,
+                 P["bacteria"], fase=rnd.random() * 6)
+
+
+def esc_cta(d, t, dur, P, a):
+    burbuja(d, W / 2, 1050, pop(t, 0.1), a["texto"])
+    bacteria(d, W / 2 + 230, 1380, 1.1 * pop(t, 0.4), t, P["bacteria"], boca=True)
+
+
+def esc_numero(d, t, dur, P, a):
+    s = pop(t, 0.0, 0.4)
+    texto_centrado(d, W / 2, 960, a["n"], 520 * max(s, 0.01), a.get("color", P["dato"]), borde=12, color_borde="#111111")
+
+
+ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}
+
+
+# ---------------------------------------------------------------- subtítulos
+def agrupar(palabras, maximo):
+    grupos, actual = [], []
+    for p in palabras:
+        actual.append(p)
+        if len(actual) >= maximo or p.get("corte"):
+            grupos.append(actual)
+            actual = []
+    if actual:
+        grupos.append(actual)
+    return grupos
+
+
+def color_palabra(p, P, resaltar):
+    limpio = p["texto"].lower().strip(PUNT)
+    if limpio in resaltar:
+        return P[resaltar[limpio]]
+    if any(ch.isdigit() for ch in limpio):
+        return P["dato"]
+    return P["texto"]
+
+
+PUNT = ",.:;?!…\"¿¡'"
+
+
+def dibujar_sub(d, t, grupos, P, estilo, resaltar):
+    g = next((g for i, g in enumerate(grupos) if g[0]["ini"] - 0.05 <= t < (grupos[i + 1][0]["ini"] - 0.05 if i + 1 < len(grupos) else g[-1]["fin"] + 0.5)), None)
+    if not g:
+        return
+    visibles = [p for p in g if p["ini"] - 0.05 <= t]
+    if estilo == "arriba":
+        f = fuente(74)
+        lineas, linea = [], []
+        for p in visibles:
+            prueba = " ".join(q["texto"].upper() for q in linea + [p])
+            if d.textlength(prueba, font=f) > 900 and linea:
+                lineas.append(linea)
+                linea = [p]
+            else:
+                linea.append(p)
+        if linea:
+            lineas.append(linea)
+        y = 250
+        for ln in lineas:
+            total = d.textlength(" ".join(q["texto"].upper() for q in ln), font=f)
+            x = W / 2 - total / 2
+            for q in ln:
+                txt = q["texto"].upper()
+                d.text((x, y), txt, font=f, fill=hx(color_palabra(q, P, resaltar)), anchor="lm",
+                       stroke_width=4, stroke_fill=hx("#0b0b0b"))
+                x += d.textlength(txt + " ", font=f)
+            y += 90
+    else:  # centro, palabra por palabra grande con rebote
+        p = visibles[-1]
+        s = 0.75 + 0.25 * ease_back((t - p["ini"] + 0.05) / 0.18)
+        txt = " ".join(q["texto"].upper() for q in visibles[-2:])
+        f = fuente(118 * s)
+        while d.textlength(txt, font=f) > 960:
+            f = fuente(f.size - 6)
+        d.text((W / 2, 1640), txt, font=f, fill=hx(color_palabra(p, P, resaltar)), anchor="mm",
+               stroke_width=10, stroke_fill=hx("#0b0b0b"))
+
+
+# ---------------------------------------------------------------- audio
+def leer_wav(ruta):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+
+
+def escribir_wav(ruta, x):
+    x = np.clip(x, -1, 1)
+    with wave.open(str(ruta), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
+def musica(dur, bpm, tono):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n, np.float32)
+    beat = 60 / bpm
+    base = 220 * 2 ** (tono / 12)
+    acordes = [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]]  # i - VI - III - VII
+    compas = beat * 4
+    for k in range(int(dur / compas) + 1):
+        ac = acordes[k % 4]
+        a0, a1 = int(k * compas * SR), min(n, int((k + 1) * compas * SR))
+        if a0 >= n:
+            break
+        tt = t[a0:a1] - k * compas
+        env = np.minimum(1, tt / 0.4) * np.minimum(1, (compas - tt) / 0.3)
+        for semi in ac:
+            f = base / 2 * 2 ** (semi / 12)
+            out[a0:a1] += 0.05 * env * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt))
+        for e in range(8):  # arpegio
+            s0 = a0 + int(e * beat / 2 * SR)
+            if s0 >= n:
+                break
+            L = min(int(0.35 * SR), n - s0)
+            te = np.arange(L) / SR
+            f = base * 2 ** (ac[e % 3] / 12) * (2 if e % 4 == 3 else 1)
+            out[s0:s0 + L] += 0.06 * np.exp(-te * 9) * np.sin(2 * np.pi * f * te) * (np.sin(np.pi * 2 * f * te * 2) * 0.2 + 1)
+        for b in range(4):  # bombo y hi-hat
+            s0 = a0 + int(b * beat * SR)
+            if s0 >= n:
+                break
+            L = min(int(0.25 * SR), n - s0)
+            te = np.arange(L) / SR
+            if b in (0, 2):
+                fk = 50 + 90 * np.exp(-te * 30)
+                out[s0:s0 + L] += 0.35 * np.exp(-te * 14) * np.sin(2 * np.pi * np.cumsum(fk) / SR)
+            h0 = s0 + int(beat / 2 * SR)
+            if h0 < n:
+                Lh = min(int(0.05 * SR), n - h0)
+                ruido = np.random.default_rng(b + k).standard_normal(Lh)
+                ruido = np.diff(ruido, prepend=0)
+                out[h0:h0 + Lh] += 0.03 * np.exp(-np.arange(Lh) / SR * 80) * ruido
+    fade = np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.5)
+    return out * fade
+
+
+def sfx_pop(f0=700, f1=1300, L=0.07):
+    te = np.arange(int(L * SR)) / SR
+    f = np.linspace(f0, f1, len(te))
+    return 0.35 * np.exp(-te * 40) * np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+
+def sfx_whoosh(L=0.3, seed=0):
+    n = int(L * SR)
+    r = np.random.default_rng(seed).standard_normal(n)
+    k = 40
+    suave = np.convolve(r, np.ones(k) / k, mode="same")
+    env = np.sin(np.linspace(0, np.pi, n)) ** 2
+    return 0.5 * env * (r - suave) * 0.5
+
+
+def mezclar(voz_wav, dur, cortes, dings, cfg):
+    v = leer_wav(voz_wav)
+    n = int(dur * SR)
+    v = np.pad(v, (0, max(0, n - len(v))))[:n]
+    m = musica(dur, cfg.get("bpm", 100), cfg.get("tono", 0))
+    # ducking: baja la música cuando hay voz
+    win = int(0.15 * SR)
+    env = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, mode="same"))
+    env = env / (env.max() + 1e-9)
+    gm = cfg.get("vol_musica", 0.55) * (1 - 0.6 * np.clip(env * 3, 0, 1))
+    fx = np.zeros(n, np.float32)
+    for i, c in enumerate(cortes):
+        w_ = sfx_whoosh(seed=i)
+        s0 = int(max(0, c - 0.18) * SR)
+        fx[s0:s0 + len(w_)] += w_[:max(0, n - s0)] * cfg.get("vol_fx", 0.5)
+    for c in dings:
+        p = sfx_pop(900, 1600, 0.09)
+        s0 = int(c * SR)
+        fx[s0:s0 + len(p)] += p[:max(0, n - s0)] * cfg.get("vol_fx", 0.5)
+    return v * 1.0 + m * gm + fx, m, fx
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    ruta_guion, salida = Path(sys.argv[1]), Path(sys.argv[2])
+    g = json.loads(ruta_guion.read_text(encoding="utf-8"))
+    P = g["paleta"]
+    tmp = ruta_guion.parent / "_temp" / ruta_guion.stem
+    tmp.mkdir(parents=True, exist_ok=True)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+
+    print("1/4 Voz…")
+    inicios, palabras, entradas, filtros = [], [], [], []
+    t = g.get("inicio_voz", 0.25)
+    pausa = g.get("pausa", 0.15)
+    for i, frase in enumerate(g["guion"]):
+        mp3 = tmp / f"frase-{i}.mp3"
+        pals, d = voz.generar(frase, g, mp3)
+        inicios.append(t)
+        palabras += [{**p, "ini": p["ini"] + t, "fin": p["fin"] + t} for p in pals]
+        entradas += ["-i", str(mp3)]
+        filtros.append(f"[{i}:a]aresample={SR},apad=pad_dur={pausa}[a{i}]")
+        t += d + pausa
+    dur = t + g.get("cola", 1.2)
+    n = len(g["guion"])
+    voz_wav = tmp / "voz.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex",
+                    ";".join(filtros) + ";" + "".join(f"[a{i}]" for i in range(n)) +
+                    f"concat=n={n}:v=0:a=1,adelay={int(g.get('inicio_voz', 0.25) * 1000)},loudnorm=I=-16:TP=-1.5[o]",
+                    "-map", "[o]", "-ac", "1", "-ar", str(SR), str(voz_wav)], check=True)
+
+    escenas = g["escenas"]
+    tiempos = []
+    for k, e in enumerate(escenas):
+        ini = 0.0 if k == 0 else inicios[e["frases"][0]] - 0.08
+        fin = (inicios[escenas[k + 1]["frases"][0]] - 0.08) if k + 1 < len(escenas) else dur
+        tiempos.append((ini, fin))
+
+    print("2/4 Audio (música + efectos)…")
+    dings = [ini + 0.3 for (ini, _), e in zip(tiempos, escenas) if e["tipo"] in ("contador", "revelar", "numero")]
+    mezcla, m, fx = mezclar(voz_wav, dur, [a for a, _ in tiempos[1:]], dings, g.get("audio", {}))
+    escribir_wav(tmp / "mezcla.wav", mezcla)
+    escribir_wav(tmp / "musica.wav", m * 0.8)
+    escribir_wav(tmp / "efectos.wav", fx)
+
+    print("3/4 Animación…")
+    grupos = agrupar(palabras, g.get("palabras_sub", 4))
+    resaltar = {k.lower(): v for k, v in g.get("resaltar", {}).items()}
+    total = int(dur * FPS)
+    video_tmp = tmp / "video.mp4"
+    proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                             "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", str(video_tmp)],
+                            stdin=subprocess.PIPE)
+    portada_t = g.get("portada_t", 1.2)
+    for fr in range(total):
+        tt = fr / FPS
+        k = next(i for i, (a, b) in enumerate(tiempos) if tt < b or i == len(tiempos) - 1)
+        a, b = tiempos[k]
+        e = escenas[k]
+        fondo_par = e.get("fondo") or (P["fondo"] if k % 2 == 0 else P["fondo2"])
+        img = fondo(*fondo_par).copy()
+        d = ImageDraw.Draw(img, "RGBA")
+        ESCENAS[e["tipo"]](d, tt - a, b - a, P, e)
+        # cámara: zoom suave dentro de la escena + golpe al entrar
+        z = 1 + 0.035 * (tt - a) / max(b - a, 0.1) + 0.06 * (1 - ease_out((tt - a) / 0.25))
+        if z > 1.001:
+            cw, ch = int(W / z), int(H / z)
+            img = img.crop(((W - cw) // 2, (H - ch) // 2, (W - cw) // 2 + cw, (H - ch) // 2 + ch)).resize((W, H), Image.BILINEAR)
+            d = ImageDraw.Draw(img, "RGBA")
+        if tt < g.get("gancho_dur", 0) and g.get("gancho"):
+            s = pop(tt, 0.0, 0.3)
+            etiqueta(d, W / 2, 560, g["gancho"], s, fondo_c=P["dato"], texto_c="#111111", tam=56)
+        if tt < 3.0 and g.get("aviso_ia"):
+            d.text((W / 2, H - 120), g["aviso_ia"], font=fuente(30, True), fill=hx("#ffffff", 200), anchor="mm",
+                   stroke_width=3, stroke_fill=hx("#000000"))
+        dibujar_sub(d, tt, grupos, P, g.get("estilo_sub", "arriba"), resaltar)
+        if fr == int(portada_t * FPS):
+            img.convert("RGB").save(salida.with_name(salida.stem + "-portada.png"))
+        proc.stdin.write(img.convert("RGB").tobytes())
+        if fr % (FPS * 10) == 0:
+            print(f"   {tt:5.1f}/{dur:.1f} s")
+    proc.stdin.close()
+    proc.wait()
+
+    print("4/4 Exportando…")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video_tmp), "-i", str(tmp / "mezcla.wav"),
+                    "-af", "loudnorm=I=-14:TP=-1.0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(salida)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(voz_wav), "-b:a", "192k",
+                    str(salida.with_name(salida.stem + "-voz.mp3"))], check=True)
+    json.dump({"palabras": palabras, "inicios": inicios, "duracion": dur},
+              open(tmp / "tiempos.json", "w"), ensure_ascii=False)
+    print(f"Listo: {salida} ({voz.duracion(salida):.1f} s)")
+
+
+if __name__ == "__main__":
+    main()
