@@ -75,6 +75,12 @@ del nicho (9 cuentas anotadas, seguidores por verificar en la app):
   trabajo se guarda aquí; el contenedor de la nube es temporal.
 - Videos y audios (.mp4, .mp3, .wav) no se suben a git (pesan mucho): se entregan aparte.
 
+## Estado actual (14 dic 2026)
+- 6 videos animados listos en `entregas/2026-12-14/` (bacteria, memoria, calamar; 2 formatos cada uno).
+- Giuseppe los está publicando. **Siguiente paso:** cuando traiga los números, llenar
+  `investigacion/resultados.md`, elegir el formato ganador y producir más de ese formato.
+- Pendientes: temas T-Rex y Titán (referencias 2 y 3); Los 33 necesita imágenes.
+
 ## Estructura de carpetas prevista
 ```
 investigacion/   informes semanales de temas (AAAA-MM-DD.md)
