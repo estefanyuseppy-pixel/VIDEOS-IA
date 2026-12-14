@@ -1,0 +1,28 @@
+{
+  "titulo": "Los 33 bajo la tierra",
+  "voz": "es-MX-JorgeNeural",
+  "velocidad": "+8%",
+  "gancho_pantalla": "17 DÍAS SIN SABER\nSI ESTABAN VIVOS",
+  "aviso_ia": "Recreación hecha con IA",
+  "guion": [
+    "33 hombres atrapados a 700 metros bajo tierra… y durante 17 días nadie sabía si seguían vivos.",
+    "Chile, agosto de 2010. La mina San José, en el desierto de Atacama, se derrumba.",
+    "Arriba, las familias arman un campamento y no se mueven de ahí.",
+    "El día 17, una sonda sube a la superficie con un papel amarrado:",
+    "\"Estamos bien en el refugio los 33\".",
+    "Abajo, sobrevivieron con dos cucharadas de atún y un sorbo de leche cada dos días.",
+    "Durante semanas, el país entero trabaja para sacarlos.",
+    "En octubre, uno por uno, suben dentro de una cápsula llamada Fénix.",
+    "69 días después… salieron los 33. Vivos.",
+    "¿Te acuerdas de dónde estabas ese día?"
+  ],
+  "escenas": [
+    {"frases": [0],    "prompt": "Desierto de Atacama al atardecer con la entrada de una mina, cinematográfico, vertical 9:16"},
+    {"frases": [1],    "prompt": "Túnel de mina derrumbándose, polvo y piedras, vertical 9:16"},
+    {"frases": [2],    "prompt": "Familias con banderas chilenas junto a carpas y fogatas, de noche, vertical 9:16"},
+    {"frases": [3, 4], "prompt": "Mano sacando un papel doblado de una broca metálica en la superficie, vertical 9:16"},
+    {"frases": [5],    "prompt": "Grupo de mineros iluminados solo por sus linternas de casco, en una cueva, vertical 9:16"},
+    {"frases": [6, 7], "prompt": "Cápsula metálica subiendo por un pozo de rescate, de noche con focos, vertical 9:16"},
+    {"frases": [8, 9], "prompt": "Minero saliendo de la cápsula y abrazando a su familia, emoción, vertical 9:16"}
+  ]
+}
