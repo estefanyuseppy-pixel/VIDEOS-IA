@@ -43,7 +43,7 @@
 **Qué necesito de ti**
 | Herramienta | Para qué | Costo/mes aprox. |
 |---|---|---|
-| ElevenLabs (clave API) | Voz en español latino natural | $5 (Starter) a $22 (Creator) |
+| Voz gratuita edge-tts (elegida) · ElevenLabs opcional a futuro | Voz en español latino | $0 (ElevenLabs: $5-22) |
 | Imágenes IA: OpenAI o fal.ai/Replicate (clave API) | 6-10 imágenes por video | $5-15 para ~30 videos |
 | Opcional — clips de video IA (Kling, Runway, Veo, Luma) | Movimiento real, más "premium" | $15-100 según volumen |
 | Música: biblioteca libre de derechos (o el audio de la app al publicar) | Fondo | $0 |

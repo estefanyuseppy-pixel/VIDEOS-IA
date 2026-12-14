@@ -40,6 +40,9 @@ El plan detallado por fases está en `PLAN.md`.
   inventar datos presentados como reales. Si es ficción/recreación, decirlo.
 - Las cuentas de competencia son fuente de **temas**, no de material: la historia se
   recrea con guion y voz propios (copyright y alcance en TikTok).
+- **Voz (decisión de Giuseppe, 14 dic 2026):** usar la voz gratuita (edge-tts, voces
+  neuronales de Microsoft: es-MX-JorgeNeural hombre, es-MX-DaliaNeural mujer). No usar
+  ElevenLabs por ahora. El programa ya lo soporta si algún día cambia (`VOZ_MOTOR=elevenlabs`).
 - No publicar nada sin que Giuseppe lo haya aprobado, hasta que él diga lo contrario.
 
 ## Cuentas de referencia (TikTok)
@@ -77,5 +80,7 @@ del nicho (9 cuentas anotadas, seguidores por verificar en la app):
 investigacion/   informes semanales de temas (AAAA-MM-DD.md)
 guiones/         un .md por video
 entregas/        AAAA-MM-DD/ video-1.mp4 + descripcion-1.txt ...
-scripts/         código de automatización (Fase 2 y 3)
+scripts/         código: hacer_video.py (imágenes + voz), animado.py (infografía
+                 animada dibujada por código, sin imágenes externas), voz.py
+proyectos/       un guion .json por video (lo que lee el editor)
 ```
