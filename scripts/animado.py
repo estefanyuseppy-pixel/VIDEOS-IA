@@ -780,7 +780,7 @@ def main():
             d.text((W / 2, H - 120), g["aviso_ia"], font=fuente(30, True), fill=hx("#ffffff", 200), anchor="mm",
                    stroke_width=3, stroke_fill=hx("#000000"))
         dibujar_sub(d, tt, grupos, P, g.get("estilo_sub", "arriba"), resaltar)
-        if fr == int(portada_t * FPS):
+        if fr == int(portada_t * FPS) and not salida.with_name(salida.stem + "-portada.png").exists():
             img.convert("RGB").save(salida.with_name(salida.stem + "-portada.png"))
         proc.stdin.write(img.convert("RGB").tobytes())
         if fr % (FPS * 10) == 0:
