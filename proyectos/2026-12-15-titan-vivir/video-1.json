@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Se puede vivir en Titán? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (vivir en Titán). Guion, voz, gráficos y música originales. Fuentes: NASA (misión Dragonfly), Planetary Society, Scientific American.",
+ "gancho": "PODRÍAS VOLAR AQUÍ",
+ "paleta": {
+  "fondo": [
+   "#1a1030",
+   "#05030a"
+  ],
+  "fondo2": [
+   "#2e1a08",
+   "#0a0502"
+  ],
+  "dato": "#ffb02e",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "titán,": "dato",
+  "titán.": "dato",
+  "volar": "dato",
+  "180": "dato",
+  "metano": "dato",
+  "2028": "dato",
+  "2034.": "dato"
+ },
+ "audio": {
+  "bpm": 84,
+  "tono": -5,
+  "vol_musica": 0.45,
+  "vol_fx": 0.4
+ },
+ "guion": [
+  "Hay un lugar en el sistema solar donde podrías volar moviendo los brazos.",
+  "Se llama Titán, la luna más grande de Saturno.",
+  "Es más grande que nuestra Luna, y hasta más grande que el planeta Mercurio.",
+  "Su aire es más denso que el de la Tierra, así que no necesitarías un traje presurizado.",
+  "Pero sí una máscara de oxígeno: allá el aire es casi todo nitrógeno.",
+  "Y mucho abrigo, porque hace unos 180 grados bajo cero.",
+  "Allí llueve metano, y hay lagos y mares de metano líquido.",
+  "Con su gravedad tan baja y ese aire espeso, los científicos dicen que con unas alas en los brazos podrías volar.",
+  "La NASA mandará un dron llamado Dragonfly: despegaría en 2028 y llegaría en 2034.",
+  "¿Vivirías en Titán? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "superficie",
+   "volar": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "titan",
+   "etiqueta": "LUNA DE SATURNO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "comparar_lunas",
+   "etiqueta": "MÁS GRANDE QUE MERCURIO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "superficie",
+   "mascara": false,
+   "etiqueta": "SIN TRAJE ESPACIAL"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "superficie",
+   "etiqueta": "MÁSCARA DE OXÍGENO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "termometro",
+   "etiqueta": "MUCHO ABRIGO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "superficie",
+   "lago": true,
+   "etiqueta": "LLUEVE METANO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "superficie",
+   "volar": true,
+   "etiqueta": "PODRÍAS VOLAR"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "dron",
+   "etiqueta": "DRAGONFLY: 2028",
+   "sub": "llegada en 2034"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿VIVIRÍAS?",
+   "personaje": "titan"
+  }
+ ],
+ "descripcion_tiktok": "Hay una luna donde podrías volar con alas en los brazos 🪐 Se llama Titán. ¿Vivirías ahí?",
+ "hashtags": "#titan #saturno #espacio #nasa #ciencia #datoscuriosos",
+ "portada": {
+  "linea1": "AQUÍ PODRÍAS",
+  "linea2": "VOLAR",
+  "escena": "superficie",
+  "args": {
+   "volar": true
+  },
+  "etiqueta": "TITÁN, LUNA DE SATURNO"
+ }
+}

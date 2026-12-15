@@ -383,6 +383,12 @@ def esc_cta(d, t, dur, P, a):
         montana(d, W / 2 + 150, 1650, 420 * pop(t, 0.4), 520, "#8a7a6a")
     elif a.get("personaje") == "delfin":
         delfin(d, W / 2 + 60, 1450, 0.8 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "trex":
+        trex(d, W / 2 + 40, 1650, 0.8 * pop(t, 0.4), t, mira=-1, paso=False, boca=0.5 + 0.5 * math.sin(t * 3))
+    elif a.get("personaje") == "titan":
+        luna_titan(d, W / 2 + 220, 1450, 150 * pop(t, 0.4))
+    elif a.get("personaje") == "zarigueya":
+        zarigueya(d, W / 2 + 60, 1450, 1.1 * pop(t, 0.4), t, muerta=1.0, mira=-1)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -1824,6 +1830,363 @@ def esc_alerta(d, t, dur, P, a):
         texto_centrado(d, W / 2, 845, "!", 160 * s, "#ffffff")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.6), fondo_c=P["rojo"], texto_c="#ffffff", tam=48, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: T. rex
+def trex(d, cx, base, s, t, mira=1, color="#5f8f4e", paso=True, boca=0.0):
+    """T. rex de perfil (plano). cx = centro, base = suelo, s=1 -> ~620 px de largo."""
+    if s <= 0.02:
+        return
+    def P_(x, y):
+        return (cx + mira * x * s, base - y * s)
+    lw = max(2, int(5 * s))
+    fase = math.sin(t * 6) if paso else 0
+    # piernas (detrás y delante)
+    for k, (dx, ph) in enumerate(((-20, 1), (20, -1))):
+        col = hx("#4a7340" if k == 0 else color)
+        sw = 35 * fase * ph
+        d.polygon([P_(dx - 45, 250), P_(dx + 45, 250), P_(dx + 30 + sw * 0.5, 120), P_(dx + 20 + sw, 0), P_(dx - 15 + sw, 0), P_(dx - 25 + sw * 0.5, 120)],
+                  fill=col, outline=hx("#111111"))
+        d.polygon([P_(dx - 20 + sw, 0), P_(dx + 50 + sw, 0), P_(dx + 50 + sw, 18), P_(dx - 20 + sw, 18)], fill=col, outline=hx("#111111"))
+    # cola + cuerpo
+    cuerpo = [P_(-330, 300), P_(-150, 330), P_(40, 360), P_(130, 380), P_(170, 400), P_(175, 330),
+              P_(120, 270), P_(40, 230), P_(-80, 230), P_(-200, 260), P_(-330, 290)]
+    d.polygon(cuerpo, fill=hx(color), outline=hx("#111111"))
+    # cabeza
+    ab = 40 * boca
+    d.polygon([P_(140, 420), P_(200, 450), P_(330, 440), P_(345, 405), P_(260, 390), P_(170, 370)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([P_(175, 375), P_(260, 388 - ab), P_(330, 385 - ab), P_(320, 365 - ab), P_(190, 345)], fill=hx(color), outline=hx("#111111"))
+    for i in range(5):  # dientes
+        x = 215 + i * 24
+        d.polygon([P_(x, 392), P_(x + 10, 376), P_(x + 20, 392)], fill=hx("#f4f1e6"))
+    e = P_(225, 430)
+    r = 12 * s
+    d.ellipse([e[0] - r, e[1] - r, e[0] + r, e[1] + r], fill=hx("#ffcc00"), outline=hx("#111111"), width=max(1, lw // 2))
+    d.ellipse([e[0] - r * 0.4, e[1] - r * 0.8, e[0] + r * 0.4, e[1] + r * 0.8], fill=hx("#111111"))
+    # bracito
+    d.line([P_(130, 300), P_(165, 280), P_(180, 290)], fill=hx("#4a7340"), width=max(3, int(14 * s)))
+    # manchas
+    for x, y in ((-120, 290), (-30, 300), (60, 320)):
+        q = P_(x, y)
+        d.ellipse([q[0] - 18 * s, q[1] - 10 * s, q[0] + 18 * s, q[1] + 10 * s], fill=hx("#4a7340"))
+
+
+def esc_trex(d, t, dur, P, a):
+    suelo(d, a.get("suelo", 1500), "#5a4a3a")
+    s = a.get("s", 1.3) * pop(t, 0.05, 0.5)
+    trex(d, a.get("x", W / 2 - 40), a.get("suelo", 1500), s, t, paso=a.get("paso", False), boca=0.5 + 0.5 * math.sin(t * 2) if a.get("ruge") else 0)
+    if a.get("persona"):
+        figura(d, a.get("x_persona", 920), a.get("suelo", 1500), 0.55 * pop(t, 0.5), brazos=1.0)
+        texto_centrado(d, a.get("x_persona", 920), a.get("suelo", 1500) + 60, "TÚ", 44, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_carrera(d, t, dur, P, a):
+    """Persecución: el T. rex corre detrás de la persona. a: vel_trex, vel_tu, gana ('tu'|'trex')."""
+    y = a.get("suelo", 1450)
+    suelo(d, y, "#5a4a3a")
+    for i in range(8):  # líneas de velocidad
+        x = (W - (t * 900 + i * 180) % (W + 200))
+        d.line([(x, y - 80 - i * 30), (x + 120, y - 80 - i * 30)], fill=hx("#ffffff", 90), width=6)
+    k = ease_out(t / 1.2)
+    sep = a.get("sep", 420)
+    xt = lerp(-200, W / 2 - sep / 2 - 60, k)
+    trex(d, xt, y, 0.9, t * 1.6)
+    xp = xt + sep + 120
+    figura(d, xp, y, 0.6, brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 10))
+    d.text((xt, y + 80), a.get("vel_trex", "~20 km/h"), font=fuente(52), fill=hx(P["rojo"]), anchor="mm", stroke_width=5, stroke_fill=hx("#111111"))
+    d.text((xp, y + 80), a.get("vel_tu", "TÚ"), font=fuente(52), fill=hx(P["dato"]), anchor="mm", stroke_width=5, stroke_fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_vista(d, t, dur, P, a):
+    """Cabeza de T. rex vista desde arriba con los dos conos de visión que se cruzan."""
+    cx, cy = W / 2, a.get("y", 1350)
+    k = ease_out((t - 0.2) / 0.8)
+    L = 700 * k
+    for sg in (-1, 1):
+        ang0 = math.radians(-90 + sg * 12)
+        d.polygon([(cx + sg * 70, cy - 120), (cx + sg * 70 + L * math.cos(ang0 - 0.33), cy - 120 + L * math.sin(ang0 - 0.33)),
+                   (cx + sg * 70 + L * math.cos(ang0 + 0.33), cy - 120 + L * math.sin(ang0 + 0.33))], fill=hx(P["dato"], 70))
+    # cabeza (vista superior)
+    d.polygon([(cx - 150, cy + 200), (cx - 120, cy - 60), (cx - 60, cy - 220), (cx + 60, cy - 220), (cx + 120, cy - 60), (cx + 150, cy + 200)],
+              fill=hx("#5f8f4e"), outline=hx("#111111"))
+    for sg in (-1, 1):
+        d.ellipse([cx + sg * 80 - 22, cy - 90 - 22, cx + sg * 80 + 22, cy - 90 + 22], fill=hx("#ffcc00"), outline=hx("#111111"), width=4)
+        d.ellipse([cx + sg * 80 - 8, cy - 90 - 16, cx + sg * 80 + 8, cy - 90 + 16], fill=hx("#111111"))
+    if a.get("figura"):
+        figura(d, cx, cy - 560, 0.4 * pop(t, 0.9), brazos=1.0)
+    if a.get("grande"):
+        texto_centrado(d, cx, a.get("y_grande", 640), a["grande"], 150 * max(pop(t, 0.6), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1660), a["etiqueta"], pop(t, 0.7), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_esconder(d, t, dur, P, a):
+    """Persona quieta detrás de un arbusto y el T. rex olfateando / mirando."""
+    y = a.get("suelo", 1480)
+    suelo(d, y, "#2e5e2a")
+    trex(d, lerp(-150, 300, ease_out(t / 1.5)), y, 0.95, t, paso=t < 1.5, mira=1)
+    figura(d, 860, y, 0.6, brazos=1.0)
+    for i, (dx, r) in enumerate(((-90, 90), (0, 110), (90, 90))):
+        d.ellipse([820 + dx - r, y - 150 - r * 0.8, 820 + dx + r, y - 150 + r * 0.8], fill=hx("#3f8a3a"), outline=hx("#111111"), width=4)
+    s = pop(t, 1.4, 0.4)
+    if s > 0.02:
+        texto_centrado(d, 720, y - 520, "?", 160 * s, P["rojo"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["rojo"]), texto_c="#ffffff", tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: Titán
+def saturno(d, cx, cy, r):
+    if r <= 2:
+        return
+    d.ellipse([cx - r * 2.1, cy - r * 0.5, cx + r * 2.1, cy + r * 0.5], outline=hx("#d8c49a"), width=max(2, int(r * 0.12)))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#e3c27a"), outline=hx("#111111"), width=4)
+    for i in (-0.4, 0.0, 0.4):
+        d.chord([cx - r * 0.98, cy + i * r - r * 0.08, cx + r * 0.98, cy + i * r + r * 0.08], 0, 360, fill=hx("#c9a25e"))
+    d.arc([cx - r * 2.1, cy - r * 0.5, cx + r * 2.1, cy + r * 0.5], 0, 180, fill=hx("#d8c49a"), width=max(2, int(r * 0.12)))
+
+
+def luna_titan(d, cx, cy, r):
+    if r <= 2:
+        return
+    d.ellipse([cx - r * 1.12, cy - r * 1.12, cx + r * 1.12, cy + r * 1.12], fill=hx("#e8a845", 90))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#d98a2b"), outline=hx("#111111"), width=4)
+    d.chord([cx - r, cy - r, cx + r, cy + r], 200, 340, fill=hx("#e8a845"))
+
+
+def esc_titan(d, t, dur, P, a):
+    rnd = random.Random(4)
+    for i in range(70):
+        x, y = rnd.random() * W, rnd.random() * H
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=hx("#ffffff", 120))
+    saturno(d, a.get("x_saturno", 330), a.get("y_saturno", 900), 210 * pop(t, 0.05, 0.5))
+    luna_titan(d, a.get("x_titan", 800), a.get("y_titan", 1250), 120 * pop(t, 0.4, 0.5))
+    texto_centrado(d, a.get("x_titan", 800), a.get("y_titan", 1250) + 180, "TITÁN", 52, P["dato"], borde=5, color_borde="#111111")
+    if a.get("tierra"):
+        r = 130 * pop(t, 0.8)
+        if r > 2:
+            x, y = 300, 1350
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#2b6fff"), outline=hx("#111111"), width=4)
+            d.chord([x - r, y - r, x + r, y + r], 120, 250, fill=hx("#3fa34d"))
+            texto_centrado(d, x, y + 180, "LA LUNA", 44, "#ffffff", borde=4, color_borde="#111111") if a.get("tierra") == "luna" else None
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.6), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_comparar_lunas(d, t, dur, P, a):
+    """Titán al lado de nuestra Luna (Titán ~1,48 veces el diámetro de la Luna)."""
+    r1, r2 = 200 * pop(t, 0.05), 135 * pop(t, 0.4)
+    luna_titan(d, 700, 1150, r1)
+    if r2 > 2:
+        d.ellipse([260 - r2, 1150 - r2, 260 + r2, 1150 + r2], fill=hx("#cfcfcf"), outline=hx("#111111"), width=4)
+        for dx, dy, rr in ((-40, -30, 25), (35, 40, 18), (20, -60, 12)):
+            d.ellipse([260 + dx * r2 / 135 - rr, 1150 + dy * r2 / 135 - rr, 260 + dx * r2 / 135 + rr, 1150 + dy * r2 / 135 + rr], fill=hx("#a9a9a9"))
+    texto_centrado(d, 260, 1400, "NUESTRA LUNA", 42, "#ffffff", borde=4, color_borde="#111111")
+    texto_centrado(d, 700, 1400, "TITÁN", 52, P["dato"], borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.6), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def cielo_titan(d, y_suelo, t):
+    d.rectangle([0, 0, W, y_suelo], fill=hx("#c98a3a", 120))
+    d.rectangle([0, y_suelo, W, H], fill=hx("#6b4a2a"))
+    for i in range(4):  # dunas
+        cx = (i * 380 + 100) % (W + 200) - 100
+        d.chord([cx - 300, y_suelo - 60, cx + 300, y_suelo + 90], 180, 360, fill=hx("#8a6236"))
+
+
+def esc_superficie(d, t, dur, P, a):
+    y = a.get("suelo", 1500)
+    cielo_titan(d, y, t)
+    if a.get("lago"):
+        d.ellipse([80, y + 40, 760, y + 230], fill=hx("#1b2a3a"), outline=hx("#111111"), width=4)
+        for i in range(3):
+            xx = 200 + i * 180 + 20 * math.sin(t * 2 + i)
+            d.arc([xx - 50, y + 110, xx + 50, y + 150], 200, 340, fill=hx("#5a7a9a"), width=4)
+        texto_centrado(d, 420, y + 300, "LAGO DE METANO", 40, "#ffffff", borde=4, color_borde="#111111")
+    vol = a.get("volar", False)
+    alto = (350 + 40 * math.sin(t * 3)) * ease_out((t - 0.3) / 1.0) if vol else 0
+    px = a.get("x_persona", 800)
+    by = y - alto
+    if vol:  # alas
+        ab = math.sin(t * 8) * 40
+        for sg in (-1, 1):
+            d.polygon([(px + sg * 40, by - 200), (px + sg * 260, by - 260 - ab), (px + sg * 230, by - 140 + ab * 0.3)], fill=hx("#f2efe6", 220), outline=hx("#111111"))
+    figura(d, px, by, 0.8, brazos=1.0, color="#e05a2b", abrazo=0.5 + 0.5 * math.sin(t * 8) if vol else 0.0)
+    # máscara de oxígeno (visor)
+    d.rounded_rectangle([px - 34, by - 300 * 0.8 - 10, px + 34, by - 300 * 0.8 + 30], 12, fill=hx("#7fd3ff", 200), outline=hx("#111111"), width=3) if a.get("mascara", True) else None
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_termometro(d, t, dur, P, a):
+    cx, top, bot = W / 2 - 220, 700, 1450
+    d.rounded_rectangle([cx - 45, top, cx + 45, bot], 45, fill=hx("#f2efe6"), outline=hx("#111111"), width=6)
+    d.ellipse([cx - 90, bot - 60, cx + 90, bot + 120], fill=hx("#7fd3ff"), outline=hx("#111111"), width=6)
+    k = ease_out((t - 0.2) / 1.0)
+    nivel = lerp(top + 120, bot - 40, k)
+    d.rounded_rectangle([cx - 22, nivel, cx + 22, bot], 22, fill=hx("#7fd3ff"))
+    val = int(lerp(15, a.get("valor", -180), k))
+    d.text((cx + 120, 1000), f"{val} °C", font=fuente(130), fill=hx("#7fd3ff"), anchor="lm", stroke_width=8, stroke_fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1300), a["etiqueta"], pop(t, 0.7), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_dron(d, t, dur, P, a):
+    y = a.get("suelo", 1500)
+    cielo_titan(d, y, t)
+    cx = lerp(-150, W / 2, ease_out(t / 1.4))
+    cy = a.get("y", 1000) + 25 * math.sin(t * 2)
+    d.rounded_rectangle([cx - 150, cy - 50, cx + 150, cy + 50], 25, fill=hx("#e6e6e6"), outline=hx("#111111"), width=5)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            rx, ry = cx + sx * 200, cy + sy * 40 - 60
+            d.line([(cx + sx * 140, cy - 30), (rx, ry)], fill=hx("#555555"), width=8)
+            g = 70 * abs(math.sin(t * 30 + sx + sy))
+            d.ellipse([rx - 90, ry - 10, rx + 90, ry + 10], fill=hx("#ffffff", 120))
+            d.line([(rx - g, ry), (rx + g, ry)], fill=hx("#333333"), width=6)
+    d.text((cx, cy), "DRAGONFLY", font=fuente(34), fill=hx("#111111"), anchor="mm")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: hacerse el muerto
+def zarigueya(d, cx, cy, s, t, muerta=0.0, mira=1):
+    """Zarigüeya (plana). muerta 0..1 -> se voltea patas arriba con la lengua afuera."""
+    if s <= 0.02:
+        return
+    ang = math.pi * muerta
+    def R(x, y):
+        # rota alrededor del centro (volteo vertical)
+        yy = y * math.cos(ang)
+        return (cx + mira * x * s, cy + yy * s)
+    lw = max(2, int(4 * s))
+    # cola
+    d.line([R(-150, 0), R(-230, -10), R(-290, 30), R(-300, 70)], fill=hx("#f0b5b5"), width=max(2, int(14 * s)), joint="curve")
+    # patas
+    for x in (-90, -40, 60, 110):
+        d.line([R(x, 50), R(x, 110)], fill=hx("#3a3a3a"), width=max(2, int(16 * s)))
+    d.ellipse([cx - 160 * s, cy - 80 * s, cx + 150 * s, cy + 80 * s], fill=hx("#b9b9b9"), outline=hx("#111111"), width=lw)
+    # cabeza
+    hxc, hyc = R(170, -10)
+    d.polygon([R(120, -60), R(260, 0), R(120, 50)], fill=hx("#f2efe6"), outline=hx("#111111"))
+    n = R(258, 0)
+    d.ellipse([n[0] - 12 * s, n[1] - 12 * s, n[0] + 12 * s, n[1] + 12 * s], fill=hx("#f08fa3"))
+    for ex in ((140, -55),):
+        e = R(*ex)
+        d.ellipse([e[0] - 18 * s, e[1] - 26 * s, e[0] + 18 * s, e[1] + 26 * s], fill=hx("#3a3a3a"))
+    e = R(185, -12)
+    if muerta > 0.6:
+        r = 10 * s
+        d.line([(e[0] - r, e[1] - r), (e[0] + r, e[1] + r)], fill=hx("#111111"), width=max(2, int(5 * s)))
+        d.line([(e[0] - r, e[1] + r), (e[0] + r, e[1] - r)], fill=hx("#111111"), width=max(2, int(5 * s)))
+        l = R(235, 25 + 15)
+        d.ellipse([l[0] - 14 * s, l[1] - 8 * s, l[0] + 14 * s, l[1] + 22 * s], fill=hx("#f08fa3"), outline=hx("#111111"))
+    else:
+        d.ellipse([e[0] - 9 * s, e[1] - 9 * s, e[0] + 9 * s, e[1] + 9 * s], fill=hx("#111111"))
+
+
+def zorro(d, cx, base, s, t, mira=-1):
+    """Zorro plano de perfil (mira=-1: hacia la izquierda)."""
+    def Q(x, y):
+        return (cx + mira * x * s, base - y * s)
+    for x in (-60, -30, 60, 90):  # patas
+        d.line([Q(x, 120), Q(x, 0)], fill=hx("#3a2a1a"), width=int(16 * s))
+    d.polygon([Q(-110, 160), Q(-230, 230), Q(-300, 180), Q(-230, 150), Q(-110, 130)], fill=hx("#d9822b"), outline=hx("#111111"))  # cola
+    d.polygon([Q(-270, 195), Q(-300, 180), Q(-265, 165)], fill=hx("#f4f1e6"))
+    d.ellipse([cx - 130 * s, base - 220 * s, cx + 130 * s, base - 100 * s], fill=hx("#d9822b"), outline=hx("#111111"), width=4)
+    d.polygon([Q(90, 200), Q(150, 270), Q(250, 215), Q(150, 175)], fill=hx("#d9822b"), outline=hx("#111111"))  # cabeza
+    d.polygon([Q(150, 175), Q(250, 215), Q(170, 195)], fill=hx("#f4f1e6"))
+    d.polygon([Q(120, 245), Q(130, 310), Q(165, 262)], fill=hx("#d9822b"), outline=hx("#111111"))  # oreja
+    e = Q(165, 230)
+    d.ellipse([e[0] - 9 * s, e[1] - 9 * s, e[0] + 9 * s, e[1] + 9 * s], fill=hx("#111111"))
+    n = Q(250, 215)
+    d.ellipse([n[0] - 10 * s, n[1] - 10 * s, n[0] + 10 * s, n[1] + 10 * s], fill=hx("#111111"))
+
+
+def esc_zarigueya(d, t, dur, P, a):
+    suelo(d, a.get("suelo", 1500))
+    m = clamp((t - a.get("cae", 99)) / 0.5) if a.get("cae") is not None else a.get("muerta", 0.0)
+    zx, zs = (W / 2 - 200, 1.2) if a.get("zorro") else (W / 2, 1.5)
+    zarigueya(d, zx, a.get("suelo", 1500) - 110 * zs / 1.2, zs * pop(t, 0.05), t, muerta=m)
+    if a.get("zorro"):
+        k = ease_out((t - 0.2) / 1.0)
+        zorro(d, lerp(W + 250, W - 150, k), a.get("suelo", 1500), 0.9, t)
+        if t > a.get("cae", 99) + 0.8:
+            texto_centrado(d, W - 150, a.get("suelo", 1500) - 420, "?", 140, "#ffffff", borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def rana(d, cx, cy, s, boca=0.0):
+    if s <= 0.02:
+        return
+    d.ellipse([cx - 220 * s, cy - 130 * s, cx + 220 * s, cy + 130 * s], fill=hx("#5fae4e"), outline=hx("#111111"), width=5)
+    for sg in (-1, 1):
+        ex = cx + sg * 110 * s
+        d.ellipse([ex - 55 * s, cy - 200 * s, ex + 55 * s, cy - 90 * s], fill=hx("#5fae4e"), outline=hx("#111111"), width=5)
+        d.ellipse([ex - 25 * s, cy - 170 * s, ex + 25 * s, cy - 120 * s], fill=hx("#111111"))
+    ab = 70 * boca * s
+    d.chord([cx - 170 * s, cy - 10 * s - ab, cx + 170 * s, cy + 60 * s + ab], 0, 180, fill=hx("#b83a4a"), outline=hx("#111111"), width=4)
+
+
+def saltamontes(d, cx, cy, s, t, estira=0.0):
+    if s <= 0.02:
+        return
+    lw = max(2, int(8 * s))
+    d.ellipse([cx - 90 * s, cy - 35 * s, cx + 90 * s, cy + 35 * s], fill=hx("#8a7a3a"), outline=hx("#111111"), width=4)
+    d.ellipse([cx + 70 * s, cy - 40 * s, cx + 130 * s, cy + 20 * s], fill=hx("#8a7a3a"), outline=hx("#111111"), width=4)
+    # patas traseras: dobladas -> estiradas hacia afuera
+    for sg in (-1, 1):
+        rod = (cx - 20 * s, cy - 40 * s * sg)
+        pie = (cx + lerp(40, -170, estira) * s, cy + sg * lerp(30, 120, estira) * s)
+        d.line([(cx - 40 * s, cy), rod, pie], fill=hx("#6a5a2a"), width=lw)
+    # espinas laterales
+    if estira > 0.3:
+        for sg in (-1, 1):
+            d.polygon([(cx, cy + sg * 30 * s), (cx + 20 * s, cy + sg * (30 + 70 * estira) * s), (cx + 40 * s, cy + sg * 30 * s)], fill=hx("#6a5a2a"))
+
+
+def esc_rana(d, t, dur, P, a):
+    suelo(d, a.get("suelo", 1500))
+    est = clamp((t - a.get("estira", 99)) / 0.4) if a.get("estira") is not None else 0.0
+    rana(d, W / 2 - 120, a.get("suelo", 1500) - 130, 1.2 * pop(t, 0.05), boca=0.5 + 0.5 * math.sin(t * 4))
+    saltamontes(d, W / 2 + 230, a.get("suelo", 1500) - 120, 1.4 * pop(t, 0.3), t, estira=est)
+    if est > 0.9:
+        texto_centrado(d, W / 2, a.get("suelo", 1500) - 560, "¡NO CABE!", 90, P["rojo"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def tiburon(d, cx, cy, s, t, invertido=0.0):
+    if s <= 0.02:
+        return
+    c = math.cos(math.pi * invertido)
+    def R(x, y):
+        return (cx + x * s, cy + y * c * s)
+    d.polygon([R(-300, 0), R(-200, -50), R(100, -70), R(280, -10), R(300, 20), R(100, 60), R(-200, 40)], fill=hx("#7f93a8"), outline=hx("#111111"))
+    d.polygon([R(-40, -65), R(20, -170), R(60, -68)], fill=hx("#6a7e93"), outline=hx("#111111"))
+    d.polygon([R(-290, 0), R(-390, -110), R(-350, 0), R(-390, 90)], fill=hx("#6a7e93"), outline=hx("#111111"))
+    d.polygon([R(60, 50), R(0, 140), R(130, 55)], fill=hx("#6a7e93"), outline=hx("#111111"))
+    d.polygon([R(100, 20), R(280, 0), R(300, 20), R(100, 60), R(-200, 40), R(-150, 20)], fill=hx("#e8eef2"))
+    e = R(210, -20)
+    d.ellipse([e[0] - 10 * s, e[1] - 10 * s, e[0] + 10 * s, e[1] + 10 * s], fill=hx("#111111"))
+
+
+def esc_tiburon(d, t, dur, P, a):
+    particulas(d, t, 30)
+    inv = clamp((t - a.get("voltea", 99)) / 0.6) if a.get("voltea") is not None else a.get("invertido", 0.0)
+    tiburon(d, W / 2 + 30, a.get("y", 1150), 1.3 * pop(t, 0.05), t, invertido=inv)
+    if inv > 0.9:
+        for i in range(3):
+            z = (t * 0.6 + i * 0.33) % 1
+            texto_centrado(d, W / 2 + 200 + z * 120, a.get("y", 1150) - 200 - z * 220, "z", 60 + 40 * z, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

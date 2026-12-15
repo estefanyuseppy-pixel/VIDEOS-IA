@@ -1,0 +1,150 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Animales que se hacen los muertos (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (animales quietos ante un depredador), contado sin violencia. Guion, voz, gráficos y música originales. Fuentes: Humphreys & Ruxton 2018 (Behav. Ecol. Sociobiol.), Honma et al. 2006 (Proc. R. Soc. B) y Ruxton 2006 (Nature), National Geographic.",
+ "gancho": "¿POR QUÉ NO SE MUEVEN?",
+ "paleta": {
+  "fondo": [
+   "#0d2a44",
+   "#020a12"
+  ],
+  "fondo2": [
+   "#123a2a",
+   "#03100a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "truco": "dato",
+  "inmovilidad": "dato",
+  "tónica.": "dato",
+  "zarigüeya:": "dato",
+  "saltamontes": "dato",
+  "tiburones,": "dato"
+ },
+ "audio": {
+  "bpm": 92,
+  "tono": -2,
+  "vol_musica": 0.4,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "¿Por qué algunos animales se quedan totalmente quietos cuando un depredador los atrapa?",
+  "No es que se rindan. Muchas veces es un truco para sobrevivir.",
+  "Los científicos lo llaman inmovilidad tónica: el cuerpo se queda tieso, como un apagón automático.",
+  "La campeona es la zarigüeya: se tira al suelo, saca la lengua y suelta un olor horrible.",
+  "Algunos depredadores pierden el interés en algo que parece muerto, y se van.",
+  "En Japón, un saltamontes pequeño hace algo todavía más ingenioso.",
+  "Cuando una rana lo atrapa, se queda tieso y estira patas y espinas. Tanto, que muchas veces la rana no puede tragárselo y lo suelta.",
+  "Y algunos tiburones, si los ponen boca arriba, entran en ese mismo trance.",
+  "Los científicos lo usan para revisarlos con calma.",
+  "¿Conocías este truco? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "zarigueya",
+   "zorro": true,
+   "cae": 1.0
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "zarigueya",
+   "muerta": 1.0,
+   "etiqueta": "ES UN TRUCO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "lista",
+   "items": [
+    "INMOVILIDAD",
+    "TÓNICA"
+   ],
+   "paso": 0.4
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "zarigueya",
+   "cae": 0.8,
+   "etiqueta": "LA ZARIGÜEYA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "zarigueya",
+   "zorro": true,
+   "cae": 0.3,
+   "etiqueta": "PIERDEN EL INTERÉS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "rana",
+   "etiqueta": "SALTAMONTES DE JAPÓN"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "rana",
+   "estira": 1.5,
+   "etiqueta": "¡NO SE LO PUEDE TRAGAR!"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "tiburon",
+   "voltea": 0.8,
+   "etiqueta": "TIBURÓN BOCA ARRIBA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "tiburon",
+   "invertido": 1.0,
+   "etiqueta": "COMO DORMIDO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "zarigueya"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué algunos animales se quedan quietos cuando los atrapan? 🐾 Es un truco, y el del saltamontes es genial.",
+ "hashtags": "#animales #naturaleza #ciencia #datoscuriosos #sabiasque #zarigueya",
+ "portada": {
+  "linea1": "¿POR QUÉ SE",
+  "linea2": "HACEN LOS MUERTOS?",
+  "escena": "zarigueya",
+  "args": {
+   "muerta": 1.0
+  },
+  "etiqueta": "UN TRUCO PARA VIVIR"
+ }
+}

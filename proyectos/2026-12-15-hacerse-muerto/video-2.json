@@ -1,0 +1,124 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "3 animales que se hacen los muertos (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (animales quietos ante un depredador), contado sin violencia. Guion, voz, gráficos y música originales. Fuentes: Humphreys & Ruxton 2018 (Behav. Ecol. Sociobiol.), Honma et al. 2006 (Proc. R. Soc. B) y Ruxton 2006 (Nature), National Geographic.",
+ "paleta": {
+  "fondo": [
+   "#0d2a44",
+   "#020a12"
+  ],
+  "fondo2": [
+   "#123a2a",
+   "#03100a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "zarigüeya.": "dato",
+  "japón.": "dato",
+  "tiburones.": "dato",
+  "tónica.": "dato"
+ },
+ "audio": {
+  "bpm": 116,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Tres animales que se hacen los muertos para salvarse.",
+  "Uno: la zarigüeya. Saca la lengua y huele fatal.",
+  "Dos: un saltamontes de Japón. Se pone tieso y la rana no lo puede tragar.",
+  "Tres: algunos tiburones. Boca arriba, quedan como dormidos.",
+  "Los científicos lo llaman inmovilidad tónica.",
+  "No se rinden: es un truco para seguir vivos.",
+  "¿Cuál es tu favorito? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "zarigueya",
+   "zorro": true,
+   "cae": 0.8,
+   "suelo": 1450
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "zarigueya",
+   "cae": 0.5,
+   "etiqueta": "1. ZARIGÜEYA",
+   "suelo": 1450
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "rana",
+   "estira": 1.0,
+   "etiqueta": "2. SALTAMONTES",
+   "suelo": 1450
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tiburon",
+   "voltea": 0.5,
+   "etiqueta": "3. TIBURÓN"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "lista",
+   "items": [
+    "INMOVILIDAD",
+    "TÓNICA"
+   ],
+   "paso": 0.4
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "zarigueya",
+   "muerta": 1.0,
+   "etiqueta": "UN TRUCO PARA VIVIR",
+   "suelo": 1450
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿CUÁL?",
+   "personaje": "zarigueya"
+  }
+ ],
+ "descripcion_tiktok": "3 animales que se hacen los muertos para sobrevivir 🐾 ¿Cuál es tu favorito?",
+ "hashtags": "#animales #naturaleza #datoscuriosos #ciencia #sabiasque",
+ "portada": {
+  "linea1": "3 ANIMALES QUE",
+  "linea2": "SE HACEN LOS MUERTOS",
+  "escena": "zarigueya",
+  "args": {
+   "muerta": 1.0
+  },
+  "etiqueta": "PARA SALVARSE"
+ }
+}

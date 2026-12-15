@@ -1,0 +1,167 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Podrías escapar de un T. rex? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (T. rex). Guion, voz, gráficos y música originales. Fuentes: Stevens 2006 (J. Vertebrate Paleontology, U. de Oregón; Science News), Sellers et al. 2017 (PeerJ, U. de Manchester; National Geographic, CBC).",
+ "gancho": "¿TE QUEDARÍAS QUIETO?",
+ "paleta": {
+  "fondo": [
+   "#1d3b2a",
+   "#050d08"
+  ],
+  "fondo2": [
+   "#2a2a1a",
+   "#0a0a05"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "mito.": "rojo",
+  "trece": "dato",
+  "20": "dato",
+  "correr.": "dato",
+  "olfato": "dato"
+ },
+ "audio": {
+  "bpm": 96,
+  "tono": -4,
+  "vol_musica": 0.4,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Si un T. rex te persigue, ¿te quedarías quieto para que no te vea?",
+  "Eso sale en las películas, pero es un mito.",
+  "En 2006, un estudio de la Universidad de Oregón calculó que su vista pudo ser hasta trece veces más aguda que la nuestra.",
+  "Sus dos ojos miraban hacia el frente, como los de un halcón, así que calculaba muy bien las distancias.",
+  "Y tenía un olfato enorme. Esconderte detrás de un arbusto tampoco te salvaría.",
+  "¿Entonces corres? Buena noticia: en 2017, científicos de Manchester calcularon que no podía correr de verdad.",
+  "Sus huesos no habrían aguantado. Su máximo: alrededor de 20 kilómetros por hora, caminando rápido.",
+  "Un buen corredor puede ir más rápido que eso, al menos por un rato.",
+  "Así que el consejo no es quedarte quieto. Es correr.",
+  "¿Tú correrías o te esconderías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "trex",
+   "ruge": true,
+   "s": 1.5,
+   "x": 480
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "trex",
+   "persona": true,
+   "etiqueta": "ES UN MITO",
+   "color_etq": "#ff4a3d"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "vista",
+   "grande": "13x",
+   "etiqueta": "VISTA SÚPER AGUDA",
+   "sub": "estudio de 2006"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "vista",
+   "figura": true,
+   "etiqueta": "VISIÓN EN 3D"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "esconder",
+   "etiqueta": "TE HUELE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "carrera",
+   "vel_trex": "T. REX",
+   "vel_tu": "TÚ",
+   "etiqueta": "¿TE ALCANZA?"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "carrera",
+   "vel_trex": "~20 km/h",
+   "vel_tu": "TÚ",
+   "etiqueta": "NO PODÍA CORRER",
+   "sub": "estudio de 2017"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "barras",
+   "titulo": "VELOCIDAD (km/h)",
+   "maximo": 30,
+   "filas": [
+    [
+     "T. REX (estimado)",
+     20,
+     "rojo"
+    ],
+    [
+     "BUEN CORREDOR (sprint)",
+     25,
+     "dato"
+    ]
+   ]
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "lista",
+   "items": [
+    "QUIETO: NO",
+    "ESCONDERTE: NO",
+    "CORRER: SÍ"
+   ],
+   "paso": 0.5
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿CORRES?",
+   "personaje": "trex"
+  }
+ ],
+ "descripcion_tiktok": "¿Te quedarías quieto frente a un T. rex? 🦖 Las películas te mintieron: te vería igual. Mira qué sí funcionaría.",
+ "hashtags": "#trex #dinosaurios #ciencia #datoscuriosos #sabiasque #jurassicpark",
+ "portada": {
+  "linea1": "¿PODRÍAS ESCAPAR",
+  "linea2": "DE UN T. REX?",
+  "escena": "trex",
+  "args": {
+   "persona": true
+  },
+  "etiqueta": "LAS PELÍCULAS MINTIERON"
+ }
+}

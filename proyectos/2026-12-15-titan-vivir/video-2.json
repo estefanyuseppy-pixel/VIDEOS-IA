@@ -1,0 +1,105 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Kit para vivir en Titán (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (vivir en Titán). Guion, voz, gráficos y música originales. Fuentes: NASA (misión Dragonfly), Planetary Society, Scientific American.",
+ "paleta": {
+  "fondo": [
+   "#1a1030",
+   "#05030a"
+  ],
+  "fondo2": [
+   "#2e1a08",
+   "#0a0502"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "titán,": "dato",
+  "180": "dato",
+  "volar.": "dato"
+ },
+ "audio": {
+  "bpm": 112,
+  "tono": -3,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Podrías vivir en Titán, la luna de Saturno? Armemos tu maleta.",
+  "¿Traje espacial? No hace falta: su aire es más denso que el nuestro.",
+  "¿Oxígeno? Sí, allá el aire es casi todo nitrógeno.",
+  "¿Abrigo? Muchísimo: 180 grados bajo cero.",
+  "¿Alas? Llévalas. Según los científicos, con ellas podrías volar.",
+  "¿Te apuntas al viaje? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "titan",
+   "etiqueta": "TITÁN",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "superficie",
+   "mascara": false,
+   "etiqueta": "TRAJE: NO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "superficie",
+   "etiqueta": "OXÍGENO: SÍ"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "termometro",
+   "etiqueta": "ABRIGO: SÍ"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "superficie",
+   "volar": true,
+   "etiqueta": "ALAS: SÍ"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿VAMOS?",
+   "personaje": "titan"
+  }
+ ],
+ "descripcion_tiktok": "Tu maleta para vivir en Titán 🧳🪐 Lo último te va a encantar.",
+ "hashtags": "#titan #espacio #saturno #ciencia #datoscuriosos",
+ "portada": {
+  "linea1": "TU MALETA",
+  "linea2": "PARA TITÁN",
+  "escena": "superficie",
+  "args": {
+   "volar": true
+  },
+  "etiqueta": "LUNA DE SATURNO"
+ }
+}
