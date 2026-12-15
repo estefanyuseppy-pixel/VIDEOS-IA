@@ -45,8 +45,9 @@ El plan detallado por fases está en `PLAN.md`.
   ElevenLabs por ahora. El programa ya lo soporta si algún día cambia (`VOZ_MOTOR=elevenlabs`).
 - No publicar nada sin que Giuseppe lo haya aprobado, hasta que él diga lo contrario.
 - **Zips sin confirmar (pedido de Giuseppe, 15 dic 2026):** Claude no puede ver si un zip se descargó.
-  Cada zip enviado queda en `entregas/pendientes.md` hasta que él escriba que lo bajó; mientras
-  tanto, avisarle y reenviarlo en cada respuesta y en cada tarea diaria.
+  Cada zip enviado queda en `entregas/pendientes.md` hasta que él escriba que lo bajó. Al entregarlo,
+  recordarle que lo descargue; y una tarea programada (todos los días 3:17 pm Ecuador) le pregunta
+  si ya lo descargó y se lo reenvía si sigue pendiente.
 
 ## Cuentas de referencia (TikTok)
 - https://www.tiktok.com/@red.fits
