@@ -3,7 +3,7 @@
 Regla (pedida por Giuseppe el 15 dic 2026): Claude no puede ver si un archivo se descargó.
 Por eso cada zip queda aquí como "pendiente" hasta que Giuseppe escriba que ya lo bajó
 (por ejemplo "descargado", "ya lo tengo" o "listo"). Mientras esté pendiente:
-- al entregarlo (tarea de las 5:41 am), recordarle que lo descargue;
+- al entregarlo (tarea de las 5:41 am) y a las 8:29 am (recordatorio), recordarle que lo descargue y reenviarlo;
 - en la tarde (tarea programada de las 3:17 pm, Ecuador) preguntarle si ya lo descargó y reenviarlo;
 - si el zip ya no está en el contenedor (se borra al reiniciarse), rehacerlo con
   `python3 scripts/empaquetar.py ...`; si faltan los videos, volver a exportarlos o avisarle.
