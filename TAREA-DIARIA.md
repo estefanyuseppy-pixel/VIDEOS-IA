@@ -4,6 +4,8 @@ Objetivo: cuando Giuseppe despierte, tener en el chat un ZIP con 3 temas nuevos 
 (6 videos), portadas, guiones y descripciones cortas para TikTok.
 
 ## Pasos
+0. **Zips pendientes**: leer `entregas/pendientes.md`. Si hay zips que Giuseppe no confirmó haber
+   descargado, avisarle al inicio del mensaje y volver a enviarlos (SendUserFile, status proactive).
 1. **Preparar**: `cd` al repo `videos-ia` (si no está, clonarlo con add_repo), `git pull`,
    e instalar herramientas: `pip3 install -q --break-system-packages edge-tts yt-dlp`.
    FECHA = fecha de hoy en Ecuador (AAAA-MM-DD).
@@ -29,9 +31,11 @@ Objetivo: cuando Giuseppe despierte, tener en el chat un ZIP con 3 temas nuevos 
    (máximo 2 a la vez).
 8. **Revisar a ojo**: hacer una hoja de miniaturas de cada video (ffmpeg tile), mirarla y corregir
    textos encimados, dibujos cortados y subtítulos tapados. Volver a exportar lo que haga falta.
-9. **Empaquetar**: `python3 scripts/empaquetar.py FECHA` → `entregas/FECHA/videos-FECHA.zip`.
+9. **Empaquetar**: `python3 scripts/empaquetar.py FECHA lote1 <tema1> <tema2> <tema3>` →
+   `entregas/FECHA/videos-FECHA-lote1.zip` (solo los temas de hoy).
 10. **Entregar**: enviar el zip con SendUserFile (status proactive, display attach). Escribir un
     resumen corto en español simple: los 6 videos (tema y formato) y cualquier problema.
+    Anotar el zip en `entregas/pendientes.md` y pedirle que responda "descargado" cuando lo baje.
 11. **Guardar**: commit y push al repo (los .mp4/.zip no se suben, están en .gitignore).
 
 ## Filtro editorial (obligatorio)
