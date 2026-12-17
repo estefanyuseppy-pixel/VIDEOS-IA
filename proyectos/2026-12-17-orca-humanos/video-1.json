@@ -1,0 +1,163 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La orca nunca ha cazado a un humano (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (la orca no ataca humanos). Guion, voz, gráficos y música originales. Fuentes: National Geographic y Natural History Museum (orcas y tiburones blancos, Sudáfrica), Flinders University / Marine Mammal Science 2022 (ballenas azules, 2019), NPR y Scientific American (orcas ibéricas).",
+ "gancho": "CAZA TODO… MENOS A TI",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0b2a4a",
+   "#01080f"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "ti.": "dato",
+  "hígado.": "dato",
+  "ballena": "dato",
+  "azul": "dato",
+  "menú.": "dato",
+  "2019,": "dato",
+  "2020,": "dato"
+ },
+ "audio": {
+  "bpm": 88,
+  "tono": -4,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "La orca caza tiburones blancos y hasta ballenas azules. Pero hay algo que nunca ha cazado: a ti.",
+  "En Sudáfrica, una pareja de orcas caza tiburones blancos para comerse una sola parte: el hígado.",
+  "Desde entonces, los tiburones blancos huyen de esa zona.",
+  "En 2019, en Australia, científicos vieron por primera vez a orcas cazando una ballena azul adulta, el animal más grande del planeta.",
+  "Y aun así, no hay registro confirmado de una orca salvaje que haya matado a una persona.",
+  "¿Por qué? Una idea es que cada grupo de orcas aprende de sus mayores qué se come y qué no.",
+  "Unas comen peces, otras focas, otras tiburones. Y nosotros no estamos en ese menú.",
+  "Desde 2020, unas orcas de España y Portugal golpean los timones de los veleros. Pero no se han reportado muertes.",
+  "Un depredador perfecto que, por alguna razón, nos deja en paz.",
+  "¿Nadarías cerca de una orca? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "orca_persona",
+   "signo": "?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "orca_tiburon",
+   "etiqueta": "TIBURÓN BLANCO",
+   "sub": "Sudáfrica"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "orca_tiburon",
+   "huye": 0.3,
+   "etiqueta": "LOS TIBURONES HUYEN"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "orca_ballena",
+   "etiqueta": "BALLENA AZUL",
+   "sub": "Australia, 2019"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "orca_persona",
+   "signo": "0",
+   "color_signo": "#c8f53b",
+   "etiqueta": "NINGÚN ATAQUE MORTAL",
+   "sub": "en libertad"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "familia",
+   "etiqueta": "APRENDEN DE SUS MAYORES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "menu",
+   "filas": [
+    [
+     "PECES",
+     true
+    ],
+    [
+     "FOCAS",
+     true
+    ],
+    [
+     "TIBURONES",
+     true
+    ],
+    [
+     "HUMANOS",
+     false
+    ]
+   ]
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "timon",
+   "etiqueta": "GOLPEAN EL TIMÓN",
+   "sub": "España y Portugal"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "orca_persona",
+   "etiqueta": "NOS DEJA EN PAZ"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿NADARÍAS?",
+   "personaje": "orca"
+  }
+ ],
+ "descripcion_tiktok": "La orca caza tiburones blancos y ballenas azules… pero no hay registro de que haya matado a una persona en libertad 🐋 ¿Por qué?",
+ "hashtags": "#orca #animales #oceano #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "CAZA TODO…",
+  "linea2": "MENOS A TI",
+  "escena": "orca_persona",
+  "args": {
+   "signo": "?"
+  },
+  "etiqueta": "EL MISTERIO DE LA ORCA"
+ }
+}

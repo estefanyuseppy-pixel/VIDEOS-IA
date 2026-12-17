@@ -1,0 +1,161 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El menú de la orca (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (la orca no ataca humanos). Guion, voz, gráficos y música originales. Fuentes: National Geographic y Natural History Museum (orcas y tiburones blancos, Sudáfrica), Flinders University / Marine Mammal Science 2022 (ballenas azules, 2019), NPR y Scientific American (orcas ibéricas).",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0b2a4a",
+   "#01080f"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "tiburones": "dato",
+  "ballenas": "dato",
+  "persona.": "rojo"
+ },
+ "audio": {
+  "bpm": 116,
+  "tono": -2,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "La orca es el depredador más temido del mar. Pero tiene una regla rara.",
+  "Caza tiburones blancos.",
+  "Caza ballenas azules, las más grandes del planeta.",
+  "Caza focas y peces.",
+  "Pero no hay registro confirmado de una orca salvaje que haya matado a una persona.",
+  "Cada grupo aprende de sus mayores qué comer, y nosotros no estamos en el menú.",
+  "¿Por qué crees que nos deja en paz? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "orca_persona",
+   "signo": "?",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "orca_tiburon",
+   "huye": 0.6,
+   "etiqueta": "TIBURONES: SÍ"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "orca_ballena",
+   "etiqueta": "BALLENAS: SÍ"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "menu",
+   "filas": [
+    [
+     "PECES",
+     true
+    ],
+    [
+     "FOCAS",
+     true
+    ]
+   ],
+   "orca": false,
+   "titulo": "FOCAS Y PECES"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "orca_persona",
+   "signo": "0",
+   "color_signo": "#ffcc00",
+   "etiqueta": "HUMANOS: NO",
+   "color_etq": "#ff3b30"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "menu",
+   "filas": [
+    [
+     "PECES",
+     true
+    ],
+    [
+     "FOCAS",
+     true
+    ],
+    [
+     "TIBURONES",
+     true
+    ],
+    [
+     "HUMANOS",
+     false
+    ]
+   ],
+   "orca": false
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿POR QUÉ?",
+   "personaje": "orca"
+  }
+ ],
+ "descripcion_tiktok": "El menú de la orca 🐋 Tiburones sí, ballenas sí… ¿y humanos?",
+ "hashtags": "#orca #animales #oceano #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "EL MENÚ",
+  "linea2": "DE LA ORCA",
+  "escena": "menu",
+  "args": {
+   "filas": [
+    [
+     "PECES",
+     true
+    ],
+    [
+     "FOCAS",
+     true
+    ],
+    [
+     "TIBURONES",
+     true
+    ],
+    [
+     "HUMANOS",
+     false
+    ]
+   ]
+  },
+  "etiqueta": "¿Y LOS HUMANOS?"
+ }
+}

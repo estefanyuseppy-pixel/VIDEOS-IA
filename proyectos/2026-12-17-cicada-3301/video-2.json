@@ -1,0 +1,109 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "3 pistas de Cicada 3301 (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (Cicada 3301). Guion, voz, gráficos y música originales. Fuentes: NPR (2014), Channel 4 News (2013), The Week, Discovery UK. Sin personas reales dibujadas; no se afirma quién está detrás.",
+ "paleta": {
+  "fondo": [
+   "#0a0f0a",
+   "#000000"
+  ],
+  "fondo2": [
+   "#10101a",
+   "#000000"
+  ],
+  "dato": "#5dff7a",
+  "rojo": "#ff3b30",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "3301.": "dato",
+  "qr": "dato",
+  "runas": "dato"
+ },
+ "audio": {
+  "bpm": 108,
+  "tono": -5,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Tres pistas del acertijo más misterioso de internet.",
+  "Una: empezó con una imagen en 2012, firmada como 3301.",
+  "Dos: llevó a carteles con códigos QR en ciudades de varios países.",
+  "Tres: dejó un libro de runas que casi nadie ha logrado leer.",
+  "En 2017 dejó un último mensaje. Desde entonces, silencio.",
+  "¿Quién crees que estaba detrás? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "imagen3301",
+   "y": 1000,
+   "y_etiqueta": 480,
+   "etiqueta": "CICADA 3301"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "imagen3301",
+   "y": 1000,
+   "etiqueta": "1. LA IMAGEN",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "poste",
+   "etiqueta": "2. CARTELES CON QR"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "libro_runas",
+   "descifradas": 8,
+   "etiqueta": "3. EL LIBRO DE RUNAS",
+   "y": 1100
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "candado",
+   "grande": "2017",
+   "y": 1100,
+   "etiqueta": "SILENCIO",
+   "y_etiqueta": 1450
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿QUIÉN?",
+   "personaje": "cigarra"
+  }
+ ],
+ "descripcion_tiktok": "3 pistas del acertijo más misterioso de internet 🦗 ¿Quién crees que estaba detrás?",
+ "hashtags": "#cicada3301 #misterio #internet #acertijo #sabiasque",
+ "portada": {
+  "linea1": "EL ACERTIJO MÁS",
+  "linea2": "MISTERIOSO",
+  "escena": "imagen3301",
+  "args": {},
+  "etiqueta": "DE INTERNET"
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Por qué no comemos kril? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué no comemos kril). Guion, voz, gráficos y música originales. Fuentes: Scientific Reports 2019 (flúor en el kril), Oxford Companion to Food (pasta 'Okean'), FAO, Daily Maverick 2025 (pesca y reservas).",
+ "gancho": "¿POR QUÉ NO LO COMEMOS?",
+ "paleta": {
+  "fondo": [
+   "#0d2a44",
+   "#020a12"
+  ],
+  "fondo2": [
+   "#123050",
+   "#030a14"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "kril": "dato",
+  "flúor,": "dato",
+  "océano.": "dato",
+  "antártida.": "dato",
+  "omega": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Uno de los animales más abundantes del planeta cabe en tu mano. ¿Por qué no lo comemos?",
+  "Es el kril antártico, un camaroncito de unos seis centímetros.",
+  "Hay cientos de millones de toneladas, y las ballenas azules viven de comerlo.",
+  "Entonces, ¿por qué no está en tu plato? Por tres problemas.",
+  "Uno: su caparazón acumula mucho flúor, y hay que quitárselo antes de comerlo.",
+  "Dos: se daña muy rápido. Por eso hay que procesarlo en el mismo barco.",
+  "Y tres: vive lejísimos, en los mares helados de la Antártida.",
+  "La Unión Soviética lo intentó: vendía una pasta de kril llamada Océano. No tuvo mucho éxito.",
+  "Hoy casi todo termina como comida para peces de criadero y en cápsulas de omega tres.",
+  "¿Te comerías el kril? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "enjambre",
+   "grande": "¿?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "krill",
+   "etiqueta": "KRIL ANTÁRTICO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "enjambre",
+   "ballena": true,
+   "grande": "MILLONES DE TONELADAS",
+   "y_grande": 640,
+   "y_etiqueta": 1780
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "lista",
+   "items": [
+    "1. FLÚOR",
+    "2. SE DAÑA",
+    "3. LEJOS"
+   ],
+   "paso": 0.5
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "fluor",
+   "etiqueta": "MUCHO FLÚOR"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "reloj_krill",
+   "etiqueta": "SE DAÑA RÁPIDO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "hielo",
+   "etiqueta": "ANTÁRTIDA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "lata",
+   "etiqueta": "PASTA «OCÉANO»",
+   "sub": "Unión Soviética"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "destinos",
+   "etiqueta": "¿A DÓNDE VA HOY?"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿TE ANIMAS?",
+   "personaje": "krill"
+  }
+ ],
+ "descripcion_tiktok": "Uno de los animales más abundantes del planeta y casi nadie lo come 🦐 Estas son las 3 razones.",
+ "hashtags": "#kril #oceano #comida #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "¿POR QUÉ NO",
+  "linea2": "COMEMOS KRIL?",
+  "escena": "krill",
+  "args": {},
+  "etiqueta": "UNO DE LOS MÁS ABUNDANTES"
+ }
+}

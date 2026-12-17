@@ -389,6 +389,10 @@ def esc_cta(d, t, dur, P, a):
         luna_titan(d, W / 2 + 220, 1450, 150 * pop(t, 0.4))
     elif a.get("personaje") == "zarigueya":
         zarigueya(d, W / 2 + 60, 1450, 1.1 * pop(t, 0.4), t, muerta=1.0, mira=-1)
+    elif a.get("personaje") == "krill":
+        krill(d, W / 2 + 120, 1450, 1.4 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "cigarra":
+        cigarra(d, W / 2 + 200, 1380, 0.9 * pop(t, 0.4))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -2187,6 +2191,423 @@ def esc_tiburon(d, t, dur, P, a):
             texto_centrado(d, W / 2 + 200 + z * 120, a.get("y", 1150) - 200 - z * 220, "z", 60 + 40 * z, "#ffffff", borde=4, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: orca y humanos
+def ballena_azul(d, cx, cy, s, t, mira=1):
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 1.5) * 10 * s
+    pts = []
+    for k in range(25):
+        f = k / 24
+        pts.append((cx + m * lerp(420, -420, f) * s, cy - 95 * math.sin(math.pi * min(1, f * 1.1 + 0.05)) * s + ond * f))
+    for k in range(24, -1, -1):
+        f = k / 24
+        pts.append((cx + m * lerp(420, -420, f) * s, cy + 70 * math.sin(math.pi * min(1, f * 1.1 + 0.05)) * s + ond * f))
+    d.polygon(pts, fill=hx("#5f86b5"), outline=hx("#111111"))
+    for i in range(6):  # pliegues de la garganta
+        y = cy + (20 + i * 9) * s
+        d.line([(cx + m * 380 * s, y), (cx + m * 180 * s, y + 6 * s)], fill=hx("#9fb8d6"), width=max(1, int(3 * s)))
+    d.ellipse([cx + m * 300 * s - 9 * s, cy - 15 * s, cx + m * 300 * s + 9 * s, cy + 3 * s], fill=hx("#111111"))
+    xc, yc = cx - m * 420 * s, cy + ond
+    d.polygon([(xc, yc), (xc - m * 140 * s, yc - 80 * s), (xc - m * 90 * s, yc), (xc - m * 140 * s, yc + 80 * s)], fill=hx("#5f86b5"), outline=hx("#111111"))
+    d.polygon([(cx - m * 200 * s, cy - 60 * s), (cx - m * 240 * s, cy - 110 * s), (cx - m * 260 * s, cy - 55 * s)], fill=hx("#5f86b5"), outline=hx("#111111"))
+
+
+def esc_orca_tiburon(d, t, dur, P, a):
+    particulas(d, t, 30)
+    k = ease_out(t / 1.2)
+    orca(d, lerp(-200, 330, k), 1150, 0.7, t, mira=1)
+    huye = clamp((t - a.get("huye", 99)) / 1.5)
+    tiburon(d, lerp(800, 1500, huye ** 2), 1150, 0.65 * pop(t, 0.2), t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_orca_ballena(d, t, dur, P, a):
+    particulas(d, t, 30)
+    ballena_azul(d, W / 2 + 40, 1150, 1.0 * pop(t, 0.05, 0.6), t, mira=1)
+    for i, (dx, dy, s) in enumerate(((-380, -260, 0.32), (300, 230, 0.36), (-250, 260, 0.3))):
+        ang = t * 0.6 + i * 2.1
+        orca(d, W / 2 + dx + math.cos(ang) * 40, 1150 + dy + math.sin(ang) * 25, s * pop(t, 0.4 + i * 0.2), t + i, mira=1 if i != 1 else -1)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 720), a["etiqueta"], pop(t, 0.6), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def nadador(d, cx, cy, s, t):
+    d.ellipse([cx - 40 * s, cy - 40 * s, cx + 40 * s, cy + 40 * s], fill=hx("#e9b88a"), outline=hx("#111111"), width=4)
+    d.chord([cx - 42 * s, cy - 44 * s, cx + 42 * s, cy + 20 * s], 180, 360, fill=hx("#ff6a3d"))  # gorro
+    for ex in (-14, 14):
+        d.ellipse([cx + ex * s - 5 * s, cy - 2 * s, cx + ex * s + 5 * s, cy + 8 * s], fill=hx("#111111"))
+    for sg in (-1, 1):
+        y = cy + 30 * s + math.sin(t * 5 + sg) * 10 * s
+        d.line([(cx + sg * 30 * s, cy + 40 * s), (cx + sg * 110 * s, y)], fill=hx("#e9b88a"), width=max(3, int(18 * s)))
+
+
+def esc_orca_persona(d, t, dur, P, a):
+    agua(d, 1000, t, "#1f6fb5", 150)
+    orca(d, W / 2 - 160 + math.sin(t) * 20, 1350, 0.7 * pop(t, 0.05), t, mira=1)
+    nadador(d, W / 2 + 300, 1040 + math.sin(t * 2) * 8, 1.2 * pop(t, 0.3), t)
+    s = pop(t, 0.8, 0.4)
+    if a.get("signo") and s > 0.02:
+        texto_centrado(d, W / 2 + 300, 860, a["signo"], 140 * s, a.get("color_signo", "#ffffff"), borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_timon(d, t, dur, P, a):
+    agua(d, 1000, t, "#1f6fb5", 150)
+    cx = W / 2 + 60
+    sube = math.sin(t * 2) * 8
+    # velero
+    d.polygon([(cx - 300, 990 + sube), (cx + 300, 990 + sube), (cx + 220, 1090 + sube), (cx - 230, 1090 + sube)], fill=hx("#f2efe6"), outline=hx("#111111"))
+    d.line([(cx, 990 + sube), (cx, 600 + sube)], fill=hx("#777777"), width=10)
+    d.polygon([(cx + 10, 620 + sube), (cx + 10, 970 + sube), (cx + 250, 970 + sube)], fill=hx("#ffffff"), outline=hx("#111111"))
+    gol = math.sin(t * 6) * 12 if t > 0.8 else 0
+    d.rectangle([cx - 240 + gol, 1090 + sube, cx - 210 + gol, 1230 + sube], fill=hx("#6b4a2a"), outline=hx("#111111"))  # timón
+    orca(d, lerp(-300, cx - 470, ease_out(t / 1.0)), 1300, 0.55, t, mira=1)
+    if t > 0.8:
+        for i in range(3):
+            r = 30 + ((t * 80 + i * 30) % 90)
+            d.arc([cx - 225 - r, 1170 - r, cx - 225 + r, 1170 + r], 200, 340, fill=hx("#ffffff", 160), width=4)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def marca(d, cx, cy, s, ok=True):
+    if ok:
+        d.line([(cx - 30 * s, cy), (cx - 8 * s, cy + 24 * s), (cx + 34 * s, cy - 28 * s)], fill=hx("#3fd16b"), width=max(3, int(14 * s)))
+    else:
+        for sg in (-1, 1):
+            d.line([(cx - 28 * s, cy - 28 * s * sg), (cx + 28 * s, cy + 28 * s * sg)], fill=hx("#ff3b30"), width=max(3, int(14 * s)))
+
+
+def esc_menu(d, t, dur, P, a):
+    filas = a["filas"]  # [[texto, ok]]
+    top = a.get("y", 720)
+    alto = 140 * len(filas) + 140
+    d.rounded_rectangle([140, top, W - 140, top + alto], 30, fill=hx("#f2efe6"), outline=hx("#111111"), width=6)
+    texto_centrado(d, W / 2, top + 70, a.get("titulo", "MENÚ DE LA ORCA"), 56, "#111111")
+    for i, (txt, ok) in enumerate(filas):
+        s = pop(t, 0.3 + i * a.get("paso", 0.45), 0.3)
+        y = top + 170 + i * 140
+        if s <= 0.02:
+            continue
+        d.text((220, y), txt, font=fuente(int(58 * max(s, 0.5))), fill=hx("#111111"), anchor="lm")
+        marca(d, W - 240, y, 1.3 * s, ok)
+    if a.get("orca", True):
+        orca(d, W / 2, top + alto + 260, 0.5 * pop(t, 0.1), t, mira=-1)
+
+
+# ---------------------------------------------------------------- escenas: kril
+def krill(d, cx, cy, s, t, mira=1, color="#ff7a5a"):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(1, int(4 * s))
+    segs = 6
+    for i in range(segs):  # cuerpo segmentado, curvado
+        f = i / (segs - 1)
+        x = cx + m * lerp(120, -120, f) * s
+        y = cy + 25 * math.sin(f * math.pi) * s
+        r = lerp(42, 20, f) * s
+        d.ellipse([x - r * 1.2, y - r, x + r * 1.2, y + r], fill=hx(color), outline=hx("#111111"), width=lw)
+    xc, yc = cx - m * 150 * s, cy + 10 * s
+    d.polygon([(xc, yc), (xc - m * 50 * s, yc - 30 * s), (xc - m * 50 * s, yc + 30 * s)], fill=hx(color), outline=hx("#111111"))
+    for i in range(5):  # patitas
+        x = cx + m * (80 - i * 35) * s
+        mv = math.sin(t * 12 + i) * 8 * s
+        d.line([(x, cy + 30 * s), (x + m * 10 * s + mv, cy + 75 * s)], fill=hx("#c94a2f"), width=lw)
+    d.ellipse([cx + m * 135 * s - 13 * s, cy - 20 * s, cx + m * 135 * s + 13 * s, cy + 6 * s], fill=hx("#111111"))
+    for k in (0, 1):  # antenas
+        d.line([(cx + m * 150 * s, cy - 10 * s), (cx + m * (260 + k * 40) * s, cy - (90 + k * 40) * s + math.sin(t * 3 + k) * 10 * s)], fill=hx("#c94a2f"), width=lw)
+
+
+def esc_krill(d, t, dur, P, a):
+    particulas(d, t, 30)
+    krill(d, W / 2, a.get("y", 1150), 2.2 * pop(t, 0.05, 0.5), t)
+    if a.get("regla", True):
+        k = ease_out((t - 0.5) / 0.6)
+        x0, x1, y = W / 2 - 360, W / 2 + 330, a.get("y", 1150) + 260
+        d.line([(x0, y), (lerp(x0, x1, k), y)], fill=hx(P["dato"]), width=8)
+        for x in (x0, x1):
+            d.line([(x, y - 25), (x, y + 25)], fill=hx(P["dato"]), width=8)
+        texto_centrado(d, W / 2, y + 80, a.get("medida", "6 cm"), 90 * max(k, 0.01), P["dato"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 720), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_enjambre(d, t, dur, P, a):
+    particulas(d, t, 20)
+    rnd = random.Random(11)
+    n = int(a.get("n", 70) * ease_out(t / 1.2))
+    cy = a.get("y", 1150)
+    for i in range(n):
+        ang = rnd.random() * 6.28 + t * 0.4
+        r = rnd.random() ** 0.5 * 380
+        krill(d, W / 2 + math.cos(ang) * r, cy + math.sin(ang) * r * 0.7, 0.22, t + i, mira=1 if math.sin(ang) > 0 else -1)
+    if a.get("ballena"):
+        x = lerp(-600, W / 2 - 80, ease_out((t - 0.6) / 1.4))
+        ballena_azul(d, x, cy + 500, 0.65, t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 700), a["grande"], 120 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.6), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_fluor(d, t, dur, P, a):
+    particulas(d, t, 20)
+    krill(d, W / 2, 1150, 2.0, t)
+    rnd = random.Random(3)
+    for i in range(9):
+        s = pop(t, 0.3 + i * 0.12)
+        if s <= 0.02:
+            continue
+        x, y = W / 2 + rnd.uniform(-300, 300), 1150 + rnd.uniform(-170, -60)
+        r = 42 * s
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#7fd3ff"), outline=hx("#111111"), width=4)
+        texto_centrado(d, x, y + 3, "F", 46 * s, "#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 720), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_reloj_krill(d, t, dur, P, a):
+    particulas(d, t, 20)
+    cx, cy, r = W / 2, 900, 170
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#f2efe6"), outline=hx("#111111"), width=8)
+    ang = -math.pi / 2 + t * 4
+    d.line([(cx, cy), (cx + math.cos(ang) * 130, cy + math.sin(ang) * 130)], fill=hx("#111111"), width=10)
+    d.line([(cx, cy), (cx + math.cos(ang / 12) * 80, cy + math.sin(ang / 12) * 80)], fill=hx("#111111"), width=12)
+    k = clamp(t / max(dur, 1))
+    krill(d, W / 2, 1360, 1.6, t * (1 - k), color=lerp_color("#ff7a5a", "#8a8a6a", k))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.5), fondo_c=P["rojo"], texto_c="#ffffff", tam=46, sub=a.get("sub"))
+
+
+def lerp_color(c1, c2, k):
+    a, b = hx(c1), hx(c2)
+    return "#%02x%02x%02x" % tuple(int(lerp(a[i], b[i], k)) for i in range(3))
+
+
+def esc_hielo(d, t, dur, P, a):
+    agua(d, 1150, t, "#2a5f8a", 200)
+    rnd = random.Random(5)
+    for i in range(6):
+        x, w = rnd.uniform(0, W), rnd.uniform(140, 300)
+        y = 1150 + rnd.uniform(-10, 60) + math.sin(t + i) * 6
+        d.polygon([(x - w / 2, y), (x - w / 3, y - 50), (x + w / 3, y - 60), (x + w / 2, y)], fill=hx("#eef6fb"), outline=hx("#111111"))
+    bote(d, lerp(-300, W / 2 + 40, ease_out(t / 1.5)), 1110, 1.0, t, gente=1)
+    for i in range(50):  # copos
+        x = (rnd.uniform(0, W) + t * 30) % W
+        y = (rnd.uniform(0, H) + t * 120) % 1100
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#ffffff", 200))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_lata(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    if s > 0.02:
+        cx, cy, w, h = W / 2, 1120, 420 * s, 300 * s
+        d.rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], fill=hx("#c9c9c9"), outline=hx("#111111"), width=6)
+        d.ellipse([cx - w / 2, cy - h / 2 - 50 * s, cx + w / 2, cy - h / 2 + 50 * s], fill=hx("#e0e0e0"), outline=hx("#111111"), width=6)
+        d.rectangle([cx - w / 2 + 6, cy - 80 * s, cx + w / 2 - 6, cy + 90 * s], fill=hx("#2b5fa8"))
+        texto_centrado(d, cx, cy + 5 * s, a.get("texto", "OCÉANO"), 70 * s, "#ffffff")
+        krill(d, cx + 130 * s, cy + 60 * s, 0.35 * s, t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 700, a["grande"], 140 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1480), a["etiqueta"], pop(t, 0.6), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_destinos(d, t, dur, P, a):
+    """Kril -> capsulas de omega 3 + comida para peces."""
+    particulas(d, t, 20)
+    krill(d, W / 2, 800, 1.2 * pop(t, 0.05), t)
+    for i, (x, txt) in enumerate(((W / 2 - 230, "CÁPSULAS"), (W / 2 + 230, "COMIDA PARA PECES"))):
+        s = pop(t, 0.5 + i * 0.5)
+        if s <= 0.02:
+            continue
+        d.line([(W / 2, 900), (x, 1080)], fill=hx("#ffffff", 180), width=6)
+        if i == 0:
+            for j in range(3):
+                xx = x - 70 + j * 70
+                d.rounded_rectangle([xx - 26 * s, 1150 - 60 * s, xx + 26 * s, 1150 + 60 * s], 26 * s, fill=hx("#ffcc00"), outline=hx("#111111"), width=4)
+        else:
+            icono(d, "pez", x, 1150, 0.9 * s, t)
+        texto_centrado(d, x, 1290, txt, 40, "#ffffff", borde=4, color_borde="#111111", ancho_max=420)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: Cicada 3301
+def cigarra(d, cx, cy, s, color="#e8e8e8"):
+    if s <= 0.02:
+        return
+    lw = max(2, int(4 * s))
+    for sg in (-1, 1):  # alas
+        d.polygon([(cx, cy - 60 * s), (cx + sg * 170 * s, cy + 40 * s), (cx + sg * 120 * s, cy + 220 * s), (cx + sg * 20 * s, cy + 120 * s)],
+                  fill=hx(color, 90), outline=hx(color), width=lw)
+        d.line([(cx + sg * 20 * s, cy), (cx + sg * 140 * s, cy + 150 * s)], fill=hx(color, 160), width=max(1, lw // 2))
+    d.ellipse([cx - 45 * s, cy - 40 * s, cx + 45 * s, cy + 190 * s], fill=hx("#111111"), outline=hx(color), width=lw)
+    d.ellipse([cx - 60 * s, cy - 100 * s, cx + 60 * s, cy - 20 * s], fill=hx("#111111"), outline=hx(color), width=lw)
+    for sg in (-1, 1):
+        d.ellipse([cx + sg * 50 * s - 16 * s, cy - 80 * s, cx + sg * 50 * s + 16 * s, cy - 48 * s], fill=hx(color))
+    for i in range(3):
+        d.line([(cx - 40 * s, cy + (60 + i * 40) * s), (cx + 40 * s, cy + (60 + i * 40) * s)], fill=hx(color, 150), width=max(1, lw // 2))
+
+
+def esc_imagen3301(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    if s > 0.02:
+        cx, cy, w = W / 2, a.get("y", 1100), 720 * s
+        d.rectangle([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=hx("#000000"), outline=hx("#777777"), width=4)
+        cigarra(d, cx, cy - 60 * s, 1.3 * s)
+        texto_centrado(d, cx, cy + 270 * s, "3301", 90 * s, "#e8e8e8")
+        if t > 1.0:  # destello de "mensaje oculto"
+            k = (t * 1.5) % 1
+            d.rectangle([cx - w / 2, cy - w / 2 + k * w, cx + w / 2, cy - w / 2 + k * w + 10], fill=hx(P["dato"], 120))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_monitor(d, t, dur, P, a):
+    cx, cy = W / 2, a.get("y", 1080)
+    d.rounded_rectangle([cx - 420, cy - 300, cx + 420, cy + 260], 30, fill=hx("#1b1b1b"), outline=hx("#111111"), width=8)
+    d.rectangle([cx - 380, cy - 260, cx + 380, cy + 220], fill=hx("#0b1a0b"))
+    d.rectangle([cx - 60, cy + 260, cx + 60, cy + 360], fill=hx("#333333"))
+    d.rounded_rectangle([cx - 200, cy + 350, cx + 200, cy + 390], 14, fill=hx("#333333"))
+    lineas = a.get("lineas", [])
+    for i, ln in enumerate(lineas):
+        k = clamp((t - 0.2 - i * 0.5) / 0.5)
+        if k <= 0:
+            continue
+        txt = ln[:int(len(ln) * k)]
+        d.text((cx - 350, cy - 220 + i * 80), txt, font=fuente(44, True), fill=hx("#5dff7a"))
+    if a.get("cigarra"):
+        cigarra(d, cx + 230, cy + 60, 0.45 * pop(t, 0.4))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def qr(d, cx, cy, tam, seed=1):
+    rnd = random.Random(seed)
+    n = 13
+    c = tam / n
+    d.rectangle([cx - tam / 2 - c, cy - tam / 2 - c, cx + tam / 2 + c, cy + tam / 2 + c], fill=hx("#ffffff"))
+    for i in range(n):
+        for j in range(n):
+            esquina = (i < 3 and j < 3) or (i < 3 and j > n - 4) or (i > n - 4 and j < 3)
+            if esquina or rnd.random() < 0.45:
+                x, y = cx - tam / 2 + i * c, cy - tam / 2 + j * c
+                d.rectangle([x, y, x + c, y + c], fill=hx("#111111"))
+
+
+def esc_poste(d, t, dur, P, a):
+    d.rectangle([0, 1600, W, H], fill=hx("#3a3f4a"))
+    d.rectangle([W / 2 - 40, 400, W / 2 + 40, 1600], fill=hx("#6b4a2a"), outline=hx("#111111"), width=4)
+    s = pop(t, 0.2, 0.4)
+    if s > 0.02:
+        x0, y0, w, h = W / 2 - 230 * s, 820, 460 * s, 600 * s
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=hx("#f2efe6"), outline=hx("#111111"), width=5)
+        cigarra(d, W / 2, y0 + 120 * s, 0.4 * s, color="#333333")
+        qr(d, W / 2, y0 + 410 * s, 240 * s, seed=a.get("seed", 1))
+    if a.get("telefono"):
+        k = pop(t, 0.9, 0.4)
+        if k > 0.02:
+            d.rounded_rectangle([W / 2 + 180, 1100, W / 2 + 180 + 220 * k, 1100 + 400 * k], 30 * k, fill=hx("#222222"), outline=hx("#111111"), width=5)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ciudades(d, t, dur, P, a):
+    cx, cy, r = W / 2, a.get("y", 1150), 400
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#1b3a66"), outline=hx("#111111"), width=6)
+    rnd = random.Random(2)
+    for i in range(7):  # manchas de continentes
+        x, y = cx + rnd.uniform(-260, 260), cy + rnd.uniform(-260, 260)
+        rr = rnd.uniform(60, 130)
+        d.ellipse([x - rr, y - rr * 0.7, x + rr, y + rr * 0.7], fill=hx("#3f7a4a"))
+    pins = a.get("pins", [["VARSOVIA", 40, -170], ["PARÍS", -150, -40], ["SEÚL", 260, -60], ["SÍDNEY", 260, 230], ["SEATTLE", -300, -110]])
+    for i, (txt, dx, dy) in enumerate(pins):
+        s = pop(t, 0.3 + i * 0.35)
+        if s <= 0.02:
+            continue
+        x, y = cx + dx, cy + dy
+        d.ellipse([x - 22 * s, y - 60 * s, x + 22 * s, y - 16 * s], fill=hx(P["rojo"]), outline=hx("#111111"), width=3)
+        d.polygon([(x - 18 * s, y - 30 * s), (x + 18 * s, y - 30 * s), (x, y)], fill=hx(P["rojo"]))
+        d.text((x, y - 85 * s), txt, font=fuente(int(38 * s) + 1), fill=hx("#ffffff"), anchor="mm", stroke_width=4, stroke_fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+RUNAS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛝᛟᛞ"
+
+
+def runa(d, x, y, k, tam, color):
+    """Runa dibujada con trazos (la fuente no trae runas)."""
+    rnd = random.Random(k)
+    d.line([(x, y - tam / 2), (x, y + tam / 2)], fill=hx(color), width=5)
+    for _ in range(rnd.randint(1, 2)):
+        y1 = y + rnd.uniform(-tam / 2, 0)
+        sg = rnd.choice((-1, 1))
+        d.line([(x, y1), (x + sg * tam * 0.4, y1 + rnd.uniform(tam * 0.15, tam * 0.4) * rnd.choice((-1, 1)))], fill=hx(color), width=5)
+
+
+def esc_libro_runas(d, t, dur, P, a):
+    cx, cy = W / 2, a.get("y", 1150)
+    s = pop(t, 0.05, 0.5)
+    if s <= 0.02:
+        return
+    w, h = 420 * s, 560 * s
+    for sg in (-1, 1):
+        d.polygon([(cx, cy - h / 2 + 20 * s), (cx + sg * w, cy - h / 2), (cx + sg * w, cy + h / 2), (cx, cy + h / 2 + 20 * s)], fill=hx("#efe3c2"), outline=hx("#111111"))
+    d.line([(cx, cy - h / 2 + 20 * s), (cx, cy + h / 2 + 20 * s)], fill=hx("#111111"), width=4)
+    n = int(48 * clamp((t - 0.3) / 1.5))
+    for i in range(n):
+        lado = -1 if i < 24 else 1
+        j = i % 24
+        x = cx + lado * (80 + (j % 4) * 90) * s
+        y = cy - h / 2 + (80 + (j // 4) * 80) * s
+        descifrada = a.get("descifradas", 0) > i
+        runa(d, x, y, i, 50 * s, P["dato"] if descifrada else "#3a2a1a")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_candado(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    cx, cy = W / 2, a.get("y", 1150)
+    if s > 0.02:
+        d.arc([cx - 130 * s, cy - 300 * s, cx + 130 * s, cy - 40 * s], 180, 360, fill=hx("#c9c9c9"), width=int(40 * s))
+        d.line([(cx - 130 * s, cy - 170 * s), (cx - 130 * s, cy - 40 * s)], fill=hx("#c9c9c9"), width=int(40 * s))
+        d.line([(cx + 130 * s, cy - 170 * s), (cx + 130 * s, cy - 40 * s)], fill=hx("#c9c9c9"), width=int(40 * s))
+        d.rounded_rectangle([cx - 200 * s, cy - 60 * s, cx + 200 * s, cy + 220 * s], 30 * s, fill=hx(P["dato"]), outline=hx("#111111"), width=6)
+        d.ellipse([cx - 30 * s, cy + 30 * s, cx + 30 * s, cy + 90 * s], fill=hx("#111111"))
+        d.rectangle([cx - 12 * s, cy + 80 * s, cx + 12 * s, cy + 150 * s], fill=hx("#111111"))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 720), a["grande"], 200 * max(pop(t, 0.2), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1520), a["etiqueta"], pop(t, 0.6), fondo_c=a.get("color_etq", P["rojo"]), texto_c=a.get("texto_etq", "#ffffff"), tam=44, sub=a.get("sub"))
+
+
+def esc_pistas(d, t, dur, P, a):
+    """Cadena de acertijos: imagen -> libro -> teléfono -> cartel."""
+    items = a.get("items", ["CÓDIGOS", "LIBROS", "TELÉFONOS"])
+    n = len(items)
+    for i, txt in enumerate(items):
+        s = pop(t, 0.2 + i * 0.6)
+        y = 760 + i * 330
+        if i > 0 and s > 0.02:
+            d.line([(W / 2, y - 330 + 120), (W / 2, y - 120)], fill=hx(P["dato"]), width=8)
+        if s <= 0.02:
+            continue
+        d.rounded_rectangle([W / 2 - 300 * s, y - 100 * s, W / 2 + 300 * s, y + 100 * s], 30 * s, fill=hx("#111111"), outline=hx(P["dato"]), width=5)
+        texto_centrado(d, W / 2, y, txt, 70 * s, "#ffffff")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.1), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

@@ -1,0 +1,157 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Cicada 3301, el acertijo más misterioso de internet (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (Cicada 3301). Guion, voz, gráficos y música originales. Fuentes: NPR (2014), Channel 4 News (2013), The Week, Discovery UK. Sin personas reales dibujadas; no se afirma quién está detrás.",
+ "gancho": "NADIE SABE QUIÉN FUE",
+ "paleta": {
+  "fondo": [
+   "#0a0f0a",
+   "#000000"
+  ],
+  "fondo2": [
+   "#10101a",
+   "#000000"
+  ],
+  "dato": "#5dff7a",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "3301.": "dato",
+  "2012": "dato",
+  "2013": "dato",
+  "2014.": "dato",
+  "2017": "dato",
+  "liber": "dato",
+  "primus.": "dato"
+ },
+ "audio": {
+  "bpm": 80,
+  "tono": -6,
+  "vol_musica": 0.45,
+  "vol_fx": 0.4
+ },
+ "guion": [
+  "En 2012 apareció en internet una imagen que retaba a los más inteligentes del mundo. Hasta hoy, nadie sabe quién la publicó.",
+  "Salió en el foro 4chan, en enero de 2012, firmada solo con un número: 3301.",
+  "Decía que buscaban personas muy inteligentes, y que en la imagen había un mensaje escondido.",
+  "Quienes lo encontraron cayeron en una cadena de acertijos: códigos, libros antiguos y hasta un número de teléfono.",
+  "Y de pronto, las pistas salieron de internet: carteles con códigos QR en ciudades de varios países, como Varsovia, París y Seúl.",
+  "Hubo una nueva ronda en 2013, y otra en 2014.",
+  "La última dejó un libro de runas llamado Liber Primus. La mayor parte sigue sin descifrarse.",
+  "En 2017 llegó un último mensaje firmado: cuidado con las pistas falsas. Y luego, silencio.",
+  "¿Un reclutador secreto? ¿Un grupo de hackers? Nadie lo ha podido confirmar.",
+  "¿Tú intentarías resolverlo? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "imagen3301",
+   "etiqueta": "EL ACERTIJO DE INTERNET",
+   "y_etiqueta": 1600
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "monitor",
+   "lineas": [
+    "FORO 4CHAN",
+    "ENERO 2012",
+    "FIRMA: 3301"
+   ],
+   "cigarra": true
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "imagen3301",
+   "etiqueta": "UN MENSAJE OCULTO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "pistas",
+   "items": [
+    "CÓDIGOS",
+    "LIBROS",
+    "TELÉFONO"
+   ],
+   "etiqueta": "UNA CADENA DE ACERTIJOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ciudades",
+   "etiqueta": "CARTELES EN VARIOS PAÍSES"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "poste",
+   "seed": 2,
+   "etiqueta": "NUEVAS RONDAS: 2013 Y 2014"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "libro_runas",
+   "descifradas": 8,
+   "etiqueta": "LIBER PRIMUS",
+   "sub": "casi todo sin descifrar"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "candado",
+   "grande": "2017",
+   "etiqueta": "«CUIDADO CON LAS PISTAS FALSAS»"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "lista",
+   "items": [
+    "¿RECLUTADOR?",
+    "¿HACKERS?",
+    "SIN CONFIRMAR"
+   ],
+   "paso": 0.5
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿PODRÍAS?",
+   "personaje": "cigarra"
+  }
+ ],
+ "descripcion_tiktok": "En 2012 apareció en internet un acertijo para los más inteligentes del mundo. Hasta hoy nadie sabe quién estuvo detrás 🦗 #misterio",
+ "hashtags": "#cicada3301 #misterio #internet #acertijo #historiasreales #sabiasque",
+ "portada": {
+  "linea1": "NADIE SABE",
+  "linea2": "QUIÉN FUE",
+  "escena": "imagen3301",
+  "args": {},
+  "etiqueta": "CICADA 3301"
+ }
+}

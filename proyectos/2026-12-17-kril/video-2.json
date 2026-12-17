@@ -1,0 +1,110 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El kril: el animal que casi nadie come (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué no comemos kril). Guion, voz, gráficos y música originales. Fuentes: Scientific Reports 2019 (flúor en el kril), Oxford Companion to Food (pasta 'Okean'), FAO, Daily Maverick 2025 (pesca y reservas).",
+ "paleta": {
+  "fondo": [
+   "#0d2a44",
+   "#020a12"
+  ],
+  "fondo2": [
+   "#123050",
+   "#030a14"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff3b30",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "kril:": "dato",
+  "flúor.": "dato",
+  "cápsulas": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Hay cientos de millones de toneladas de este animal, y casi nadie lo come.",
+  "Es el kril: un camaroncito de la Antártida.",
+  "Las ballenas azules viven de comerlo. Entonces, ¿por qué nosotros no?",
+  "Su caparazón tiene mucho flúor.",
+  "Se daña muy rápido apenas lo pescan.",
+  "Y vive en los mares más fríos del planeta.",
+  "Por eso termina en cápsulas y en comida para peces. ¿Lo probarías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "enjambre",
+   "grande": "¿?",
+   "y_grande": 620
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "krill",
+   "etiqueta": "KRIL"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "enjambre",
+   "ballena": true,
+   "y": 950
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "fluor",
+   "etiqueta": "1. FLÚOR"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "reloj_krill",
+   "etiqueta": "2. SE DAÑA",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hielo",
+   "etiqueta": "3. MUY LEJOS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "destinos",
+   "etiqueta": "¿LO PROBARÍAS?"
+  }
+ ],
+ "descripcion_tiktok": "El kril: millones de toneladas y casi nadie lo come 🦐 ¿Lo probarías?",
+ "hashtags": "#kril #oceano #comida #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "CASI NADIE",
+  "linea2": "COME ESTO",
+  "escena": "krill",
+  "args": {},
+  "etiqueta": "KRIL ANTÁRTICO"
+ }
+}
