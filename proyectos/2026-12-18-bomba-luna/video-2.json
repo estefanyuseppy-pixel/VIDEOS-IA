@@ -1,0 +1,124 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Proyecto A119: la bomba en la Luna (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (Proyecto A119). Guion, voz, gráficos y música originales. Fuentes: informe 'A Study of Lunar Research Flights' (1959, desclasificado), The Observer 2000 (entrevista a Leonard Reiffel), biografía de Carl Sagan de Keay Davidson (1999), NASA (Sputnik, Apolo 11). No se dibuja a personas reales.",
+ "paleta": {
+  "fondo": [
+   "#0b1430",
+   "#02040c"
+  ],
+  "fondo2": [
+   "#111c40",
+   "#03060f"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "nuclear": "dato",
+  "a119,": "dato",
+  "sagan": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Estados Unidos estudió lanzarle una bomba nuclear a la Luna.",
+  "Fue en 1958, en plena Guerra Fría.",
+  "Querían que el destello se viera desde la Tierra, para mostrar su poder al mundo.",
+  "Se llamó Proyecto A119, y era secreto.",
+  "Hasta Carl Sagan participó, calculando la nube de polvo.",
+  "Por suerte, lo abandonaron. Y en 1969 llegaron a la Luna con astronautas.",
+  "¿Te imaginas ver eso en el cielo? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "luna_bomba",
+   "boom": 2.0,
+   "tierra": false,
+   "etiqueta": "¿UNA BOMBA?",
+   "y_etiqueta": 520
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "secreto",
+   "texto": "GUERRA FRÍA",
+   "sub_texto": "1958",
+   "sello": false,
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "luna_bomba",
+   "boom": 0.3,
+   "etiqueta": "VISIBLE DESDE LA TIERRA",
+   "y_etiqueta": 520
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "secreto",
+   "etiqueta": "SECRETO",
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "secreto",
+   "texto": "CARL SAGAN",
+   "sub_texto": "calculó el polvo",
+   "sello": false,
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "alunizaje",
+   "grande": "1969",
+   "etiqueta": "SIN BOMBAS",
+   "y_etiqueta": 900
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿TE IMAGINAS?",
+   "personaje": "luna"
+  }
+ ],
+ "descripcion_tiktok": "El plan secreto de 1958 para hacer estallar una bomba en la Luna 🌕💥",
+ "hashtags": "#historia #luna #espacio #guerrafria #datoscuriosos",
+ "portada": {
+  "linea1": "EL PLAN SECRETO",
+  "linea2": "CONTRA LA LUNA",
+  "escena": "luna_bomba",
+  "args": {
+   "boom": 0.5
+  },
+  "etiqueta": "1958"
+ }
+}

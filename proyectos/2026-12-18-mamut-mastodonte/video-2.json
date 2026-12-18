@@ -1,0 +1,134 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Mamut o mastodonte: la diferencia (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (mamut vs mastodonte). Guion, voz, gráficos y música originales. Fuentes: PLOS Biology 2007 (Rohland y otros, separación de linajes), Nature / Smithsonian (ADN de mamut en permafrost), Colossal Biosciences y prensa 2024-2025 (proyecto con elefante asiático).",
+ "paleta": {
+  "fondo": [
+   "#14324f",
+   "#050d18"
+  ],
+  "fondo2": [
+   "#1a3a5c",
+   "#060f1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "mamut:": "dato",
+  "mastodonte:": "dato",
+  "asiático.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Mamut o mastodonte? Casi todos los confunden.",
+  "El mamut: peludo, con joroba y colmillos muy curvos.",
+  "El mastodonte: más bajo, más robusto y con colmillos más rectos.",
+  "Los dos vivieron en la Edad de Hielo, pero no son primos cercanos.",
+  "Sus familias se separaron hace más de veinte millones de años.",
+  "El pariente más cercano del mamut es el elefante asiático.",
+  "Por eso, quien quiera revivir algo parecido al mamut, empieza por ahí: editando el ADN de un elefante.",
+  "¿Tú sabías la diferencia? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "mamut_vs",
+   "vs": true,
+   "etiqueta": "¿CUÁL ES CUÁL?",
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mamut_vs",
+   "izq": "mamut",
+   "der": "mamut",
+   "vs": false,
+   "etiqueta": "MAMUT",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mamut_vs",
+   "izq": "mastodonte",
+   "der": "mastodonte",
+   "vs": false,
+   "etiqueta": "MASTODONTE",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "permafrost",
+   "etiqueta": "EDAD DE HIELO",
+   "y_etiqueta": 720
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "arbol",
+   "t1": "+20 M años",
+   "t2": "~6-7 M años",
+   "y_etiqueta": 1780
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mamut_vs",
+   "izq": "elefante",
+   "der": "mamut",
+   "vs": false,
+   "etiqueta": "SU PRIMO MÁS CERCANO",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "editar",
+   "etiqueta": "EDITAR EL ADN",
+   "y_etiqueta": 520
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "mamut"
+  }
+ ],
+ "descripcion_tiktok": "¿Mamut o mastodonte? 🦣 La diferencia en 30 segundos.",
+ "hashtags": "#mamut #mastodonte #prehistoria #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "¿MAMUT O",
+  "linea2": "MASTODONTE?",
+  "escena": "mamut_vs",
+  "args": {},
+  "etiqueta": "CASI TODOS FALLAN"
+ }
+}

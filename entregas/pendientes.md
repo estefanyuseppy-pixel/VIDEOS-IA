@@ -15,5 +15,6 @@ Cuando confirme, pasar la línea a "Confirmados".
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado)
 - 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto)
 - 2026-12-17 · entregas/2026-12-17/videos-2026-12-17-lote1.zip · `empaquetar.py 2026-12-17 lote1 orca-humanos kril cicada-3301` (orca, kril, Cicada 3301)
+- 2026-12-18 · entregas/2026-12-18/videos-2026-12-18-lote1.zip · `empaquetar.py 2026-12-18 lote1 mamut-mastodonte flamencos-rosados bomba-luna` (mamut, flamencos, bomba en la Luna)
 
 ## Confirmados

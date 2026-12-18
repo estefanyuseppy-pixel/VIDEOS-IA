@@ -1,0 +1,168 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La bomba que EE. UU. quiso lanzar a la Luna (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (Proyecto A119). Guion, voz, gráficos y música originales. Fuentes: informe 'A Study of Lunar Research Flights' (1959, desclasificado), The Observer 2000 (entrevista a Leonard Reiffel), biografía de Carl Sagan de Keay Davidson (1999), NASA (Sputnik, Apolo 11). No se dibuja a personas reales.",
+ "gancho": "¿UNA BOMBA EN LA LUNA?",
+ "paleta": {
+  "fondo": [
+   "#0b1430",
+   "#02040c"
+  ],
+  "fondo2": [
+   "#111c40",
+   "#03060f"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "nuclear": "rojo",
+  "a119.": "dato",
+  "sagan.": "dato",
+  "radiación.": "rojo"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "En 1958, Estados Unidos estudió lanzar una bomba nuclear a la Luna.",
+  "Un año antes, la Unión Soviética había puesto en órbita el Sputnik, y Estados Unidos sentía que iba perdiendo la carrera espacial.",
+  "Así nació un estudio secreto de la Fuerza Aérea, conocido después como Proyecto A119.",
+  "La idea: hacer estallar una bomba en la Luna, para que el destello se viera desde la Tierra.",
+  "Una demostración de poder, y de paso, una forma de estudiar la Luna.",
+  "En el equipo había un joven científico que luego sería famoso: Carl Sagan.",
+  "Él calculó cómo se comportaría la nube de polvo en el espacio.",
+  "Al final, el plan se abandonó. Entre otras razones, por miedo a contaminar la Luna con radiación.",
+  "El estudio salió a la luz a finales de los noventa, y su director, Leonard Reiffel, lo confirmó en el año dos mil.",
+  "En 1969 Estados Unidos sí llegó a la Luna, pero con astronautas, no con bombas.",
+  "¿Qué crees que habría pasado? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "luna_bomba",
+   "boom": 3.2,
+   "etiqueta": "1958",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "sputnik",
+   "grande": "1957",
+   "etiqueta": "SPUTNIK",
+   "sub": "Unión Soviética"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "secreto",
+   "etiqueta": "FUERZA AÉREA DE EE. UU.",
+   "y_etiqueta": 800
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "luna_bomba",
+   "boom": 1.2,
+   "etiqueta": "UN DESTELLO VISIBLE",
+   "y_etiqueta": 1700,
+   "tierra": true
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "luna_bomba",
+   "boom": 0.2,
+   "etiqueta": "DEMOSTRACIÓN DE PODER",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "secreto",
+   "texto": "EL EQUIPO",
+   "sub_texto": "incluía a Carl Sagan",
+   "sello": false,
+   "etiqueta": "UN JOVEN CIENTÍFICO",
+   "y_etiqueta": 800
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "luna_bomba",
+   "boom": 0.1,
+   "tierra": false,
+   "etiqueta": "LA NUBE DE POLVO",
+   "y_etiqueta": 1500
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "secreto",
+   "sello_txt": "CANCELADO",
+   "etiqueta": "MIEDO A LA RADIACIÓN",
+   "y_etiqueta": 800
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "secreto",
+   "texto": "1999 - 2000",
+   "sub_texto": "sale a la luz",
+   "sello_txt": "REVELADO",
+   "y_etiqueta": 800
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "alunizaje",
+   "grande": "1969",
+   "etiqueta": "CON ASTRONAUTAS",
+   "y_etiqueta": 900
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿QUÉ CREES?",
+   "personaje": "luna"
+  }
+ ],
+ "descripcion_tiktok": "En 1958 Estados Unidos estudió lanzar una bomba nuclear a la Luna 🌕💥 Se llamó Proyecto A119.",
+ "hashtags": "#historia #luna #guerrafria #espacio #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "UNA BOMBA",
+  "linea2": "EN LA LUNA",
+  "escena": "luna_bomba",
+  "args": {
+   "boom": 0.5
+  },
+  "etiqueta": "PROYECTO A119 · 1958"
+ }
+}

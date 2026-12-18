@@ -1,0 +1,171 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Mamut vs mastodonte (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (mamut vs mastodonte). Guion, voz, gráficos y música originales. Fuentes: PLOS Biology 2007 (Rohland y otros, separación de linajes), Nature / Smithsonian (ADN de mamut en permafrost), Colossal Biosciences y prensa 2024-2025 (proyecto con elefante asiático).",
+ "gancho": "¿SON EL MISMO ANIMAL?",
+ "paleta": {
+  "fondo": [
+   "#14324f",
+   "#050d18"
+  ],
+  "fondo2": [
+   "#1a3a5c",
+   "#060f1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "mamut": "dato",
+  "mastodonte": "dato",
+  "adn": "dato",
+  "elefante": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El mamut y el mastodonte parecen el mismo animal. Pero no lo son, y la diferencia es enorme.",
+  "El mamut lanudo tenía pelo largo, una joroba y colmillos muy curvos.",
+  "El mastodonte era más bajo y robusto, con colmillos más rectos.",
+  "Y en el árbol familiar están lejísimos: sus linajes se separaron hace más de veinte millones de años.",
+  "El mamut, en cambio, es primo cercano del elefante asiático: se separaron hace solo unos seis o siete millones de años.",
+  "Por eso hay científicos que quieren traer de vuelta algo parecido al mamut.",
+  "Primero leyeron su ADN, gracias a restos conservados en el hielo de Siberia.",
+  "La idea es editar el ADN de un elefante asiático para darle rasgos de mamut: pelo largo, grasa y resistencia al frío.",
+  "Y la cría la tendría que gestar una elefanta. Una empresa llamada Colossal dice que quiere lograrlo en los próximos años.",
+  "Ojo: no sería un mamut idéntico, sino un elefante con rasgos de mamut.",
+  "¿Te gustaría ver uno? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "mamut_vs",
+   "etiqueta": "¿IGUALES?",
+   "y_etiqueta": 1680
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mamut_vs",
+   "izq": "mamut",
+   "der": "mamut",
+   "vs": false,
+   "etiqueta": "MAMUT LANUDO",
+   "sub": "pelo, joroba, colmillos curvos",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mamut_vs",
+   "izq": "mastodonte",
+   "der": "mastodonte",
+   "vs": false,
+   "etiqueta": "MASTODONTE",
+   "sub": "más bajo y robusto",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "arbol",
+   "t1": "+20 M años",
+   "t2": "~6-7 M años",
+   "etiqueta": "LINAJES SEPARADOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mamut_vs",
+   "izq": "elefante",
+   "der": "mamut",
+   "vs": false,
+   "etiqueta": "PRIMOS CERCANOS",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mamut_vs",
+   "izq": "mamut",
+   "der": "elefante",
+   "vs": false,
+   "etiqueta": "¿TRAERLO DE VUELTA?",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "permafrost",
+   "adn": true,
+   "etiqueta": "ADN EN EL HIELO",
+   "sub": "Siberia",
+   "y_etiqueta": 720
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "editar",
+   "etiqueta": "EDITAR EL ADN"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "madre",
+   "etiqueta": "UNA ELEFANTA LA GESTARÍA",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "mamut_vs",
+   "izq": "elefante",
+   "der": "mamut",
+   "vs": false,
+   "etiqueta": "NO SERÍA IDÉNTICO",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿TE GUSTARÍA?",
+   "personaje": "mamut"
+  }
+ ],
+ "descripcion_tiktok": "Mamut y mastodonte NO son lo mismo 🦣 Y el mamut podría volver… más o menos.",
+ "hashtags": "#mamut #mastodonte #ciencia #prehistoria #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "¿MAMUT O",
+  "linea2": "MASTODONTE?",
+  "escena": "mamut_vs",
+  "args": {},
+  "etiqueta": "NO SON LO MISMO"
+ }
+}

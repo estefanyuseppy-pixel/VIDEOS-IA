@@ -393,6 +393,12 @@ def esc_cta(d, t, dur, P, a):
         krill(d, W / 2 + 120, 1450, 1.4 * pop(t, 0.4), t, mira=-1)
     elif a.get("personaje") == "cigarra":
         cigarra(d, W / 2 + 200, 1380, 0.9 * pop(t, 0.4))
+    elif a.get("personaje") == "mamut":
+        proboscideo(d, W / 2 + 120, 1650, 0.7 * pop(t, 0.4), t, "mamut", mira=-1)
+    elif a.get("personaje") == "flamenco":
+        flamenco(d, W / 2 + 120, 1800, 0.6 * pop(t, 0.4), t, pata_arriba=True)
+    elif a.get("personaje") == "luna":
+        luna(d, W / 2 + 200, 1450, 150 * pop(t, 0.4))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -2608,6 +2614,339 @@ def esc_pistas(d, t, dur, P, a):
         texto_centrado(d, W / 2, y, txt, 70 * s, "#ffffff")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.1), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: mamut y mastodonte
+def proboscideo(d, cx, base, s, t, tipo="mamut", mira=1, cria=False):
+    """tipo: mamut (peludo, colmillos curvos), mastodonte (bajo, colmillos rectos), elefante (gris, liso)."""
+    if s <= 0.02:
+        return
+    m = mira
+    col = {"mamut": "#7a4a2a", "mastodonte": "#5a3a24", "elefante": "#8c8f96"}[tipo]
+    alto = {"mamut": 1.0, "mastodonte": 0.85, "elefante": 0.95}[tipo]
+    def Q(x, y):
+        return (cx + m * x * s, base - y * alto * s)
+    paso = math.sin(t * 4) * 10
+    for x in (-110, -60, 70, 120):  # patas
+        dx = paso if x in (-110, 70) else -paso
+        d.rounded_rectangle([min(Q(x - 28 + dx, 0)[0], Q(x + 28 + dx, 0)[0]), Q(0, 170)[1], max(Q(x - 28 + dx, 0)[0], Q(x + 28 + dx, 0)[0]), base],
+                            int(12 * s), fill=hx(col), outline=hx("#111111"), width=max(2, int(4 * s)))
+    # cuerpo
+    joroba = 40 if tipo == "mamut" else 0
+    d.polygon([Q(-170, 150), Q(-160, 290), Q(-40, 330 + joroba), Q(110, 320 + joroba * 1.4), Q(170, 280), Q(180, 150)], fill=hx(col), outline=hx("#111111"))
+    # cabeza
+    hxp = Q(205, 270 + joroba)
+    r = 85 * s
+    d.ellipse([hxp[0] - r, hxp[1] - r * 0.95, hxp[0] + r, hxp[1] + r * 0.95], fill=hx(col), outline=hx("#111111"), width=max(2, int(4 * s)))
+    # trompa
+    tr = [Q(250, 250 + joroba), Q(285, 170), Q(275, 80), Q(300 + math.sin(t * 2) * 10, 40)]
+    d.line(tr, fill=hx(col), width=max(3, int(34 * s)), joint="curve")
+    # oreja
+    o = Q(175, 280 + joroba)
+    ro = (30 if tipo == "mamut" else 55) * s
+    d.ellipse([o[0] - ro, o[1] - ro * 1.1, o[0] + ro, o[1] + ro * 1.1], fill=hx(col), outline=hx("#111111"), width=max(2, int(3 * s)))
+    e = Q(235, 290 + joroba)
+    d.ellipse([e[0] - 7 * s, e[1] - 7 * s, e[0] + 7 * s, e[1] + 7 * s], fill=hx("#111111"))
+    if not cria:  # colmillos
+        if tipo == "mamut":
+            pts = [Q(250, 210 + joroba), Q(330, 150), Q(380, 190), Q(370, 260)]
+        elif tipo == "mastodonte":
+            pts = [Q(250, 210), Q(330, 190), Q(390, 180)]
+        else:
+            pts = [Q(250, 210), Q(290, 180)]
+        d.line(pts, fill=hx("#f2efe6"), width=max(3, int(18 * s)), joint="curve")
+    if tipo == "mamut":  # pelo
+        rnd = random.Random(7)
+        for i in range(40):
+            x, y = rnd.uniform(-160, 170), rnd.uniform(160, 310)
+            p = Q(x, y)
+            d.line([p, (p[0] + m * 6 * s, p[1] + 45 * s)], fill=hx("#4a2a14"), width=max(1, int(4 * s)))
+
+
+def esc_mamut_vs(d, t, dur, P, a):
+    suelo(d, 1450, a.get("suelo_col", "#9fb4c8"))
+    s1, s2 = pop(t, 0.05), pop(t, 0.4)
+    nombres = {"mamut": "MAMUT", "mastodonte": "MASTODONTE", "elefante": "ELEFANTE ASIÁTICO"}
+    if a.get("izq", "mamut") == a.get("der", "mastodonte"):
+        proboscideo(d, W / 2 - 120, 1450, 0.95 * s1, t, a["izq"], mira=1)
+        if a.get("etiqueta"):
+            etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+        return
+    proboscideo(d, 230, 1450, 0.65 * s1, t, a.get("izq", "mamut"), mira=1)
+    proboscideo(d, 850, 1450, 0.65 * s2, t, a.get("der", "mastodonte"), mira=-1)
+    nombres = {"mamut": "MAMUT", "mastodonte": "MASTODONTE", "elefante": "ELEFANTE ASIÁTICO"}
+    texto_centrado(d, 250, 1520, nombres[a.get("izq", "mamut")], 46, "#ffffff", borde=5, color_borde="#111111", ancho_max=480)
+    texto_centrado(d, 830, 1520, nombres[a.get("der", "mastodonte")], 46, "#ffffff", borde=5, color_borde="#111111", ancho_max=480)
+    if a.get("vs", True):
+        texto_centrado(d, W / 2, 900, "VS", 180 * max(pop(t, 0.7, 0.3), 0.01), P["rojo"], borde=12, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_arbol(d, t, dur, P, a):
+    """Árbol familiar: mastodonte se separa hace ~25 M años; mamut y elefante asiático hace ~6-7 M."""
+    k1, k2 = ease_out((t - 0.2) / 0.8), ease_out((t - 1.0) / 0.8)
+    raiz = (W / 2, 1650)
+    nodo1 = (W / 2 - 80, 1300)
+    d.line([raiz, (raiz[0], lerp(raiz[1], nodo1[1], k1))], fill=hx("#ffffff"), width=10)
+    if k1 > 0.99:
+        d.line([(W / 2, 1300), (W / 2 - 330, 1300 - 380 * k1)], fill=hx("#ffffff"), width=10)  # mastodonte
+        d.line([(W / 2, 1300), (W / 2 + 160, 1300 - 250 * k1)], fill=hx("#ffffff"), width=10)
+        texto_centrado(d, W / 2 + 230, 1330, a.get("t1", "~25 M años"), 46, P["dato"], borde=5, color_borde="#111111")
+    if k2 > 0.01:
+        n2 = (W / 2 + 160, 1050)
+        d.line([n2, (n2[0] - 160 * k2, n2[1] - 230 * k2)], fill=hx(P["dato"]), width=10)
+        d.line([n2, (n2[0] + 170 * k2, n2[1] - 230 * k2)], fill=hx(P["dato"]), width=10)
+        texto_centrado(d, n2[0] + 150, n2[1] + 50, a.get("t2", "~6-7 M años"), 46, P["dato"], borde=5, color_borde="#111111")
+    proboscideo(d, W / 2 - 330, 850, 0.4 * pop(t, 0.7), t, "mastodonte", mira=1)
+    proboscideo(d, W / 2, 760, 0.4 * pop(t, 1.4), t, "mamut", mira=1)
+    proboscideo(d, W / 2 + 330, 760, 0.4 * pop(t, 1.6), t, "elefante", mira=-1)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1760), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def adn(d, cx, cy, alto, t, color1="#c8f53b", color2="#7fd3ff"):
+    n = 18
+    for i in range(n):
+        y = cy - alto / 2 + i * alto / (n - 1)
+        f = i * 0.6 + t * 2
+        x1, x2 = cx + math.sin(f) * 110, cx - math.sin(f) * 110
+        d.line([(x1, y), (x2, y)], fill=hx("#ffffff", 120), width=5)
+        d.ellipse([x1 - 14, y - 14, x1 + 14, y + 14], fill=hx(color1))
+        d.ellipse([x2 - 14, y - 14, x2 + 14, y + 14], fill=hx(color2))
+
+
+def esc_permafrost(d, t, dur, P, a):
+    d.rectangle([0, 1100, W, H], fill=hx("#6f8aa0"))
+    d.rectangle([100, 1150, W - 100, 1650], fill=hx("#bfe3f5", 170), outline=hx("#ffffff"), width=6)
+    proboscideo(d, W / 2 - 40, 1600, 0.85, 0, "mamut", mira=1)
+    d.rectangle([100, 1150, W - 100, 1650], fill=hx("#dff3ff", 90))
+    if a.get("adn"):
+        adn(d, W - 230, 800, 420 * pop(t, 0.6), t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2 - 100 if a.get("adn") else W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_editar(d, t, dur, P, a):
+    """ADN de elefante -> se editan algunos genes -> rasgos de mamut."""
+    adn(d, 270, 1050, 700, t)
+    k = clamp((t - 0.6) / 1.0)
+    for i in range(3):
+        y = 850 + i * 200
+        if k > i / 3:
+            d.rounded_rectangle([170, y - 22, 370, y + 22], 12, outline=hx(P["rojo"]), width=6)
+    proboscideo(d, 760, 1450, 0.75, t, "elefante" if k < 0.95 else "mamut", mira=-1)
+    for i, txt in enumerate(a.get("rasgos", ["PELO LARGO", "GRASA", "AGUANTA EL FRÍO"])):
+        s = pop(t, 1.2 + i * 0.4)
+        if s > 0.02:
+            etiqueta(d, 760, 640 + i * 110, txt, s, fondo_c=P["dato"], tam=40)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1640), a["etiqueta"], pop(t, 0.3), fondo_c="#f2efe6", tam=44, sub=a.get("sub"))
+
+
+def esc_madre(d, t, dur, P, a):
+    suelo(d, 1450, "#9fb4c8")
+    proboscideo(d, 420, 1450, 0.95, t * 0.5, "elefante", mira=1)
+    proboscideo(d, 830, 1450, 0.45 * pop(t, 0.5), t, "mamut", mira=-1, cria=True)
+    s = pop(t, 1.0, 0.4)
+    if s > 0.02:
+        cx, cy, r = 620, 960, 40 * s
+        d.ellipse([cx - r, cy - r, cx, cy + r * 0.2], fill=hx(P["rojo"]))
+        d.ellipse([cx, cy - r, cx + r, cy + r * 0.2], fill=hx(P["rojo"]))
+        d.polygon([(cx - r, cy - r * 0.2), (cx + r, cy - r * 0.2), (cx, cy + r * 1.2)], fill=hx(P["rojo"]))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.5), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: flamencos
+def flamenco(d, cx, base, s, t, color="#ff7fa8", cria=False, pata_arriba=False):
+    if s <= 0.02:
+        return
+    lw = max(2, int(4 * s))
+    patas = "#e06a8a" if not cria else "#7a7a7a"
+    if cria:  # pollito gris redondo
+        d.line([(cx - 15 * s, base), (cx - 15 * s, base - 90 * s)], fill=hx(patas), width=max(2, int(8 * s)))
+        d.line([(cx + 15 * s, base), (cx + 15 * s, base - 90 * s)], fill=hx(patas), width=max(2, int(8 * s)))
+        d.ellipse([cx - 80 * s, base - 200 * s, cx + 80 * s, base - 80 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + 30 * s, base - 260 * s, cx + 110 * s, base - 180 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+        d.polygon([(cx + 105 * s, base - 225 * s), (cx + 150 * s, base - 215 * s), (cx + 105 * s, base - 205 * s)], fill=hx("#333333"))
+        d.ellipse([cx + 72 * s, base - 236 * s, cx + 86 * s, base - 222 * s], fill=hx("#111111"))
+        return
+    d.line([(cx, base), (cx, base - 330 * s)], fill=hx(patas), width=max(2, int(10 * s)))
+    if pata_arriba:
+        d.line([(cx + 5 * s, base - 330 * s), (cx + 60 * s, base - 250 * s), (cx + 5 * s, base - 200 * s)], fill=hx(patas), width=max(2, int(10 * s)))
+    else:
+        d.line([(cx + 25 * s, base), (cx + 25 * s, base - 330 * s)], fill=hx(patas), width=max(2, int(10 * s)))
+    d.ellipse([cx - 140 * s, base - 470 * s, cx + 120 * s, base - 320 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    d.polygon([(cx - 140 * s, base - 410 * s), (cx - 200 * s, base - 380 * s), (cx - 120 * s, base - 350 * s)], fill=hx(color), outline=hx("#111111"))
+    cuello = [(cx + 90 * s, base - 430 * s), (cx + 150 * s, base - 560 * s), (cx + 80 * s, base - 680 * s), (cx + 120 * s, base - 760 * s)]
+    d.line(cuello, fill=hx(color), width=max(3, int(26 * s)), joint="curve")
+    hxp = (cx + 140 * s, base - 770 * s)
+    d.ellipse([hxp[0] - 40 * s, hxp[1] - 32 * s, hxp[0] + 40 * s, hxp[1] + 32 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    d.polygon([(hxp[0] + 30 * s, hxp[1] - 15 * s), (hxp[0] + 110 * s, hxp[1] + 20 * s), (hxp[0] + 90 * s, hxp[1] + 60 * s), (hxp[0] + 30 * s, hxp[1] + 20 * s)],
+              fill=hx("#f2efe6"), outline=hx("#111111"))
+    d.polygon([(hxp[0] + 80 * s, hxp[1] + 20 * s), (hxp[0] + 110 * s, hxp[1] + 20 * s), (hxp[0] + 90 * s, hxp[1] + 60 * s)], fill=hx("#111111"))
+    d.ellipse([hxp[0] + 5 * s, hxp[1] - 12 * s, hxp[0] + 19 * s, hxp[1] + 2 * s], fill=hx("#111111"))
+
+
+def laguna(d, y, t):
+    d.rectangle([0, y, W, H], fill=hx("#3d7a8a"))
+    for i in range(6):
+        x = (i * 200 + t * 40) % (W + 100) - 50
+        d.arc([x - 60, y + 40 + i * 30, x + 60, y + 70 + i * 30], 200, 340, fill=hx("#ffffff", 120), width=4)
+
+
+def esc_flamencos(d, t, dur, P, a):
+    y = a.get("suelo", 1450)
+    laguna(d, y, t)
+    k = clamp((t - a.get("cambia", 99)) / 1.5)
+    if a.get("adulto", True):
+        c = a.get("color", lerp_color("#cfcfcf", "#ff7fa8", k) if a.get("cambia") is not None else "#ff7fa8")
+        flamenco(d, a.get("x", 380), y + 40, a.get("s", 0.75) * pop(t, 0.05), t, color=c, pata_arriba=a.get("pata", True))
+    if a.get("cria"):
+        flamenco(d, 800, y + 30, 1.0 * pop(t, 0.3), t, color="#b5b5b5", cria=True)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.5), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_dieta(d, t, dur, P, a):
+    laguna(d, 1450, t)
+    rnd = random.Random(6)
+    for i in range(18):  # algas y artemias flotando
+        x, y = rnd.uniform(80, W - 80), rnd.uniform(1500, 1850) + math.sin(t * 2 + i) * 8
+        if i % 2:
+            d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=hx("#ff6a3d"))
+        else:
+            krill(d, x, y, 0.18, t + i, color="#ff5a5a")
+    flamenco(d, 420, 1480, 0.8, t, color=a.get("color", "#ff7fa8"))
+    if a.get("zanahoria"):
+        s = pop(t, 0.8)
+        if s > 0.02:
+            x, y = 900, 1180
+            d.polygon([(x - 50 * s, y - 120 * s), (x + 50 * s, y - 120 * s), (x, y + 180 * s)], fill=hx("#ff8a2a"), outline=hx("#111111"))
+            for dx in (-25, 0, 25):
+                d.line([(x + dx * s, y - 120 * s), (x + dx * 2 * s, y - 200 * s)], fill=hx("#3fa34d"), width=max(2, int(10 * s)))
+    for i, txt in enumerate(a.get("items", [])):
+        s = pop(t, 0.4 + i * 0.4)
+        if s > 0.02:
+            etiqueta(d, W / 2 + 180, 700 + i * 110, txt, s, fondo_c=P["dato"], tam=42)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_palido(d, t, dur, P, a):
+    laguna(d, 1450, t)
+    k = clamp((t - 0.4) / max(1.5, dur * 0.7))
+    flamenco(d, 300, 1480, 0.75, t, color="#ff7fa8")
+    flamenco(d, 760, 1480, 0.75, t, color=lerp_color("#ff7fa8", "#e8e2e4", k), pata_arriba=False)
+    if a.get("izq", "COME PIGMENTOS"):
+        texto_centrado(d, 300, 1560, a.get("izq", "COME PIGMENTOS"), 36, "#ffffff", borde=4, color_borde="#111111", ancho_max=420)
+    if a.get("der", "COME POCOS"):
+        texto_centrado(d, 760, 1560, a.get("der", "COME POCOS"), 36, "#ffffff", borde=4, color_borde="#111111", ancho_max=420)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: Proyecto A119
+def luna(d, cx, cy, r):
+    if r <= 2:
+        return
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#d8d8d0"), outline=hx("#111111"), width=5)
+    for dx, dy, rr in ((-0.35, -0.25, 0.18), (0.3, 0.2, 0.14), (0.1, -0.45, 0.1), (-0.2, 0.4, 0.12)):
+        d.ellipse([cx + dx * r - rr * r, cy + dy * r - rr * r, cx + dx * r + rr * r, cy + dy * r + rr * r], fill=hx("#b5b5ad"))
+
+
+def estrellas(d, n=80, seed=4):
+    rnd = random.Random(seed)
+    for i in range(n):
+        x, y = rnd.random() * W, rnd.random() * H
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=hx("#ffffff", 140))
+
+
+def esc_luna_bomba(d, t, dur, P, a):
+    estrellas(d)
+    lx, ly, lr = W / 2 + 120, 800, 230
+    luna(d, lx, ly, lr * pop(t, 0.05, 0.5))
+    tb = a.get("boom", 1.4)
+    if t < tb:  # cohete en camino
+        k = ease_out(t / tb)
+        x, y = lerp(-50, lx - 200, k), lerp(1700, ly + 150, k)
+        ang = math.atan2((ly + 150) - 1700, (lx - 200) + 50)
+        dx, dy = math.cos(ang), math.sin(ang)
+        d.line([(x - dx * 90, y - dy * 90), (x, y)], fill=hx("#f2efe6"), width=26)
+        d.polygon([(x + dx * 40, y + dy * 40), (x - dy * 16, y + dx * 16), (x + dy * 16, y - dx * 16)], fill=hx(P["rojo"]))
+        d.line([(x - dx * 90, y - dy * 90), (x - dx * 150, y - dy * 150)], fill=hx("#ffcc00"), width=18)
+    elif a.get("boom_on", True):
+        k = clamp((t - tb) / 1.2)
+        bx, by = lx - 150, ly + 90
+        for i, (rr, c) in enumerate(((260, "#ffcc00"), (170, "#ff7a2a"), (90, "#ffffff"))):
+            r = rr * ease_out(k) * (1 - 0.2 * i)
+            d.ellipse([bx - r, by - r, bx + r, by + r], fill=hx(c, int(230 * (1 - k * 0.35))))
+    if a.get("tierra", True):  # la Tierra abajo con gente mirando
+        d.chord([-200, 1500, W + 200, 2300], 180, 360, fill=hx("#2b6fff"), outline=hx("#111111"), width=5)
+        d.chord([100, 1520, 600, 1800], 180, 360, fill=hx("#3fa34d"))
+        for i, x in enumerate((360, 540, 720)):
+            figura(d, x, 1590, 0.45, brazos=1.0, abrazo=0.9 if t > tb else 0.0, color=["#3f6bff", "#e05a2b", "#9b59b6"][i])
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 520), a["etiqueta"], pop(t, 0.3), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_sputnik(d, t, dur, P, a):
+    estrellas(d)
+    cx, cy = W / 2, 1100
+    r = 230
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#2b6fff"), outline=hx("#111111"), width=5)
+    d.chord([cx - r, cy - r, cx + r, cy + r], 110, 230, fill=hx("#3fa34d"))
+    d.ellipse([cx - 380, cy - 150, cx + 380, cy + 150], outline=hx("#ffffff", 90), width=3)
+    ang = t * 1.4
+    sx, sy = cx + math.cos(ang) * 380, cy + math.sin(ang) * 150
+    d.ellipse([sx - 28, sy - 28, sx + 28, sy + 28], fill=hx("#d0d0d0"), outline=hx("#111111"), width=3)
+    for k in (-1, 1):
+        d.line([(sx, sy), (sx - 90, sy + k * 40)], fill=hx("#d0d0d0"), width=4)
+    if (t * 2) % 1 < 0.5:
+        texto_centrado(d, sx + 70, sy - 70, "bip", 40, P["dato"], borde=4, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 640, a["grande"], 180 * max(pop(t, 0.1), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1480), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_secreto(d, t, dur, P, a):
+    s = pop(t, 0.05, 0.5)
+    cx, cy = W / 2, a.get("y", 1100)
+    if s > 0.02:
+        w, h = 620 * s, 440 * s
+        d.rounded_rectangle([cx - w / 2, cy - h / 2 - 50 * s, cx - w / 2 + 220 * s, cy - h / 2 + 10 * s], 14, fill=hx("#d9b36a"), outline=hx("#111111"), width=4)
+        d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], 18, fill=hx("#e8c57e"), outline=hx("#111111"), width=5)
+        texto_centrado(d, cx, cy - 40 * s, a.get("texto", "PROYECTO A119"), 66 * s, "#111111")
+        texto_centrado(d, cx, cy + 70 * s, a.get("sub_texto", "1958"), 54 * s, "#5a3a10")
+    k = pop(t, 0.7, 0.3)
+    if k > 0.02 and a.get("sello", True):
+        sx, sy = cx + 40, cy + 150
+        mw = (len(a.get("sello_txt", "SECRETO")) * 24 + 30) * k
+        d.rounded_rectangle([sx - mw, sy - 55 * k, sx + mw, sy + 55 * k], 10, outline=hx(P["rojo"]), width=8)
+        texto_centrado(d, sx, sy, a.get("sello_txt", "SECRETO"), 70 * k, P["rojo"])
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_alunizaje(d, t, dur, P, a):
+    estrellas(d)
+    d.chord([-300, 1350, W + 300, 2400], 180, 360, fill=hx("#cfcfc7"), outline=hx("#111111"), width=5)
+    for x, y, r in ((200, 1480, 40), (760, 1530, 60), (500, 1700, 50)):
+        d.ellipse([x - r, y - r * 0.4, x + r, y + r * 0.4], fill=hx("#b0b0a8"))
+    ax, ay = W / 2, 1450 + math.sin(t * 2) * 6
+    d.rounded_rectangle([ax - 70, ay - 230, ax + 70, ay - 40], 30, fill=hx("#f2f2f2"), outline=hx("#111111"), width=5)
+    d.ellipse([ax - 70, ay - 360, ax + 70, ay - 220], fill=hx("#f2f2f2"), outline=hx("#111111"), width=5)
+    d.ellipse([ax - 45, ay - 330, ax + 45, ay - 250], fill=hx("#ffcc66"))
+    for sg in (-1, 1):
+        d.rounded_rectangle([ax + sg * 20 - 25, ay - 50, ax + sg * 20 + 25, ay + 40], 12, fill=hx("#f2f2f2"), outline=hx("#111111"), width=4)
+    d.line([(ax + 150, ay + 40), (ax + 150, ay - 400)], fill=hx("#999999"), width=8)
+    d.rectangle([ax + 150, ay - 400, ax + 340, ay - 290], fill=hx("#ffffff"), outline=hx("#111111"), width=3)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 640, a["grande"], 180 * max(pop(t, 0.1), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 880), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

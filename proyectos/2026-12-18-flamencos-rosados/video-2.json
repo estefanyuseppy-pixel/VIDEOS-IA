@@ -1,0 +1,140 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El flamenco que se destiñe (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué los flamencos son rosados). Guion, voz, gráficos y música originales. Fuentes: National Geographic, Smithsonian's National Zoo, San Diego Zoo Wildlife Alliance, Audubon (carotenoides, color de las crías, dieta en cautiverio).",
+ "paleta": {
+  "fondo": [
+   "#0f3a44",
+   "#03141a"
+  ],
+  "fondo2": [
+   "#124550",
+   "#041820"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a7d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "blanco?": "dato",
+  "grises.": "dato",
+  "destiñe.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Y si te digo que un flamenco puede ser blanco?",
+  "Su rosado no viene de nacimiento: los pollitos son grises.",
+  "Tardan unos dos o tres años en ponerse rosados.",
+  "El color sale de su comida: algas y camaroncitos con pigmentos.",
+  "Mientras más pigmentos come, más rosado se pone.",
+  "Y si deja de comerlos, poco a poco se destiñe.",
+  "Por eso en los zoológicos les agregan pigmentos a la comida.",
+  "¿Sabías esto? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "palido",
+   "izq": "",
+   "der": "",
+   "etiqueta": "¿UN FLAMENCO BLANCO?",
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "flamencos",
+   "adulto": false,
+   "cria": true,
+   "etiqueta": "NACEN GRISES",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "flamencos",
+   "cambia": 0.2,
+   "etiqueta": "2-3 AÑOS",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "dieta",
+   "items": [
+    "ALGAS",
+    "CAMARONCITOS"
+   ],
+   "etiqueta": "SU COMIDA",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "flamencos",
+   "etiqueta": "MÁS PIGMENTO = MÁS ROSADO",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "palido",
+   "izq": "",
+   "der": "",
+   "etiqueta": "SE DESTIÑE",
+   "y_etiqueta": 620
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "dieta",
+   "items": [
+    "+ PIGMENTOS"
+   ],
+   "etiqueta": "ZOOLÓGICOS",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "flamenco"
+  }
+ ],
+ "descripcion_tiktok": "Un flamenco puede volverse blanco 🦩 Todo depende de su comida.",
+ "hashtags": "#flamencos #animales #datoscuriosos #naturaleza #ciencia",
+ "portada": {
+  "linea1": "UN FLAMENCO",
+  "linea2": "¿BLANCO?",
+  "escena": "palido",
+  "args": {
+   "izq": "",
+   "der": ""
+  },
+  "etiqueta": "SÍ, PUEDE PASAR"
+ }
+}

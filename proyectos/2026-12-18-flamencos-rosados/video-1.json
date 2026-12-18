@@ -1,0 +1,159 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Por qué los flamencos son rosados? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué los flamencos son rosados). Guion, voz, gráficos y música originales. Fuentes: National Geographic, Smithsonian's National Zoo, San Diego Zoo Wildlife Alliance, Audubon (carotenoides, color de las crías, dieta en cautiverio).",
+ "gancho": "NO NACEN ROSADOS",
+ "paleta": {
+  "fondo": [
+   "#0f3a44",
+   "#03141a"
+  ],
+  "fondo2": [
+   "#124550",
+   "#041820"
+  ],
+  "dato": "#ffd1e0",
+  "rojo": "#ff4a7d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "grises.": "rojo",
+  "carotenoides.": "dato",
+  "zanahoria.": "dato",
+  "pálido,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Los flamencos no nacen rosados. Nacen grises.",
+  "Los pollitos salen del huevo con plumas grises o blanquecinas.",
+  "Y tardan unos dos o tres años en ponerse completamente rosados.",
+  "¿De dónde sale ese color? De lo que comen.",
+  "Algas y camaroncitos llenos de unos pigmentos llamados carotenoides.",
+  "Son pigmentos de la misma familia que le da el color naranja a la zanahoria.",
+  "Su cuerpo los procesa y los guarda en las plumas y en la piel.",
+  "Si un flamenco come pocos de esos pigmentos, con el tiempo se pone pálido, casi blanco.",
+  "Por eso en los zoológicos les agregan pigmentos a la comida, para que no pierdan su color.",
+  "Literalmente, son lo que comen. ¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "flamencos",
+   "cria": true,
+   "etiqueta": "NACEN GRISES",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "flamencos",
+   "adulto": false,
+   "cria": true,
+   "etiqueta": "POLLITO",
+   "sub": "plumas grises",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "flamencos",
+   "cambia": 0.3,
+   "etiqueta": "2-3 AÑOS",
+   "sub": "para ponerse rosado",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "dieta",
+   "etiqueta": "¿DE DÓNDE SALE?",
+   "y_etiqueta": 720
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "dieta",
+   "items": [
+    "ALGAS",
+    "CAMARONCITOS"
+   ],
+   "etiqueta": "CAROTENOIDES",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "dieta",
+   "zanahoria": true,
+   "etiqueta": "COMO LA ZANAHORIA",
+   "y_etiqueta": 720
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "flamencos",
+   "etiqueta": "PLUMAS Y PIEL",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "palido",
+   "etiqueta": "SIN PIGMENTOS: PÁLIDO",
+   "y_etiqueta": 720
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "dieta",
+   "items": [
+    "+ PIGMENTOS"
+   ],
+   "etiqueta": "EN LOS ZOOLÓGICOS",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "flamenco"
+  }
+ ],
+ "descripcion_tiktok": "Los flamencos nacen GRISES 🦩 Su color rosado depende de lo que comen.",
+ "hashtags": "#flamencos #animales #naturaleza #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "LOS FLAMENCOS",
+  "linea2": "NACEN GRISES",
+  "escena": "flamencos",
+  "args": {
+   "cria": true
+  },
+  "etiqueta": "¿Y EL ROSADO?"
+ }
+}
