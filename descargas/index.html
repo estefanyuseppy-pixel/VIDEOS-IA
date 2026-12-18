@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis videos para descargar</title>
+<meta name="claude:search" content="Página privada para bajar al celular videos verticales animados, uno por uno. Cada video tiene una vista previa y un botón grande de Descargar. Lista de descargas por día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#f2f4f6);--card:light-dark(#f3f5f7,#1a2026);--acc:#ffd84a;--mut:light-dark(#5b6470,#a3acb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{padding:28px 16px 8px;max-width:1240px;margin:auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:22px;margin:28px 0 12px}
+p{margin:0;color:var(--mut);max-width:60ch}
+main{max-width:1240px;margin:auto;padding:0 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+article{background:var(--card);border-radius:14px;padding:10px;display:grid;gap:10px}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px}
+h3{margin:0;font-size:16px;line-height:1.3}
+button{font:700 17px Manrope,sans-serif;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#101418;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.6}
+.st{font-size:14px;color:var(--mut);min-height:1.4em}
+.ok{color:light-dark(#1d7a3a,#7ed98f)}
+#aviso{background:var(--acc);color:#101418;padding:12px 16px;border-radius:12px;margin-top:12px;display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Mis videos para descargar</h1>
+<p>Toca <b>Descargar</b> debajo de cada video. En el celular se abre una ventana para guardarlo: elige <b>Guardar video</b> o <b>Guardar en Archivos</b>.</p>
+<div id="aviso"></div>
+</header>
+<main id="lista"></main>
+<script>
+{
+const DIAS=[
+ {dia:"18 dic",videos:[
+  ["mamut-mastodonte-video-1.mp4","Mamut vs mastodonte · versión 1"],
+  ["mamut-mastodonte-video-2.mp4","Mamut vs mastodonte · versión 2"],
+  ["flamencos-rosados-video-1.mp4","Flamencos rosados · versión 1"],
+  ["flamencos-rosados-video-2.mp4","Flamencos rosados · versión 2"],
+  ["bomba-luna-video-1.mp4","Bomba en la Luna · versión 1"],
+  ["bomba-luna-video-2.mp4","Bomba en la Luna · versión 2"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");
+let dl=null;
+const aviso=m=>{const a=document.getElementById("aviso");a.textContent=m;a.style.display="block"};
+(window.claude?.use?.("downloads")??Promise.resolve(null)).then(x=>{dl=x;if(!dl)aviso("Desde aquí no se puede descargar. Abre esta página en la app de Claude o en claude.ai con tu cuenta.")});
+document.getElementById("lista").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const st=b.nextElementSibling;
+ if(!dl){st.textContent="Espera unos segundos y vuelve a tocar.";return}
+ b.disabled=true;st.className="st";st.textContent="Preparando…";
+ try{
+  const r=await fetch("videos/"+b.dataset.f);if(!r.ok)throw{message:"no se pudo leer el video"};
+  const blob=await r.blob();
+  st.textContent="Confirma en la ventana que se abre…";
+  await dl.save({filename:b.dataset.f,data:blob});
+  st.textContent="✔ Guardado";st.className="st ok";
+ }catch(err){
+  const c=err&&err.code;
+  st.textContent=c==="declined"?"Cancelado. Puedes tocar de nuevo.":c==="rate_limited"?"Espera un momento y toca de nuevo.":c==="host_unavailable"?"Esta app no deja guardar. Abre claude.ai en el navegador del celular.":"No se pudo: "+(err&&err.message||"error");
+ }finally{b.disabled=false}
+});
+}
+</script>
+</body>
+</html>
