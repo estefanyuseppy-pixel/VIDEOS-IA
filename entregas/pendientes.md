@@ -10,6 +10,9 @@ Por eso cada zip queda aquí como "pendiente" hasta que Giuseppe escriba que ya 
 Cuando confirme, pasar la línea a "Confirmados".
 
 ## Pendientes
+Nota 18 dic: en el celular de Giuseppe los zips NO se descargan (botón Descargar no aparece).
+Ahora se envían los videos SUELTOS (.mp4, display render), por tandas de un día/lote:
+él escribe "listo" y se manda la siguiente tanda. Orden: 18 dic (enviada 18 dic 13:54) → 17 → 15 → 14 lote1 → lote2 → lote3.
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14.zip · `empaquetar.py 2026-12-14 lote1 orcas-regalos caracol-zombi brazos-trasplante` (orcas, caracol zombi, brazos)
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote2.zip · `empaquetar.py 2026-12-14 lote2 continentes mar-dentro-tierra xolo-mictlan` (continentes, mar, xolo)
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado)
