@@ -39,27 +39,20 @@ button:disabled{opacity:.6}
 <script>
 {
 const DIAS=[
+ {dia:"19 dic (nuevos de hoy)",videos:[
+  ["aguacate-hueso-video-1.mp4","El hueso del aguacate · versión 1"],
+  ["aguacate-hueso-video-2.mp4","El hueso del aguacate · versión 2"],
+  ["delfines-duermen-video-1.mp4","Cómo duermen los delfines · versión 1"],
+  ["delfines-duermen-video-2.mp4","Cómo duermen los delfines · versión 2"],
+  ["pez-remo-video-1.mp4","El pez de los terremotos · versión 1"],
+  ["pez-remo-video-2.mp4","El pez de los terremotos · versión 2"]]},
  {dia:"15 dic",videos:[
   ["trex-escapar-video-1.mp4","¿Puedes escapar de un T. rex? · versión 1"],
   ["trex-escapar-video-2.mp4","¿Puedes escapar de un T. rex? · versión 2"],
   ["titan-vivir-video-1.mp4","Vivir en Titán · versión 1"],
   ["titan-vivir-video-2.mp4","Vivir en Titán · versión 2"],
   ["hacerse-muerto-video-1.mp4","Animales que se hacen los muertos · versión 1"],
-  ["hacerse-muerto-video-2.mp4","Animales que se hacen los muertos · versión 2"]]},
- {dia:"17 dic",videos:[
-  ["orca-humanos-video-1.mp4","Orca y humanos · versión 1"],
-  ["orca-humanos-video-2.mp4","Orca y humanos · versión 2"],
-  ["kril-video-1.mp4","Kril · versión 1"],
-  ["kril-video-2.mp4","Kril · versión 2"],
-  ["cicada-3301-video-1.mp4","Cicada 3301 · versión 1"],
-  ["cicada-3301-video-2.mp4","Cicada 3301 · versión 2"]]},
- {dia:"18 dic",videos:[
-  ["mamut-mastodonte-video-1.mp4","Mamut vs mastodonte · versión 1"],
-  ["mamut-mastodonte-video-2.mp4","Mamut vs mastodonte · versión 2"],
-  ["flamencos-rosados-video-1.mp4","Flamencos rosados · versión 1"],
-  ["flamencos-rosados-video-2.mp4","Flamencos rosados · versión 2"],
-  ["bomba-luna-video-1.mp4","Bomba en la Luna · versión 1"],
-  ["bomba-luna-video-2.mp4","Bomba en la Luna · versión 2"]]}
+  ["hacerse-muerto-video-2.mp4","Animales que se hacen los muertos · versión 2"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");

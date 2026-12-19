@@ -1,0 +1,130 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El delfín dormido y despierto (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (cómo duermen los delfines). Guion, voz, gráficos y música originales. Fuentes: Mukhametov y Lyamin (sueño unihemisférico en delfines), revisión 2021 en PMC, Scientific American, CNRS News.",
+ "paleta": {
+  "fondo": [
+   "#0c2e52",
+   "#020a16"
+  ],
+  "fondo2": [
+   "#103a66",
+   "#030c1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "dormido": "dato",
+  "mitad": "dato",
+  "tiburones.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Este delfín está dormido y despierto al mismo tiempo.",
+  "Duerme con la mitad del cerebro.",
+  "La otra mitad lo mantiene alerta, y suele dejar un ojo abierto.",
+  "Así puede subir a respirar y vigilar a los tiburones.",
+  "Y mientras tanto sigue nadando despacito, junto a su grupo.",
+  "Luego cambia de lado, y descansa la otra mitad.",
+  "Cada mitad duerme unas cuatro horas al día. Y algunas aves también lo hacen.",
+  "¿Tú podrías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "delfin_duerme",
+   "y_cerebro": 700,
+   "etiqueta": "¿DORMIDO?",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "delfin_duerme",
+   "y_cerebro": 700,
+   "etiqueta": "MEDIO CEREBRO",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "ojo_abierto",
+   "etiqueta": "UN OJO ABIERTO",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "grupo_delfines",
+   "tiburon": true,
+   "etiqueta": "ALERTA",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "grupo_delfines",
+   "etiqueta": "SIGUE NADANDO",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "delfin_duerme",
+   "alterna": true,
+   "y_cerebro": 700,
+   "etiqueta": "CAMBIA DE LADO",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "delfin_duerme",
+   "izq": false,
+   "y_cerebro": 700,
+   "etiqueta": "~4 HORAS CADA MITAD",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿PODRÍAS?",
+   "personaje": "delfin_gris"
+  }
+ ],
+ "descripcion_tiktok": "Un delfín puede estar dormido y despierto a la vez 🐬",
+ "hashtags": "#delfines #animales #datoscuriosos #oceano #ciencia",
+ "portada": {
+  "linea1": "DORMIDO Y",
+  "linea2": "DESPIERTO",
+  "escena": "delfin_duerme",
+  "args": {},
+  "etiqueta": "AL MISMO TIEMPO"
+ }
+}

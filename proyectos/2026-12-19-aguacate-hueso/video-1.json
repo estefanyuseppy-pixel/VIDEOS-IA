@@ -1,0 +1,162 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Por qué el aguacate tiene un hueso tan grande? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el aguacate tiene un hueso tan grande). Guion, voz, gráficos y música originales. Fuentes: Janzen y Martin, Science 1982 (anacronismos neotropicales); Connie Barlow, The Ghosts of Evolution (2000); Smithsonian Magazine y National Geographic.",
+ "gancho": "¿POR QUÉ TAN GRANDE?",
+ "paleta": {
+  "fondo": [
+   "#12301c",
+   "#040d07"
+  ],
+  "fondo2": [
+   "#173a22",
+   "#050f08"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "aguacate": "dato",
+  "gigantes": "dato",
+  "extinguió.": "rojo",
+  "humanos,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El aguacate tiene un hueso enorme. Y la explicación tiene que ver con animales gigantes que ya no existen.",
+  "Hace miles de años, en América vivían perezosos gigantes, algunos del tamaño de un elefante.",
+  "Y también gonfoterios, parientes lejanos de los elefantes.",
+  "Según una hipótesis de los científicos Daniel Janzen y Paul Martin, estos animales se comían el aguacate entero, con hueso y todo.",
+  "El hueso pasaba por su cuerpo y salía lejos del árbol, listo para crecer.",
+  "Así que una semilla tan grande no era un problema: le daba mucha reserva a la nueva plantita.",
+  "Pero hace unos trece mil años, la mayoría de esos gigantes se extinguió.",
+  "Sin ellos, los aguacates caían bajo su propio árbol, y casi nadie los llevaba lejos.",
+  "¿Cómo sobrevivió? No se sabe con certeza. Tal vez ayudaron algunos roedores, y sobre todo los humanos, que empezaron a cultivarlo.",
+  "Así que cada aguacate que comes es un recuerdo de la Edad de Hielo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "aguacate",
+   "etiqueta": "HUESO ENORME",
+   "y_etiqueta": 1600
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "megafauna",
+   "etiqueta": "PEREZOSO GIGANTE",
+   "sub": "del tamaño de un elefante",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "megafauna",
+   "perezoso": false,
+   "gonfoterio": true,
+   "etiqueta": "GONFOTERIO",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "megafauna",
+   "etiqueta": "SE LO COMÍAN ENTERO",
+   "sub": "hipótesis de Janzen y Martin",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "dispersar",
+   "brote": true,
+   "etiqueta": "LA SEMILLA VIAJABA",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "aguacate",
+   "grande": "RESERVA",
+   "y_grande": 640,
+   "etiqueta": "ENERGÍA PARA CRECER",
+   "y_etiqueta": 1600
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "extincion",
+   "grande": "13.000 AÑOS",
+   "y_grande": 640,
+   "etiqueta": "SE EXTINGUIERON",
+   "y_etiqueta": 820
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "extincion",
+   "etiqueta": "NADIE LOS LLEVABA LEJOS",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cultivo",
+   "etiqueta": "LOS HUMANOS",
+   "sub": "lo empezaron a cultivar",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "aguacate",
+   "etiqueta": "UN RECUERDO DE LA EDAD DE HIELO",
+   "y_etiqueta": 1600
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "aguacate"
+  }
+ ],
+ "descripcion_tiktok": "El hueso del aguacate es enorme por animales gigantes que ya no existen 🥑🦥",
+ "hashtags": "#aguacate #ciencia #naturaleza #prehistoria #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "¿POR QUÉ ESTE",
+  "linea2": "HUESO ENORME?",
+  "escena": "aguacate",
+  "args": {},
+  "etiqueta": "CULPA DE LOS GIGANTES"
+ }
+}

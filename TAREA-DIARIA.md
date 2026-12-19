@@ -33,7 +33,12 @@ Objetivo: cuando Giuseppe despierte, tener en el chat un ZIP con 3 temas nuevos 
    textos encimados, dibujos cortados y subtítulos tapados. Volver a exportar lo que haga falta.
 9. **Empaquetar**: `python3 scripts/empaquetar.py FECHA lote1 <tema1> <tema2> <tema3>` →
    `entregas/FECHA/videos-FECHA-lote1.zip` (solo los temas de hoy).
-10. **Entregar**: enviar el zip con SendUserFile (status proactive, display attach). Escribir un
+10. **Entregar (desde 18 dic)**: en el celular de Giuseppe los zips y los .mp4 sueltos NO se descargan.
+   Se entrega en la página privada "Mis videos para descargar" (https://claude.ai/artifact/9ux8MZw3MpSZykRS8nqR5r,
+   slug 482dc227-ccc0-474b-baa9-ea56cde9d269): copiar los .mp4 a descargas/videos/, añadir el día arriba en
+   DIAS de descargas/index.html y subirlos con publish_files (partes < 64 MB; la página guarda máx. 256 MB:
+   quitar con remove los días ya confirmados en pendientes.md). El zip se arma igual, como respaldo.
+   Antes (referencia): enviar el zip con SendUserFile (status proactive, display attach). Escribir un
     resumen corto en español simple: los 6 videos (tema y formato) y cualquier problema.
     Anotar el zip en `entregas/pendientes.md` y pedirle que responda "descargado" cuando lo baje.
 11. **Guardar**: commit y push al repo (los .mp4/.zip no se suben, están en .gitignore).

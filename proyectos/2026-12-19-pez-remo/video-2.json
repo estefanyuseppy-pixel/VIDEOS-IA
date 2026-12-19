@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Pez remo: la leyenda de los terremotos (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (pez remo y terremotos en Japón). Guion, voz, gráficos y música originales. Fuentes: Orihara y otros, Bulletin of the Seismological Society of America (2019), nota de prensa de la SSA, Japan Times y South China Morning Post. La leyenda se cuenta como leyenda.",
+ "paleta": {
+  "fondo": [
+   "#071a33",
+   "#01050d"
+  ],
+  "fondo2": [
+   "#0a2242",
+   "#020712"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "terremoto.": "dato",
+  "leyenda": "dato",
+  "superstición.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Si ves este pez en la playa, en Japón te dirían que viene un terremoto.",
+  "Es el pez remo, y vive en lo profundo del mar.",
+  "Puede medir unos ocho metros, y casi nunca sube a la superficie.",
+  "Cuenta la leyenda que es un mensajero del dios del mar.",
+  "Pero un estudio de 2019 revisó casi cien años de datos.",
+  "De cientos de avistamientos, solo uno coincidió con un sismo.",
+  "Conclusión: es pura superstición.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "playa_remo",
+   "gente": false,
+   "etiqueta": "¿VIENE UN TERREMOTO?",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "profundidad",
+   "etiqueta": "PEZ REMO",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "pez_remo",
+   "regla": "UNOS 8 M",
+   "y": 1000,
+   "etiqueta": "CASI NUNCA SE VE",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "leyenda_mar",
+   "etiqueta": "CUENTA LA LEYENDA",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "DATOS",
+     "~100 AÑOS"
+    ]
+   ],
+   "etiqueta": "ESTUDIO 2019",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "AVISTAMIENTOS",
+     "336"
+    ],
+    [
+     "COINCIDENCIAS",
+     "1"
+    ]
+   ],
+   "etiqueta": "RESULTADO",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "pez_remo",
+   "y": 1000,
+   "etiqueta": "SUPERSTICIÓN",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "pez_remo"
+  }
+ ],
+ "descripcion_tiktok": "¿Un pez que avisa terremotos? 🐟 La ciencia lo revisó.",
+ "hashtags": "#pezremo #japon #leyendas #datoscuriosos #oceano",
+ "portada": {
+  "linea1": "EL PEZ DE",
+  "linea2": "LOS TERREMOTOS",
+  "escena": "pez_remo",
+  "args": {},
+  "etiqueta": "¿MITO O VERDAD?"
+ }
+}

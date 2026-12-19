@@ -1,0 +1,157 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Cómo duermen los delfines sin ahogarse? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (cómo duermen los delfines). Guion, voz, gráficos y música originales. Fuentes: Mukhametov y Lyamin (sueño unihemisférico en delfines), revisión 2021 en PMC, Scientific American, CNRS News.",
+ "gancho": "¿CÓMO DUERMEN?",
+ "paleta": {
+  "fondo": [
+   "#0c2e52",
+   "#020a16"
+  ],
+  "fondo2": [
+   "#103a66",
+   "#030c1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "delfines": "dato",
+  "mitad": "dato",
+  "abierto,": "dato",
+  "tiburones.": "rojo"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Los delfines duermen, pero nunca se apagan por completo.",
+  "Viven en el agua, pero respiran aire, igual que nosotros.",
+  "Si se durmieran del todo, podrían tener problemas para subir a respirar o para escapar.",
+  "Por eso hacen algo increíble: duermen con la mitad del cerebro.",
+  "Una mitad descansa, mientras la otra sigue despierta.",
+  "Y el ojo conectado a la mitad despierta suele quedarse abierto, vigilando.",
+  "Así pueden subir a respirar, seguir a su grupo y estar atentos a los tiburones.",
+  "Después cambian de lado: la mitad que dormía se despierta, y la otra descansa.",
+  "Cada mitad llega a dormir unas cuatro horas al día.",
+  "Los científicos lo llaman sueño unihemisférico. Y algunas aves también lo hacen.",
+  "¿Te gustaría dormir así? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "delfin_duerme",
+   "cerebro": false,
+   "etiqueta": "NUNCA SE APAGAN",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "respirar",
+   "etiqueta": "RESPIRAN AIRE",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "respirar",
+   "etiqueta": "NO PUEDEN APAGARSE",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "delfin_duerme",
+   "etiqueta": "MEDIO CEREBRO",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "delfin_duerme",
+   "y_etiqueta": 1700,
+   "etiqueta": "UNA MITAD DESCANSA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ojo_abierto",
+   "etiqueta": "UN OJO ABIERTO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "grupo_delfines",
+   "tiburon": true,
+   "etiqueta": "ALERTA",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "delfin_duerme",
+   "alterna": true,
+   "etiqueta": "CAMBIAN DE LADO",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "delfin_duerme",
+   "izq": false,
+   "etiqueta": "~4 HORAS POR MITAD",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "delfin_duerme",
+   "cerebro": true,
+   "burbujas": true,
+   "etiqueta": "SUEÑO UNIHEMISFÉRICO",
+   "y_etiqueta": 1700
+  },
+  {
+   "frases": [
+    10
+   ],
+   "tipo": "cta",
+   "texto": "¿TE GUSTARÍA?",
+   "personaje": "delfin_gris"
+  }
+ ],
+ "descripcion_tiktok": "Los delfines duermen con MEDIO cerebro 🐬 y un ojo abierto.",
+ "hashtags": "#delfines #animales #oceano #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "DUERMEN CON",
+  "linea2": "MEDIO CEREBRO",
+  "escena": "delfin_duerme",
+  "args": {},
+  "etiqueta": "Y UN OJO ABIERTO"
+ }
+}

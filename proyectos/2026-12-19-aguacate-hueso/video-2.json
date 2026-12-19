@@ -1,0 +1,118 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El aguacate que debió extinguirse (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué el aguacate tiene un hueso tan grande). Guion, voz, gráficos y música originales. Fuentes: Janzen y Martin, Science 1982 (anacronismos neotropicales); Connie Barlow, The Ghosts of Evolution (2000); Smithsonian Magazine y National Geographic.",
+ "paleta": {
+  "fondo": [
+   "#12301c",
+   "#040d07"
+  ],
+  "fondo2": [
+   "#173a22",
+   "#050f08"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "extinguido.": "dato",
+  "gigantes.": "dato",
+  "nosotros:": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "El aguacate debería haberse extinguido. ¿Sabes por qué?",
+  "Su hueso enorme era para animales gigantes.",
+  "Perezosos del tamaño de un elefante se lo tragaban entero, y dejaban la semilla lejos.",
+  "Hace unos trece mil años, esos gigantes desaparecieron.",
+  "Y el aguacate se quedó casi sin nadie que lo llevara.",
+  "Lo salvamos nosotros: los humanos empezamos a cultivarlo.",
+  "¿Te lo esperabas? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "aguacate",
+   "etiqueta": "¿EXTINGUIDO?",
+   "y_etiqueta": 560,
+   "y": 1050
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "megafauna",
+   "etiqueta": "PARA GIGANTES",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "dispersar",
+   "brote": true,
+   "etiqueta": "ENTERO",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "extincion",
+   "grande": "13.000 AÑOS",
+   "y_grande": 600,
+   "etiqueta": "DESAPARECIERON",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "extincion",
+   "etiqueta": "SIN QUIÉN LO LLEVE",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cultivo",
+   "etiqueta": "LOS HUMANOS",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "aguacate"
+  }
+ ],
+ "descripcion_tiktok": "El aguacate debió extinguirse 🥑 ¿Sabes quién lo salvó?",
+ "hashtags": "#aguacate #ciencia #datoscuriosos #naturaleza #comida",
+ "portada": {
+  "linea1": "EL AGUACATE",
+  "linea2": "DEBIÓ EXTINGUIRSE",
+  "escena": "aguacate",
+  "args": {},
+  "etiqueta": "¿QUIÉN LO SALVÓ?"
+ }
+}

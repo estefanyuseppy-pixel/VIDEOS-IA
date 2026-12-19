@@ -393,6 +393,12 @@ def esc_cta(d, t, dur, P, a):
         krill(d, W / 2 + 120, 1450, 1.4 * pop(t, 0.4), t, mira=-1)
     elif a.get("personaje") == "cigarra":
         cigarra(d, W / 2 + 200, 1380, 0.9 * pop(t, 0.4))
+    elif a.get("personaje") == "aguacate":
+        aguacate(d, W / 2 + 160, 1600, 0.8 * pop(t, 0.4), t)
+    elif a.get("personaje") == "delfin_gris":
+        delfin(d, W / 2 + 120, 1620, 0.7 * pop(t, 0.4), t, mira=-1, color="#8fa6bd")
+    elif a.get("personaje") == "pez_remo":
+        pez_remo(d, 200, 1450, 760 * pop(t, 0.4), t, 0.6)
     elif a.get("personaje") == "mamut":
         proboscideo(d, W / 2 + 120, 1650, 0.7 * pop(t, 0.4), t, "mamut", mira=-1)
     elif a.get("personaje") == "flamenco":
@@ -2947,6 +2953,318 @@ def esc_alunizaje(d, t, dur, P, a):
         texto_centrado(d, W / 2, 640, a["grande"], 180 * max(pop(t, 0.1), 0.01), P["dato"], borde=12, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 880), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: aguacate y megafauna
+def aguacate(d, cx, cy, s, t=0, abierto=True, hueso=True):
+    if s <= 0.02:
+        return
+    w, h = 170 * s, 230 * s
+    d.ellipse([cx - w, cy - h * 0.55, cx + w, cy + h], fill=hx("#2f5a1f"), outline=hx("#111111"), width=max(2, int(5 * s)))
+    d.ellipse([cx - w * 0.75, cy - h * 0.95, cx + w * 0.75, cy + h * 0.2], fill=hx("#2f5a1f"))
+    if abierto:
+        d.ellipse([cx - w * 0.85, cy - h * 0.4, cx + w * 0.85, cy + h * 0.88], fill=hx("#d6e88a"))
+        d.ellipse([cx - w * 0.6, cy - h * 0.75, cx + w * 0.6, cy + h * 0.1], fill=hx("#d6e88a"))
+        if hueso:
+            r = 85 * s
+            d.ellipse([cx - r, cy + h * 0.15 - r, cx + r, cy + h * 0.15 + r * 1.1], fill=hx("#7a4a22"), outline=hx("#3a2210"), width=max(2, int(4 * s)))
+            d.ellipse([cx - r * 0.45, cy + h * 0.15 - r * 0.6, cx - r * 0.05, cy + h * 0.15 - r * 0.2], fill=hx("#a06a3a"))
+
+
+def perezoso(d, cx, base, s, t, mira=1, comiendo=False):
+    """Perezoso gigante de pie (Megatherium), dibujo simple."""
+    if s <= 0.02:
+        return
+    m = mira
+    col, osc = "#8a6a48", "#5a4028"
+    lw = max(2, int(4 * s))
+    def Q(x, y):
+        return (cx + m * x * s, base - y * s)
+    # cola y patas
+    d.polygon([Q(-90, 40), Q(-210, 0), Q(-70, 0)], fill=hx(col), outline=hx("#111111"))
+    for x in (-50, 50):
+        d.rounded_rectangle([min(Q(x - 35, 0)[0], Q(x + 35, 0)[0]), Q(0, 150)[1], max(Q(x - 35, 0)[0], Q(x + 35, 0)[0]), base], int(14 * s), fill=hx(osc), outline=hx("#111111"), width=lw)
+    # cuerpo (pera)
+    b = Q(0, 260)
+    d.ellipse([b[0] - 140 * s, b[1] - 190 * s, b[0] + 140 * s, b[1] + 150 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+    # brazo levantado
+    br = math.sin(t * 2) * 15
+    d.line([Q(60, 360), Q(150, 470 + br), Q(170, 560 + br)], fill=hx(col), width=max(3, int(40 * s)), joint="curve")
+    for k in (-14, 0, 14):
+        p = Q(170 + k, 560 + br)
+        d.line([p, (p[0] + m * 12 * s, p[1] - 40 * s)], fill=hx("#f2efe6"), width=max(2, int(6 * s)))
+    # cabeza
+    hp = Q(40, 470)
+    d.ellipse([hp[0] - 62 * s, hp[1] - 55 * s, hp[0] + 62 * s, hp[1] + 55 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+    hm = Q(85, 455)
+    d.ellipse([hm[0] - 40 * s, hm[1] - 28 * s, hm[0] + 40 * s, hm[1] + 28 * s], fill=hx(osc), outline=hx("#111111"), width=lw)
+    e = Q(55, 490)
+    d.ellipse([e[0] - 7 * s, e[1] - 7 * s, e[0] + 7 * s, e[1] + 7 * s], fill=hx("#111111"))
+    if comiendo:
+        aguacate(d, Q(115, 440)[0], Q(115, 440)[1], 0.22 * s, abierto=False)
+
+
+def arbol_aguacate(d, cx, base, s, frutos=5):
+    d.rectangle([cx - 30 * s, base - 420 * s, cx + 30 * s, base], fill=hx("#5a3a20"), outline=hx("#111111"), width=4)
+    for dx, dy, r in ((-150, 520, 180), (130, 540, 170), (0, 650, 200), (-60, 430, 150), (90, 420, 140)):
+        d.ellipse([cx + (dx - r) * s, base - (dy + r) * s, cx + (dx + r) * s, base - (dy - r) * s], fill=hx("#2e6b2a"), outline=hx("#173a14"), width=3)
+    rnd = random.Random(3)
+    for i in range(frutos):
+        x, y = cx + rnd.uniform(-200, 200) * s, base - rnd.uniform(380, 620) * s
+        aguacate(d, x, y, 0.14 * s, abierto=False)
+
+
+def esc_aguacate(d, t, dur, P, a):
+    aguacate(d, W / 2, a.get("y", 1050), a.get("s", 1.6) * pop(t, 0.05, 0.5), t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 150 * max(pop(t, 0.5), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1560), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_megafauna(d, t, dur, P, a):
+    suelo(d, 1450, "#6a7a3a")
+    arbol_aguacate(d, 220, 1450, 0.75)
+    if a.get("perezoso", True):
+        perezoso(d, 640, 1450, 0.9 * pop(t, 0.2), t, mira=-1, comiendo=a.get("comiendo", True))
+    if a.get("gonfoterio"):
+        proboscideo(d, 760, 1450, 0.55 * pop(t, 0.5), t, "mastodonte", mira=-1)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_dispersar(d, t, dur, P, a):
+    """El animal se traga el aguacate entero y deja la semilla lejos."""
+    suelo(d, 1450, "#6a7a3a")
+    k = clamp(t / max(dur * 0.8, 0.1))
+    x = lerp(260, 820, k)
+    perezoso(d, x, 1450, 0.7, t, mira=1)
+    for i in range(3):
+        if k > (i + 1) / 4:
+            sx = lerp(260, 820, (i + 1) / 4) - 120
+            d.ellipse([sx - 22, 1430, sx + 22, 1462], fill=hx("#7a4a22"), outline=hx("#111111"), width=3)
+            if a.get("brote"):
+                d.line([(sx, 1430), (sx, 1380)], fill=hx("#3fa34d"), width=6)
+                d.ellipse([sx - 24, 1360, sx, 1385], fill=hx("#3fa34d"))
+                d.ellipse([sx, 1360, sx + 24, 1385], fill=hx("#3fa34d"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_extincion(d, t, dur, P, a):
+    suelo(d, 1450, "#6a7a3a")
+    arbol_aguacate(d, W / 2 + 230, 1450, 0.7)
+    k = clamp((t - 0.4) / 1.2)
+    sx = W / 2 - 200
+    s = 0.85 * (1 - k)
+    if s > 0.05:
+        perezoso(d, sx, 1450, s, t, mira=1)
+    if k > 0.5:
+        for i, dx in enumerate((-60, 30, 120)):
+            d.ellipse([W / 2 + 230 + dx - 22, 1430, W / 2 + 230 + dx + 22, 1462], fill=hx("#7a4a22"), outline=hx("#111111"), width=3)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.2), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 800), a["etiqueta"], pop(t, 0.6), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_cultivo(d, t, dur, P, a):
+    suelo(d, 1450, "#6a7a3a")
+    for i, x in enumerate((160, 420, 680, 940)):
+        arbol_aguacate(d, x, 1450, 0.45 * pop(t, 0.1 + i * 0.2), frutos=4)
+    persona(d, W / 2, 1600, 0.8 * pop(t, 0.3))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: delfines que duermen
+def cerebro_mitades(d, cx, cy, r, izq_duerme=True, t=0):
+    ci = "#3c4a7a" if izq_duerme else "#ffcc4a"
+    cd = "#ffcc4a" if izq_duerme else "#3c4a7a"
+    d.pieslice([cx - r, cy - r * 0.8, cx + r, cy + r * 0.8], 90, 270, fill=hx(ci), outline=hx("#111111"), width=5)
+    d.pieslice([cx - r, cy - r * 0.8, cx + r, cy + r * 0.8], 270, 90, fill=hx(cd), outline=hx("#111111"), width=5)
+    d.line([(cx, cy - r * 0.8), (cx, cy + r * 0.8)], fill=hx("#111111"), width=6)
+    zx = cx - r * 0.5 if izq_duerme else cx + r * 0.5
+    off = (t * 30) % 40
+    for i, sz in enumerate((40, 32, 26)):
+        texto_centrado(d, zx + i * 18, cy - r * 0.15 - i * 38 - off * 0.3, "z", sz, "#ffffff", borde=3, color_borde="#111111")
+
+
+def esc_delfin_duerme(d, t, dur, P, a):
+    agua(d, a.get("agua", 1100), t, "#1f6fb5", 200)
+    delfin(d, W / 2, a.get("y", 1300) + math.sin(t * 1.5) * 10, a.get("s", 1.2) * pop(t, 0.05, 0.5), t * 0.3, mira=1, color="#8fa6bd")
+    if a.get("cerebro", True):
+        alt = a.get("alterna")
+        izq = (int(t / 1.5) % 2 == 0) if alt else a.get("izq", True)
+        cerebro_mitades(d, W / 2, a.get("y_cerebro", 760), 170 * pop(t, 0.3), izq, t)
+        if a.get("ojos", True):
+            texto_centrado(d, W / 2 - 230, a.get("y_cerebro", 760) + 200, "DUERME" if izq else "DESPIERTA", 38, "#ffffff", borde=4, color_borde="#111111")
+            texto_centrado(d, W / 2 + 230, a.get("y_cerebro", 760) + 200, "DESPIERTA" if izq else "DUERME", 38, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("burbujas"):
+        for i in range(6):
+            y = 1300 - ((t * 120 + i * 60) % 300)
+            d.ellipse([W / 2 + 230 - 10, y - 10, W / 2 + 230 + 10, y + 10], outline=hx("#ffffff"), width=3)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_respirar(d, t, dur, P, a):
+    agua(d, 1100, t, "#1f6fb5", 200)
+    k = 0.5 + 0.5 * math.sin(t * 1.6)
+    delfin(d, W / 2, lerp(1350, 1120, k), 1.1 * pop(t, 0.05), t * 0.3, mira=1, color="#8fa6bd")
+    if k > 0.85:
+        for i in range(8):
+            ang = -math.pi / 2 + (i - 3.5) * 0.18
+            r = 60 + (t * 200) % 120
+            x, y = W / 2 + 40 + math.cos(ang) * r, 1000 + math.sin(ang) * r
+            d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=hx("#dff3ff"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_grupo_delfines(d, t, dur, P, a):
+    agua(d, 900, t, "#1f6fb5", 200)
+    for i, (x, y) in enumerate(((300, 1150), (620, 1250), (850, 1080), (480, 1450))):
+        delfin(d, x, y + math.sin(t * 1.5 + i) * 10, 0.6 * pop(t, 0.1 + i * 0.15), t * 0.3 + i, mira=1, color="#8fa6bd")
+    if a.get("tiburon"):
+        tiburon(d, 160, 1700, 0.7 * pop(t, 0.8), t)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ojo_abierto(d, t, dur, P, a):
+    agua(d, 600, t, "#1f6fb5", 200)
+    cx, cy = W / 2, 1080
+    r = 260 * pop(t, 0.05, 0.4)
+    if r > 3:
+        d.ellipse([cx - r * 1.6, cy - r, cx + r * 1.6, cy + r], fill=hx("#8fa6bd"), outline=hx("#111111"), width=6)
+        abierto = a.get("abierto", True)
+        if abierto:
+            d.ellipse([cx - r * 0.45, cy - r * 0.45, cx + r * 0.45, cy + r * 0.45], fill=hx("#ffffff"), outline=hx("#111111"), width=5)
+            d.ellipse([cx - r * 0.25, cy - r * 0.25, cx + r * 0.25, cy + r * 0.25], fill=hx("#111111"))
+            d.ellipse([cx - r * 0.12, cy - r * 0.18, cx - r * 0.02, cy - r * 0.08], fill=hx("#ffffff"))
+        else:
+            d.arc([cx - r * 0.45, cy - r * 0.3, cx + r * 0.45, cy + r * 0.3], 0, 180, fill=hx("#111111"), width=10)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1500), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: pez remo y terremotos
+def pez_remo(d, x0, y0, largo, t, s=1.0):
+    """Cinta plateada larga con cresta roja."""
+    if largo <= 5:
+        return
+    n = 40
+    pts = []
+    for i in range(n + 1):
+        u = i / n
+        x = x0 + u * largo
+        y = y0 + math.sin(u * 6 - t * 3) * 40 * s * (0.4 + u)
+        pts.append((x, y))
+    gro = max(4, int(46 * s))
+    for i in range(n):
+        g = gro * (1 - 0.7 * i / n)
+        d.line([pts[i], pts[i + 1]], fill=hx("#c9d3dc"), width=max(3, int(g)))
+    for i in range(0, n, 2):  # aleta dorsal roja
+        g = gro * (1 - 0.7 * i / n)
+        p = pts[i]
+        d.line([(p[0], p[1] - g / 2), (p[0], p[1] - g / 2 - 16 * s)], fill=hx("#e8413a"), width=max(2, int(6 * s)))
+    hx0, hy0 = pts[0]
+    for k in range(6):  # cresta
+        d.line([(hx0 + 10 * s, hy0 - 20 * s), (hx0 + (10 - k * 14) * s, hy0 - (90 + k * 12) * s)], fill=hx("#e8413a"), width=max(2, int(7 * s)))
+    d.ellipse([hx0 - 30 * s, hy0 - 26 * s, hx0 + 30 * s, hy0 + 26 * s], fill=hx("#c9d3dc"), outline=hx("#111111"), width=max(2, int(3 * s)))
+    d.ellipse([hx0 - 14 * s, hy0 - 12 * s, hx0 - 2 * s, hy0], fill=hx("#111111"))
+
+
+def esc_pez_remo(d, t, dur, P, a):
+    if a.get("profundo", True):
+        d.rectangle([0, 0, W, H], fill=hx("#020a1a", 120))
+    largo = 900 * pop(t, 0.05, 0.8)
+    pez_remo(d, a.get("x", 120), a.get("y", 1100), largo, t, a.get("s", 1.0))
+    if a.get("persona"):
+        figura(d, 980, 1350, 0.55, color="#3f6bff")
+        d.line([(1060, 1360), (1060, 1180)], fill=hx("#ffffff"), width=4)
+        texto_centrado(d, 1010, 1420, "1,7 m", 34, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("regla"):
+        d.line([(120, 1260), (120 + largo, 1260)], fill=hx(P["dato"]), width=6)
+        texto_centrado(d, 120 + largo / 2, 1310, a["regla"], 60, P["dato"], borde=6, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 150 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_profundidad(d, t, dur, P, a):
+    for i in range(10):
+        c = lerp_color("#2a7fc0", "#020818", i / 9)
+        d.rectangle([0, 560 + i * 140, W, 700 + i * 140], fill=hx(c))
+    for i, (txt, y) in enumerate((("0 m", 600), ("200 m", 900), ("500 m", 1250), ("1000 m", 1700))):
+        d.line([(60, y), (200, y)], fill=hx("#ffffff"), width=4)
+        texto_centrado(d, 290, y, txt, 40, "#ffffff", borde=4, color_borde="#111111")
+    pez_remo(d, 420, 1350 + math.sin(t) * 30, 560 * pop(t, 0.2), t, 0.6)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1820), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_playa_remo(d, t, dur, P, a):
+    d.rectangle([0, 1250, W, H], fill=hx("#e8d29a"))
+    agua(d, 1100, t, "#2a7fc0", 230)
+    d.rectangle([0, 1250, W, 1290], fill=hx("#ffffff", 120))
+    pez_remo(d, 120, 1420, 860 * pop(t, 0.05), 0, 0.8)
+    if a.get("gente", True):
+        for i, x in enumerate((260, 520, 800)):
+            figura(d, x, 1700, 0.5 * pop(t, 0.4 + i * 0.15), brazos=0.8, color=["#3f6bff", "#e05a2b", "#9b59b6"][i])
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_leyenda_mar(d, t, dur, P, a):
+    """Palacio del dios del mar bajo el agua (dibujo simple) y el pez como mensajero."""
+    d.rectangle([0, 0, W, H], fill=hx("#04224a", 140))
+    bx, by = W / 2, 1500
+    d.rectangle([bx - 300, by - 200, bx + 300, by], fill=hx("#c0392b"), outline=hx("#111111"), width=5)
+    d.polygon([(bx - 380, by - 200), (bx + 380, by - 200), (bx + 300, by - 300), (bx - 300, by - 300)], fill=hx("#2c3e50"), outline=hx("#111111"))
+    d.polygon([(bx - 260, by - 300), (bx + 260, by - 300), (bx + 190, by - 390), (bx - 190, by - 390)], fill=hx("#2c3e50"), outline=hx("#111111"))
+    for x in (-200, -70, 70, 200):
+        d.rectangle([bx + x - 22, by - 160, bx + x + 22, by], fill=hx("#f2efe6"))
+    pez_remo(d, 140, 900 + math.sin(t) * 20, 760 * pop(t, 0.3), t, 0.7)
+    particulas(d, t, 40, "#9fc3ff")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_sismo(d, t, dur, P, a):
+    """Sismógrafo: línea que tiembla."""
+    d.rounded_rectangle([90, 760, W - 90, 1380], 24, fill=hx("#f2efe6"), outline=hx("#111111"), width=6)
+    for i in range(1, 6):
+        d.line([(120, 760 + i * 104), (W - 120, 760 + i * 104)], fill=hx("#d0ccbf"), width=2)
+    pts = []
+    fuerte = a.get("fuerte", True)
+    for i in range(160):
+        x = 120 + i * (W - 240) / 159
+        u = i / 159
+        amp = (260 if fuerte and 0.45 < u < 0.7 else 18) * (1 if u < (t / max(dur, 0.1)) * 1.4 else 0)
+        pts.append((x, 1070 + math.sin(i * 1.9 + t * 9) * amp * random.Random(i).random()))
+    d.line(pts, fill=hx(P["rojo"]), width=5)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.2), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1500), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_estudio(d, t, dur, P, a):
+    """Comparar avistamientos vs terremotos: dos columnas y un resultado."""
+    filas = a.get("filas", [["AVISTAMIENTOS", "336"], ["TERREMOTOS", "221"], ["COINCIDENCIAS", "1"]])
+    for i, (txt, num) in enumerate(filas):
+        s = pop(t, 0.3 + i * 0.5)
+        if s > 0.02:
+            y = 780 + i * 240
+            d.rounded_rectangle([110, y - 90, W - 110, y + 90], 20, fill=hx("#f2efe6"), outline=hx("#111111"), width=5)
+            texto_centrado(d, 420, y, txt, 46 * s, "#111111", ancho_max=560)
+            largo = len(num) > 4
+            texto_centrado(d, W - (320 if largo else 230), y, num, (52 if largo else 96) * s, P["rojo"] if i == len(filas) - 1 else "#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}
