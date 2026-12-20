@@ -1,0 +1,149 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El camarón mantis y su golpe (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (camarón mantis). Guion, voz, gráficos y música originales. Fuentes: Patek, Korff y Caldwell, Nature 2004; Patek y Caldwell, J. Exp. Biol. 2005 (cavitación y destellos); National Geographic 2008; UC Berkeley.",
+ "gancho": "EL GOLPE MÁS RÁPIDO",
+ "paleta": {
+  "fondo": [
+   "#0a3550",
+   "#020c16"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "mantis.": "dato",
+  "resorte.": "dato",
+  "kilómetros": "dato",
+  "luz.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Este animal cabe en tu mano, pero pega uno de los golpes más rápidos del reino animal.",
+  "Es el camarón mantis. Y algunos tienen en los brazos una especie de mazo.",
+  "Lo doblan y lo traban como un resorte. Y cuando lo sueltan, sale disparado.",
+  "El golpe llega a unos ochenta kilómetros por hora, en menos tiempo que un parpadeo.",
+  "Con eso rompen caparazones de cangrejos y conchas de caracoles.",
+  "Pero lo más raro pasa en el agua: el golpe es tan rápido que forma burbujas, que al reventar pegan otra vez, y hasta sueltan un pequeño destello de luz.",
+  "Así, cada ataque es un doble golpe.",
+  "Por eso no va en cualquier acuario: se conocen casos de camarones mantis grandes que rompieron el vidrio.",
+  "Y en inglés hasta le dicen partidor de pulgares.",
+  "¿Te atreverías a tocarlo? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "mantis",
+   "golpea": true,
+   "etiqueta": "CABE EN TU MANO",
+   "y_etiqueta": 860
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mantis",
+   "etiqueta": "CAMARÓN MANTIS",
+   "sub": "con brazos como mazos",
+   "y_etiqueta": 860
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mantis",
+   "golpea": true,
+   "etiqueta": "COMO UN RESORTE",
+   "y_etiqueta": 860
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "velocimetro",
+   "valor": "~80 km/h",
+   "etiqueta": "SU GOLPE",
+   "sub": "más rápido que un parpadeo"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "golpe",
+   "t_golpe": 1.0,
+   "etiqueta": "ROMPE CONCHAS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "golpe",
+   "t_golpe": 0.6,
+   "burbuja_grande": true,
+   "etiqueta": "BURBUJAS QUE REVIENTAN",
+   "y_etiqueta": 1050
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "golpe",
+   "t_golpe": 0.5,
+   "etiqueta": "DOBLE GOLPE"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "acuario",
+   "etiqueta": "ROMPIÓ EL VIDRIO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "mantis",
+   "golpea": true,
+   "etiqueta": "«PARTIDOR DE PULGARES»",
+   "y_etiqueta": 860
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿TE ATREVES?",
+   "personaje": "mantis"
+  }
+ ],
+ "descripcion_tiktok": "Cabe en tu mano y pega a unos 80 km/h 🦐👊 El camarón mantis.",
+ "hashtags": "#camaronmantis #animales #oceano #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "PEGA A",
+  "linea2": "80 KM/H",
+  "escena": "mantis",
+  "args": {},
+  "etiqueta": "Y CABE EN TU MANO"
+ }
+}

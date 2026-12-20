@@ -18,6 +18,7 @@ Ahora se envían los videos SUELTOS (.mp4, display render), por tandas de un dí
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado)
 - 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto)
 - 2026-12-19 · entregas/2026-12-19/videos-2026-12-19-lote1.zip · `empaquetar.py 2026-12-19 lote1 aguacate-hueso delfines-duermen pez-remo` (aguacate, delfines, pez remo) — ya en la página de descargas
+- 2026-12-20 · entregas/2026-12-20/videos-2026-12-20-lote1.zip · `empaquetar.py 2026-12-20 lote1 mantis-golpe canas daga-meteorito` (camarón mantis, canas, daga de Tutankamón) — ya en la página de descargas
 
 ## Confirmados
 - 2026-12-17 · entregas/2026-12-17/videos-2026-12-17-lote1.zip · `empaquetar.py 2026-12-17 lote1 orca-humanos kril cicada-3301` (orca, kril, Cicada 3301) — descargado 18 dic (página de descargas)

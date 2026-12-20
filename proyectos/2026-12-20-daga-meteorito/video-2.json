@@ -1,0 +1,116 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Tutankamón y su daga del espacio (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (hierro de meteoritos en la antigüedad). Guion, voz, gráficos y música originales. Fuentes: Comelli y otros, Meteoritics & Planetary Science 2016 (daga de Tutankamón); Jambon, Journal of Archaeological Science 2017; Eos (AGU), History.com, CBC. No se dibuja a personas reales.",
+ "paleta": {
+  "fondo": [
+   "#2a1d0c",
+   "#0a0603"
+  ],
+  "fondo2": [
+   "#33240f",
+   "#0c0804"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "espacio.": "dato",
+  "meteorito.": "dato",
+  "tesoro.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "Este faraón fue enterrado con una daga del espacio.",
+  "Es la daga de Tutankamón, encontrada en su tumba hace un siglo.",
+  "Tenía mango de oro, y su hoja de hierro casi no se había oxidado.",
+  "Su hoja de hierro tenía mucho níquel y algo de cobalto.",
+  "Un análisis de 2016 mostró que ese metal venía de un meteorito.",
+  "En esa época casi nadie sabía fundir hierro, así que el que caía del cielo era un tesoro.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "daga",
+   "y": 1050,
+   "etiqueta": "¿DEL ESPACIO?",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tumba",
+   "etiqueta": "TUTANKAMÓN",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "daga",
+   "y": 1050,
+   "etiqueta": "SIN ÓXIDO",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "analisis",
+   "etiqueta": "NÍQUEL Y COBALTO",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "meteorito",
+   "etiqueta": "ANÁLISIS 2016",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "herrero",
+   "etiqueta": "UN TESORO",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "daga"
+  }
+ ],
+ "descripcion_tiktok": "Tutankamón fue enterrado con una daga del espacio ☄️",
+ "hashtags": "#historia #egipto #tutankamon #datoscuriosos #espacio",
+ "portada": {
+  "linea1": "LA DAGA",
+  "linea2": "DEL ESPACIO",
+  "escena": "daga",
+  "args": {},
+  "etiqueta": "TUTANKAMÓN"
+ }
+}

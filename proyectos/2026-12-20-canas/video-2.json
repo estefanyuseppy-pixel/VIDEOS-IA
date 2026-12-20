@@ -1,0 +1,127 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Las canas en 30 segundos (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué salen canas). Guion, voz, gráficos y música originales. Fuentes: Sun y otros, Nature 2023 (NYU Langone, células madre de melanocitos 'atascadas', en ratones); NIH Research Matters; Zhang y otros, Nature 2020 (Harvard, estrés y canas en ratones).",
+ "paleta": {
+  "fondo": [
+   "#2a2440",
+   "#0a0812"
+  ],
+  "fondo2": [
+   "#322a4c",
+   "#0c0a16"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "canas?": "dato",
+  "atascadas,": "dato",
+  "no:": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué salen canas? No es que el pelo se pinte de blanco.",
+  "En la raíz hay células que le ponen color, con un pigmento llamado melanina.",
+  "Con los años, las células madre que las producen se quedan atascadas, según un estudio en ratones.",
+  "Sin ese color, el pelo sale blanco.",
+  "La genética decide mucho de cuándo pasa.",
+  "Y no: arrancarte una cana no hace que salgan más.",
+  "¿Tú ya tienes? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "canas",
+   "cambia": 1,
+   "y": 1000,
+   "etiqueta": "¿POR QUÉ?",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "foliculo",
+   "etiqueta": "EN LA RAÍZ",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "foliculo",
+   "atascadas": true,
+   "color": false,
+   "nota": "ATASCADAS",
+   "etiqueta": "CON LOS AÑOS",
+   "y_etiqueta": 480
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "canas",
+   "gris": 1.0,
+   "y": 1000,
+   "etiqueta": "SIN COLOR",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "canas",
+   "cambia": 0.7,
+   "y": 1000,
+   "etiqueta": "GENÉTICA",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "pinza",
+   "x_mito": true,
+   "etiqueta": "MITO",
+   "color_etq": "#ff3b30",
+   "y_etiqueta": 560
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿YA TIENES?",
+   "personaje": "cana"
+  }
+ ],
+ "descripcion_tiktok": "¿Arrancarte una cana hace que salgan más? 👀 La verdad sobre las canas.",
+ "hashtags": "#canas #cabello #datoscuriosos #ciencia #mitos",
+ "portada": {
+  "linea1": "LA VERDAD",
+  "linea2": "DE LAS CANAS",
+  "escena": "canas",
+  "args": {
+   "gris": 0.6
+  },
+  "etiqueta": "Y UN MITO"
+ }
+}

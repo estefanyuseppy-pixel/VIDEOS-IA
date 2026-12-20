@@ -1,0 +1,122 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El camarón que pega a 80 km/h (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (camarón mantis). Guion, voz, gráficos y música originales. Fuentes: Patek, Korff y Caldwell, Nature 2004; Patek y Caldwell, J. Exp. Biol. 2005 (cavitación y destellos); National Geographic 2008; UC Berkeley.",
+ "paleta": {
+  "fondo": [
+   "#0a3550",
+   "#020c16"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "ochenta": "dato",
+  "resorte.": "dato",
+  "pulgares.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Sabías que este camarón pega a unos ochenta kilómetros por hora?",
+  "Es el camarón mantis, y su brazo funciona como un resorte.",
+  "Su golpe rompe conchas y caparazones.",
+  "Y es tan rápido que forma burbujas que, al reventar, golpean otra vez.",
+  "Se conocen casos de camarones mantis grandes que rompieron el vidrio de un acuario.",
+  "Por eso en inglés le dicen partidor de pulgares.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "velocimetro",
+   "valor": "~80 km/h",
+   "etiqueta": "¿UN CAMARÓN?",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mantis",
+   "golpea": true,
+   "etiqueta": "CAMARÓN MANTIS",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "golpe",
+   "t_golpe": 0.9,
+   "etiqueta": "ROMPE CONCHAS",
+   "y_etiqueta": 640
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "golpe",
+   "t_golpe": 0.4,
+   "burbuja_grande": true,
+   "y_etiqueta": 1050,
+   "etiqueta": "DOBLE GOLPE"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "acuario",
+   "etiqueta": "VIDRIO ROTO",
+   "y_etiqueta": 600
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mantis",
+   "golpea": true,
+   "etiqueta": "«PARTIDOR DE PULGARES»",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "mantis"
+  }
+ ],
+ "descripcion_tiktok": "Un camarón que pega a 80 km/h 🦐 Y rompe vidrio.",
+ "hashtags": "#camaronmantis #animales #datoscuriosos #oceano #ciencia",
+ "portada": {
+  "linea1": "EL CAMARÓN",
+  "linea2": "BOXEADOR",
+  "escena": "mantis",
+  "args": {
+   "golpea": true
+  },
+  "etiqueta": "~80 KM/H"
+ }
+}

@@ -393,6 +393,12 @@ def esc_cta(d, t, dur, P, a):
         krill(d, W / 2 + 120, 1450, 1.4 * pop(t, 0.4), t, mira=-1)
     elif a.get("personaje") == "cigarra":
         cigarra(d, W / 2 + 200, 1380, 0.9 * pop(t, 0.4))
+    elif a.get("personaje") == "mantis":
+        mantis(d, W / 2 + 60, 1600, 0.6 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "cana":
+        cabeza_pelo(d, W / 2 + 140, 1560, 0.8 * pop(t, 0.4), 0.6, t)
+    elif a.get("personaje") == "daga":
+        daga(d, W / 2 + 150, 1620, 0.8 * pop(t, 0.4))
     elif a.get("personaje") == "aguacate":
         aguacate(d, W / 2 + 160, 1600, 0.8 * pop(t, 0.4), t)
     elif a.get("personaje") == "delfin_gris":
@@ -3265,6 +3271,326 @@ def esc_estudio(d, t, dur, P, a):
             texto_centrado(d, W - (320 if largo else 230), y, num, (52 if largo else 96) * s, P["rojo"] if i == len(filas) - 1 else "#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: camarón mantis
+def mantis(d, cx, cy, s, t, mira=1, golpe=0.0):
+    """Camarón mantis de colores; golpe 0..1 extiende el mazo."""
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    def Q(x, y):
+        return (cx + m * x * s, cy + y * s)
+    cols = ["#2fbf71", "#21a3a8", "#3f6bff", "#9b59b6", "#e74c3c"]
+    for i in range(6):  # segmentos del cuerpo
+        x = -260 + i * 55
+        r = 55 - i * 3
+        d.ellipse([min(Q(x - r, 0)[0], Q(x + r, 0)[0]), Q(0, -r)[1], max(Q(x - r, 0)[0], Q(x + r, 0)[0]), Q(0, r)[1]],
+                  fill=hx(cols[i % len(cols)]), outline=hx("#111111"), width=lw)
+    d.polygon([Q(-300, 0), Q(-380, -60), Q(-390, 60)], fill=hx("#e74c3c"), outline=hx("#111111"))  # cola
+    for i in range(4):  # patitas
+        x = -200 + i * 55
+        d.line([Q(x, 40), Q(x - 10, 95)], fill=hx("#e67e22"), width=max(2, int(8 * s)))
+    # cabeza
+    h = Q(95, -10)
+    d.ellipse([h[0] - 60 * s, h[1] - 50 * s, h[0] + 60 * s, h[1] + 50 * s], fill=hx("#2fbf71"), outline=hx("#111111"), width=lw)
+    for dy in (-1, 1):  # ojos en tallos
+        b = Q(130, -50)
+        e = Q(150 + dy * 18, -120)
+        d.line([b, e], fill=hx("#2fbf71"), width=max(2, int(10 * s)))
+        d.ellipse([e[0] - 18 * s, e[1] - 14 * s, e[0] + 18 * s, e[1] + 14 * s], fill=hx("#3fd0e0"), outline=hx("#111111"), width=lw)
+        d.line([(e[0] - 14 * s, e[1]), (e[0] + 14 * s, e[1])], fill=hx("#111111"), width=max(1, int(3 * s)))
+    # brazo-mazo
+    k = clamp(golpe)
+    codo = Q(150, 30)
+    mano = Q(lerp(110, 300, k), lerp(110, 40, k))
+    d.line([Q(110, 20), codo, mano], fill=hx("#e67e22"), width=max(3, int(26 * s)), joint="curve")
+    d.ellipse([mano[0] - 30 * s, mano[1] - 30 * s, mano[0] + 30 * s, mano[1] + 30 * s], fill=hx("#ff5a3d"), outline=hx("#111111"), width=lw)
+    return mano
+
+
+def burbuja_cav(d, x, y, r, k):
+    if r <= 1:
+        return
+    d.ellipse([x - r, y - r, x + r, y + r], outline=hx("#dff3ff"), width=max(2, int(6 * (1 - k) + 2)))
+    if k > 0.6:  # destello al colapsar
+        rr = r * 0.5
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=hx("#ffffff", int(255 * (k - 0.6) / 0.4)))
+
+
+def fondo_mar(d, t):
+    d.rectangle([0, 0, W, H], fill=hx("#0a3a5a", 110))
+    d.rectangle([0, 1450, W, H], fill=hx("#c9b27a"))
+    for i in range(8):
+        x = (i * 160 + 40) % W
+        d.ellipse([x - 50, 1430, x + 50, 1475], fill=hx("#a8915c"))
+
+
+def esc_mantis(d, t, dur, P, a):
+    fondo_mar(d, t)
+    ciclo = (t % 1.6) / 1.6 if a.get("golpea") else 0
+    g = 1 - abs(ciclo * 2 - 1) if a.get("golpea") else 0
+    mantis(d, a.get("x", W / 2 - 60), a.get("y", 1320), a.get("s", 1.1) * pop(t, 0.05, 0.5), t, golpe=g)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 860), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_golpe(d, t, dur, P, a):
+    """Golpe contra un caracol, con burbuja de cavitación."""
+    fondo_mar(d, t)
+    tg = a.get("t_golpe", 0.8)
+    g = clamp((t - tg + 0.15) / 0.15) if t < tg + 0.3 else clamp(1 - (t - tg - 0.3) / 0.4)
+    mano = mantis(d, 340, 1320, 0.9, t, golpe=g)
+    cx, cy = 720, 1340
+    roto = t > tg
+    if not roto:
+        caracol(d, cx, cy, 0.7, t, infectado=False, mira=-1)
+    else:
+        for i in range(7):
+            ang = i * 0.9
+            dd = 40 + (t - tg) * 260
+            x, y = cx + math.cos(ang) * dd, cy - 40 + math.sin(ang) * dd * 0.6
+            d.polygon([(x, y - 18), (x + 20, y), (x, y + 18), (x - 16, y)], fill=hx("#c8a27a"), outline=hx("#111111"))
+    if tg - 0.05 < t < tg + 0.7:
+        k = clamp((t - tg) / 0.7)
+        burbuja_cav(d, cx - 70, cy - 40, 90 * (1 - k) + 10, k)
+    if a.get("burbuja_grande"):
+        k = (t % 1.4) / 1.4
+        burbuja_cav(d, W / 2, 760, 200 * (1 - k * 0.8), k)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_velocimetro(d, t, dur, P, a):
+    cx, cy, r = W / 2, a.get("y", 1150), 300
+    d.pieslice([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=hx("#1b2733"), outline=hx("#ffffff"), width=6)
+    for i in range(11):
+        ang = math.pi + i * math.pi / 10
+        d.line([(cx + math.cos(ang) * (r - 40), cy + math.sin(ang) * (r - 40)), (cx + math.cos(ang) * (r - 8), cy + math.sin(ang) * (r - 8))], fill=hx("#ffffff"), width=5)
+    k = ease_out(clamp((t - 0.2) / 1.0)) * a.get("nivel", 0.85)
+    ang = math.pi + k * math.pi
+    d.line([(cx, cy), (cx + math.cos(ang) * (r - 60), cy + math.sin(ang) * (r - 60))], fill=hx(P["rojo"]), width=14)
+    d.ellipse([cx - 24, cy - 24, cx + 24, cy + 24], fill=hx("#ffffff"))
+    if a.get("valor"):
+        texto_centrado(d, cx, cy + 110, a["valor"], 90, P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_acuario(d, t, dur, P, a):
+    x0, y0, x1, y1 = 120, 760, W - 120, 1500
+    d.rectangle([x0, y0, x1, y1], fill=hx("#1f6fb5", 150), outline=hx("#dff3ff"), width=10)
+    d.rectangle([x0, y1 - 90, x1, y1], fill=hx("#c9b27a"))
+    mantis(d, W / 2 - 40, y1 - 140, 0.6, t, golpe=0.0)
+    k = clamp((t - 0.8) / 0.4)
+    if k > 0:  # grieta
+        px, py = x1 - 5, (y0 + y1) / 2
+        rnd = random.Random(5)
+        for j in range(6):
+            pts = [(px, py)]
+            ang = math.pi + (j - 2.5) * 0.4
+            for s_ in range(4):
+                lx, ly = pts[-1]
+                pts.append((lx + math.cos(ang + rnd.uniform(-0.3, 0.3)) * 45 * k, ly + math.sin(ang + rnd.uniform(-0.3, 0.3)) * 45 * k))
+            d.line(pts, fill=hx("#ffffff"), width=4)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: canas
+def cabeza_pelo(d, cx, cy, s, gris=0.0, t=0):
+    if s <= 0.02:
+        return
+    r = 170 * s
+    d.ellipse([cx - r, cy - r * 1.15, cx + r, cy + r * 1.15], fill=hx("#e9b88a"), outline=hx("#111111"), width=5)
+    pelo = lerp_color("#3a2414", "#e8e8e8", gris)
+    d.chord([cx - r * 1.05, cy - r * 1.3, cx + r * 1.05, cy + r * 0.4], 180, 360, fill=hx(pelo), outline=hx("#111111"), width=5)
+    rnd = random.Random(2)
+    for i in range(int(30 * gris)):
+        x = cx + rnd.uniform(-0.9, 0.9) * r
+        y = cy - rnd.uniform(0.3, 1.1) * r
+        d.line([(x, y), (x + rnd.uniform(-10, 10), y + 40 * s)], fill=hx("#ffffff"), width=3)
+    for dx in (-0.4, 0.4):
+        d.ellipse([cx + dx * r - 12 * s, cy + 0.1 * r - 12 * s, cx + dx * r + 12 * s, cy + 0.1 * r + 12 * s], fill=hx("#111111"))
+    d.arc([cx - 0.35 * r, cy + 0.3 * r, cx + 0.35 * r, cy + 0.65 * r], 20, 160, fill=hx("#111111"), width=5)
+
+
+def esc_canas(d, t, dur, P, a):
+    g = a.get("gris", 0.0)
+    if a.get("cambia"):
+        g = clamp((t - 0.4) / 1.6) * a.get("cambia")
+    cabeza_pelo(d, W / 2, a.get("y", 1150), 1.5 * pop(t, 0.05, 0.5), g, t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1560), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_foliculo(d, t, dur, P, a):
+    """Corte de un folículo: células madre en la 'bulge' y melanocitos que pintan el pelo."""
+    d.rectangle([0, 700, W, H], fill=hx("#f2c9a8"))
+    d.rectangle([0, 700, W, 760], fill=hx("#e9b88a"))
+    cx = W / 2
+    d.rounded_rectangle([cx - 110, 740, cx + 110, 1560], 100, fill=hx("#e8a98a"), outline=hx("#8a4a3a"), width=6)
+    d.ellipse([cx - 150, 1440, cx + 150, 1680], fill=hx("#d98a7a"), outline=hx("#8a4a3a"), width=6)
+    con_color = a.get("color", True)
+    pelo = "#3a2414" if con_color else "#e8e8e8"
+    d.rectangle([cx - 30, 380, cx + 30, 1500], fill=hx(pelo), outline=hx("#111111"), width=3)
+    # bulge (nicho de células madre)
+    by = 1050
+    d.ellipse([cx + 90, by - 60, cx + 210, by + 60], fill=hx("#f7d9c4"), outline=hx("#8a4a3a"), width=4)
+    atascadas = a.get("atascadas", False)
+    k = (t % 2.0) / 2.0
+    for i in range(3):
+        if atascadas:
+            x, y = cx + 120 + i * 30, by - 10 + (i % 2) * 20
+        else:
+            u = clamp(k * 1.5 - i * 0.2)
+            x, y = lerp(cx + 130 + i * 25, cx - 60 + i * 40, u), lerp(by, 1530, u)
+        d.ellipse([x - 16, y - 16, x + 16, y + 16], fill=hx("#ffcc4a"), outline=hx("#111111"), width=3)
+    if con_color and not atascadas:
+        for i in range(5):
+            y = 1500 - ((t * 200 + i * 80) % 500)
+            d.ellipse([cx - 10, y - 10, cx + 10, y + 10], fill=hx("#6a3a1a"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+    if a.get("nota"):
+        etiqueta(d, cx + 160, by - 110, a["nota"], pop(t, 0.6), fondo_c="#ffffff", tam=32)
+
+
+def esc_pinza(d, t, dur, P, a):
+    cabeza_pelo(d, W / 2, 1250, 1.3, 0.3, t)
+    k = clamp((t - 0.3) / 0.8)
+    x, y = W / 2 + 60, lerp(700, 820, k)
+    d.line([(x, y), (x + 260, y - 220)], fill=hx("#c0c0c0"), width=16)
+    d.line([(x + 20, y), (x + 280, y - 200)], fill=hx("#a0a0a0"), width=16)
+    if a.get("x_mito"):
+        s = pop(t, 1.2)
+        if s > 0.02:
+            d.line([(W / 2 - 200 * s, 900 - 200 * s), (W / 2 + 200 * s, 900 + 200 * s)], fill=hx(P["rojo"]), width=24)
+            d.line([(W / 2 + 200 * s, 900 - 200 * s), (W / 2 - 200 * s, 900 + 200 * s)], fill=hx(P["rojo"]), width=24)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.4), fondo_c=a.get("color_etq", P["dato"]), tam=46, sub=a.get("sub"))
+
+
+def esc_estres(d, t, dur, P, a):
+    cabeza_pelo(d, W / 2, 1250, 1.3, clamp(t / 3), t)
+    for i in range(5):
+        ang = -math.pi / 2 + (i - 2) * 0.45
+        r = 330 + math.sin(t * 8 + i) * 15
+        x, y = W / 2 + math.cos(ang) * r, 1180 + math.sin(ang) * r
+        d.line([(x, y), (x + math.cos(ang) * 60, y + math.sin(ang) * 60)], fill=hx(P["rojo"]), width=10)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: daga de meteorito
+def daga(d, cx, cy, s, ang=0.0, brillo=0.0):
+    if s <= 0.02:
+        return
+    def R(x, y):
+        c, sn = math.cos(ang), math.sin(ang)
+        return (cx + (x * c - y * sn) * s, cy + (x * sn + y * c) * s)
+    d.polygon([R(-30, -40), R(30, -40), R(0, -420)], fill=hx("#b9c2cc"), outline=hx("#111111"))
+    d.line([R(0, -40), R(0, -400)], fill=hx("#ffffff", 160), width=max(2, int(4 * s)))
+    d.rounded_rectangle([R(-90, -50)[0] - 1, min(R(-90, -50)[1], R(90, -30)[1]), R(90, -30)[0] + 1, max(R(-90, -50)[1], R(90, -30)[1])], 8, fill=hx("#e3b23c"), outline=hx("#111111"), width=3) if abs(ang) < 0.01 else None
+    d.polygon([R(-28, -30), R(28, -30), R(22, 140), R(-22, 140)], fill=hx("#e3b23c"), outline=hx("#111111"))
+    for yy in (0, 40, 80, 120):
+        d.line([R(-24, yy), R(24, yy)], fill=hx("#2a6fdb"), width=max(2, int(6 * s)))
+    d.ellipse([R(-45, 150)[0], R(-45, 150)[1] - 30 * s, R(45, 150)[0], R(45, 150)[1] + 30 * s], fill=hx("#e3b23c"), outline=hx("#111111"), width=3)
+    if brillo > 0:
+        p = R(0, -300)
+        r = 40 * brillo * s
+        d.line([(p[0] - r, p[1]), (p[0] + r, p[1])], fill=hx("#ffffff"), width=4)
+        d.line([(p[0], p[1] - r), (p[0], p[1] + r)], fill=hx("#ffffff"), width=4)
+
+
+def meteorito(d, x, y, s, t, cola=True):
+    if cola:
+        for i in range(8):
+            rr = (60 - i * 6) * s
+            d.ellipse([x - 60 * s * i * 0.5 - rr, y - 60 * s * i * 0.5 - rr, x - 60 * s * i * 0.5 + rr, y - 60 * s * i * 0.5 + rr], fill=hx("#ff9a3d", 200 - i * 22))
+    r = 60 * s
+    d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#5a5048"), outline=hx("#111111"), width=4)
+    d.ellipse([x - r * 0.4, y - r * 0.3, x - r * 0.05, y + r * 0.05], fill=hx("#3a332e"))
+
+
+def esc_meteorito(d, t, dur, P, a):
+    estrellas(d)
+    k = ease_out(clamp(t / 1.4))
+    x, y = lerp(150, 760, k), lerp(300, 1350, k)
+    d.rectangle([0, 1450, W, H], fill=hx("#d9b36a"))
+    if k < 0.99:
+        meteorito(d, x, y, 1.0, t)
+    else:
+        d.ellipse([620, 1400, 900, 1490], fill=hx("#b08a48"))
+        meteorito(d, 760, 1410, 0.9, t, cola=False)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_daga(d, t, dur, P, a):
+    daga(d, W / 2, a.get("y", 1200), a.get("s", 1.5) * pop(t, 0.05, 0.6), 0.0, brillo=0.5 + 0.5 * math.sin(t * 3))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 600), a["grande"], 130 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1560), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_tumba(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#1a1208", 150))
+    d.rectangle([140, 900, W - 140, 1500], fill=hx("#3a2a14"), outline=hx("#e3b23c"), width=8)
+    for i in range(5):
+        x = 200 + i * 160
+        d.rectangle([x, 960, x + 100, 1040], fill=hx("#e3b23c", 120))
+    # sarcófago dorado simple
+    d.rounded_rectangle([W / 2 - 120, 1080, W / 2 + 120, 1460], 90, fill=hx("#e3b23c"), outline=hx("#111111"), width=6)
+    d.rounded_rectangle([W / 2 - 70, 1120, W / 2 + 70, 1230], 50, fill=hx("#2a6fdb"))
+    k = clamp((t - 0.3) / 1.0)
+    d.pieslice([W / 2 - 600, 400, W / 2 + 600, 1700], 60, 120, fill=hx("#fff1b0", int(60 * k)))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 140 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 800), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_analisis(d, t, dur, P, a):
+    daga(d, 300, 1280, 1.0, 0.0)
+    # aparato de rayos X
+    d.rounded_rectangle([560, 880, 960, 1100], 20, fill=hx("#dfe6ee"), outline=hx("#111111"), width=5)
+    d.polygon([(600, 1100), (660, 1100), (420, 1000)], fill=hx("#9aa3c0"))
+    if (t * 3) % 1 < 0.6:
+        d.line([(600, 1060), (320, 950)], fill=hx(P["dato"], 200), width=6)
+    for i, (txt, val, c) in enumerate(a.get("barras", [["NÍQUEL", 0.78, "~11 %"], ["COBALTO", 0.25, "~0,6 %"]])):
+        y = 1180 + i * 120
+        w = 230 * clamp((t - 0.4 - i * 0.3) / 0.8) * val
+        texto_centrado(d, 610, y, txt, 36, "#ffffff", borde=4, color_borde="#111111")
+        d.rectangle([700, y - 28, 700 + w, y + 28], fill=hx(P["dato"]))
+        texto_centrado(d, 700 + w + 80, y, c, 36, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_herrero(d, t, dur, P, a):
+    d.rectangle([0, 1450, W, H], fill=hx("#6a4a2a"))
+    d.rectangle([W / 2 - 160, 1260, W / 2 + 160, 1330], fill=hx("#3a3a3a"), outline=hx("#111111"), width=4)
+    d.rectangle([W / 2 - 60, 1330, W / 2 + 60, 1450], fill=hx("#3a3a3a"))
+    meteorito(d, W / 2, 1220, 0.6, t, cola=False)
+    k = abs(math.sin(t * 4))
+    hxm, hym = W / 2 + 180, lerp(1000, 1180, k)
+    d.line([(hxm + 200, hym - 80), (hxm, hym)], fill=hx("#8a5a2a"), width=16)
+    d.rectangle([hxm - 50, hym - 30, hxm + 30, hym + 30], fill=hx("#555555"), outline=hx("#111111"), width=3)
+    if k > 0.9:
+        for i in range(6):
+            ang = -math.pi / 2 + (i - 2.5) * 0.4
+            d.line([(W / 2 + 40, 1200), (W / 2 + 40 + math.cos(ang) * 90, 1200 + math.sin(ang) * 90)], fill=hx("#ffcc4a"), width=5)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

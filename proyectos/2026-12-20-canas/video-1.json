@@ -1,0 +1,154 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Por qué salen canas? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué salen canas). Guion, voz, gráficos y música originales. Fuentes: Sun y otros, Nature 2023 (NYU Langone, células madre de melanocitos 'atascadas', en ratones); NIH Research Matters; Zhang y otros, Nature 2020 (Harvard, estrés y canas en ratones).",
+ "gancho": "¿POR QUÉ SALEN CANAS?",
+ "paleta": {
+  "fondo": [
+   "#2a2440",
+   "#0a0812"
+  ],
+  "fondo2": [
+   "#322a4c",
+   "#0c0a16"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "color.": "dato",
+  "melanocitos,": "dato",
+  "atascadas,": "dato",
+  "mito": "rojo"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Una cana no es un pelo que se pintó de blanco. Es un pelo al que ya no le llegó el color.",
+  "El color del pelo lo ponen unas células llamadas melanocitos, en la raíz.",
+  "Y esas células salen de unas células madre que viven dentro del folículo, la bolsita de donde nace el pelo.",
+  "Un estudio de 2023 en ratones encontró que esas células madre normalmente se mueven dentro del folículo.",
+  "Pero con los años, muchas se quedan atascadas, y ya no maduran para dar color.",
+  "Sin color, el pelo nuevo sale blanco. Y mezclado con pelos oscuros, se ve gris.",
+  "La genética pesa mucho: por eso hay personas con canas a los veinte, y otras a los sesenta.",
+  "Y en otro estudio con ratones, un estrés muy fuerte agotó esas células madre.",
+  "Ah, y es un mito que si te arrancas una cana te salen más.",
+  "¿Ya tienes canas? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "canas",
+   "cambia": 1,
+   "etiqueta": "SIN COLOR",
+   "y_etiqueta": 1560
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "foliculo",
+   "etiqueta": "MELANOCITOS",
+   "sub": "ponen el color"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "foliculo",
+   "nota": "CÉLULAS MADRE",
+   "etiqueta": "EL FOLÍCULO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "foliculo",
+   "nota": "SE MUEVEN",
+   "etiqueta": "ESTUDIO 2023",
+   "sub": "en ratones"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "foliculo",
+   "atascadas": true,
+   "color": false,
+   "nota": "ATASCADAS",
+   "etiqueta": "CON LOS AÑOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "canas",
+   "gris": 0.6,
+   "etiqueta": "BLANCO + OSCURO = GRIS",
+   "y_etiqueta": 1560
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "canas",
+   "cambia": 0.8,
+   "etiqueta": "GENÉTICA",
+   "y_etiqueta": 1560
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "estres",
+   "etiqueta": "ESTRÉS MUY FUERTE",
+   "sub": "estudio en ratones",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "pinza",
+   "x_mito": true,
+   "etiqueta": "MITO",
+   "sub": "no salen más",
+   "color_etq": "#ff4a3d"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿YA TIENES?",
+   "personaje": "cana"
+  }
+ ],
+ "descripcion_tiktok": "Una cana no se pinta de blanco: se queda sin color 👴🧬 Esto dice la ciencia.",
+ "hashtags": "#canas #cabello #ciencia #cuerpohumano #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "¿POR QUÉ",
+  "linea2": "SALEN CANAS?",
+  "escena": "canas",
+  "args": {
+   "gris": 0.6
+  },
+  "etiqueta": "NO ES SOLO LA EDAD"
+ }
+}
