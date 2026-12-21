@@ -1,0 +1,146 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué ningún acuario tiene un tiburón blanco (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (tiburón blanco en acuarios). Guion, voz, gráficos y música originales. Fuentes: Monterey Bay Aquarium / NBC News 2005 (liberación tras 198 días); Guinness World Records; Live Science; NBC Bay Area 2011 (fin del programa).",
+ "gancho": "NINGÚN ACUARIO LO TIENE",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "blanco.": "dato",
+  "Monterey,": "dato",
+  "ocho": "dato",
+  "2011": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Ningún acuario del mundo tiene un tiburón blanco. Y no es porque no lo hayan intentado.",
+  "Durante décadas, varios acuarios lo intentaron, y casi todos fracasaron.",
+  "Muchos tiburones no comían, chocaban contra el vidrio, y morían en días o semanas.",
+  "Hasta que en 2004, el Acuario de la Bahía de Monterey, en California, lo logró con una hembra joven que un pescador atrapó por accidente.",
+  "La pusieron en un tanque gigante, y muchísima gente fue a verla.",
+  "Aguantó ciento noventa y ocho días. Un récord que nadie ha superado.",
+  "Pero creció, y empezó a atacar a otros animales del tanque. Así que la soltaron en el mar.",
+  "Lo intentaron con otros tiburones jóvenes, pero en 2011 decidieron dejar de hacerlo.",
+  "El tiburón blanco está hecho para recorrer océanos enteros, no para dar vueltas en un tanque.",
+  "¿Te gustaría verlo de cerca, o mejor en el mar? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tanque_tiburon",
+   "gente": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tumba_tanque",
+   "etiqueta": "MUCHOS INTENTOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "tumba_tanque",
+   "cruz": true,
+   "etiqueta": "FRACASOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tanque_tiburon",
+   "etiqueta": "MONTEREY, 2004",
+   "sub": "California"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "tanque_tiburon",
+   "dia": "¡LLENO!",
+   "etiqueta": "TODOS A VERLA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "contador",
+   "desde": 0,
+   "hasta": 198,
+   "unidad": "DÍAS EN UN ACUARIO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "tanque_tiburon",
+   "come": true,
+   "gente": false,
+   "etiqueta": "ATACABA A LOS DEMÁS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "tanque_tiburon",
+   "dia": "2011",
+   "gente": false,
+   "etiqueta": "FIN DEL PROGRAMA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "mar_abierto",
+   "km": "OCÉANOS ENTEROS",
+   "etiqueta": "SU LUGAR"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "tiburon"
+  }
+ ],
+ "descripcion_tiktok": "Ningún acuario tiene un tiburón blanco 🦈 Solo uno lo logró… 198 días.",
+ "hashtags": "#tiburonblanco #tiburon #acuario #oceano #animales #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "NINGÚN ACUARIO",
+  "linea2": "LO TIENE",
+  "escena": "tanque_tiburon",
+  "args": {
+   "gente": true
+  },
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

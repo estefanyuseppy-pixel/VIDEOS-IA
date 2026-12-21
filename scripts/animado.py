@@ -411,6 +411,12 @@ def esc_cta(d, t, dur, P, a):
         flamenco(d, W / 2 + 120, 1800, 0.6 * pop(t, 0.4), t, pata_arriba=True)
     elif a.get("personaje") == "luna":
         luna(d, W / 2 + 200, 1450, 150 * pop(t, 0.4))
+    elif a.get("personaje") == "tiburon":
+        tiburon(d, W / 2 + 150, 1500, 0.55 * pop(t, 0.4), t)
+    elif a.get("personaje") == "paloma":
+        paloma(d, W / 2 + 200, 1400, 0.8 * pop(t, 0.4), t, mira=-1, picotea=True)
+    elif a.get("personaje") == "neandertal":
+        humano(d, W / 2 + 300, 1520, 0.95 * pop(t, 0.4), "neandertal")
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -3591,6 +3597,305 @@ def esc_herrero(d, t, dur, P, a):
             d.line([(W / 2 + 40, 1200), (W / 2 + 40 + math.cos(ang) * 90, 1200 + math.sin(ang) * 90)], fill=hx("#ffcc4a"), width=5)
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: tiburón blanco en acuario
+def pez_chico(d, x, y, s, mira=1, color="#ffcc33"):
+    if s <= 0.02:
+        return
+    m = mira
+    d.ellipse([x - 40 * s, y - 20 * s, x + 40 * s, y + 20 * s], fill=hx(color), outline=hx("#111111"), width=2)
+    d.polygon([(x - m * 36 * s, y), (x - m * 70 * s, y - 22 * s), (x - m * 70 * s, y + 22 * s)], fill=hx(color), outline=hx("#111111"))
+    d.ellipse([x + m * 20 * s - 5 * s, y - 8 * s, x + m * 20 * s + 5 * s, y + 2 * s], fill=hx("#111111"))
+
+
+def esc_tanque_tiburon(d, t, dur, P, a):
+    """Gran tanque de acuario con un tiburón blanco nadando; gente mirando."""
+    x0, y0, x1, y1 = 70, a.get("y0", 700), W - 70, a.get("y1", 1480)
+    d.rectangle([x0, y0, x1, y1], fill=hx("#1a5c8f", 200), outline=hx("#dff3ff"), width=12)
+    d.rectangle([x0 + 6, y1 - 80, x1 - 6, y1 - 6], fill=hx("#c9b27a"))
+    for i in range(5):  # rayos de luz
+        x = x0 + 120 + i * 190
+        d.polygon([(x, y0 + 6), (x + 60, y0 + 6), (x + 160, y1 - 80), (x + 60, y1 - 80)], fill=hx("#ffffff", 18))
+    come = a.get("come")
+    for i in range(6):
+        if come and t > 0.8 + i * 0.25:
+            continue
+        fx = x0 + 120 + ((t * 60 + i * 150) % (x1 - x0 - 240))
+        pez_chico(d, fx, y0 + 140 + (i * 97) % 500, 0.7, mira=1, color="#ffcc33" if i % 2 else "#ff8a3d")
+    ciclo = (t * 0.25) % 1
+    sx = lerp(x0 + 380, x1 - 380, 0.5 - 0.5 * math.cos(ciclo * 2 * math.pi))
+    tiburon(d, sx, (y0 + y1) / 2 + math.sin(t * 1.3) * 30, a.get("s", 0.75) * pop(t, 0.05, 0.5), t)
+    if a.get("gente", True):
+        for i in range(5):
+            figura(d, 160 + i * 190, 1560 + (i % 2) * 20, 0.55, color=["#3f6bff", "#e74c3c", "#2fbf71", "#9b59b6", "#ff9f1a"][i])
+    if a.get("dia"):
+        texto_centrado(d, W / 2, y0 + 90, a["dia"], 80 * max(pop(t, 0.3), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_mar_abierto(d, t, dur, P, a):
+    """El tiburón cruza el océano abierto (o sale del tanque si libre=True)."""
+    d.rectangle([0, 520, W, H], fill=hx("#0f4c7a", 160))
+    for i in range(9):
+        y = 520 + 14 * math.sin(t * 2 + i)
+        d.arc([i * 130 - 40, y - 30, i * 130 + 90, y + 30], 200, 340, fill=hx("#dff3ff"), width=5)
+    particulas(d, t, 25)
+    k = ease_out(clamp(t / max(1.0, dur * 0.8)))
+    if a.get("libre"):
+        d.rectangle([60, 900, 300, 1400], outline=hx("#dff3ff", 160), width=8)
+        x = lerp(250, W - 330, k)
+    else:
+        x = W / 2 + 40 + math.sin(t * 0.8) * 140
+        for j in range(12):  # estela
+            xx = x - 320 - j * 70
+            if 0 < xx < W:
+                d.ellipse([xx - 10, 1150 - 10, xx + 10, 1150 + 10], fill=hx("#ffffff", 120 - j * 9))
+    tiburon(d, x, 1150, a.get("s", 0.8), t)
+    if a.get("km"):
+        texto_centrado(d, W / 2, 1450, a["km"], 90 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_tumba_tanque(d, t, dur, P, a):
+    """Otros intentos: tiburón que no come, choca con el vidrio; x roja."""
+    x0, y0, x1, y1 = 140, 760, W - 140, 1450
+    d.rectangle([x0, y0, x1, y1], fill=hx("#1a5c8f", 170), outline=hx("#dff3ff"), width=10)
+    x = lerp(x0 + 350, x1 - 300, 0.5 + 0.5 * math.sin(t * 1.6))
+    tiburon(d, x, 1110, 0.55, t)
+    if t % 1.9 < 0.25:
+        texto_centrado(d, x1 - 40, 1060, "¡PUM!", 60, "#ffffff", borde=6, color_borde="#111111")
+    if a.get("cruz") and t > 1.0:
+        k = clamp((t - 1.0) / 0.4)
+        d.line([(x0 + 60, y0 + 60), (lerp(x0 + 60, x1 - 60, k), lerp(y0 + 60, y1 - 60, k))], fill=hx(P["rojo"]), width=26)
+        if k >= 1:
+            k2 = clamp((t - 1.4) / 0.4)
+            d.line([(x1 - 60, y0 + 60), (lerp(x1 - 60, x0 + 60, k2), lerp(y0 + 60, y1 - 60, k2))], fill=hx(P["rojo"]), width=26)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: palomas
+def paloma(d, cx, cy, s, t, mira=1, cria=0.0, picotea=False, alas=False):
+    """Paloma de ciudad. cria=1 -> pichón con plumón amarillo y pico grande."""
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    def Q(x, y):
+        return (cx + m * x * s, cy + y * s)
+    def box(x0, y0_, x1, y1_):
+        a_, b_ = Q(x0, y0_), Q(x1, y1_)
+        return [min(a_[0], b_[0]), min(a_[1], b_[1]), max(a_[0], b_[0]), max(a_[1], b_[1])]
+    cuerpo = lerp_color("#8a93a6", "#e8d27a", cria)
+    cuello = lerp_color("#4f8a7a", "#e8d27a", cria)
+    pk = (math.sin(t * 8) * 0.5 + 0.5) * 40 if picotea else 0
+    # patas
+    for dx in (-20, 15):
+        d.line([Q(dx, 60), Q(dx + 5, 110)], fill=hx("#e2544a"), width=max(2, int(8 * s)))
+        d.line([Q(dx - 15, 110), Q(dx + 25, 110)], fill=hx("#e2544a"), width=max(2, int(7 * s)))
+    # cola
+    d.polygon([Q(-90, 0), Q(-190, -20), Q(-190, 30), Q(-90, 40)], fill=hx(lerp_color("#5b6275", "#e8d27a", cria)), outline=hx("#111111"))
+    d.ellipse(box(-110, -55, 90, 75), fill=hx(cuerpo), outline=hx("#111111"), width=lw)
+    # ala
+    if alas:
+        al = math.sin(t * 14) * 70
+        d.polygon([Q(-60, -20), Q(40, -20), Q(-40, -130 - al)], fill=hx("#6f788b"), outline=hx("#111111"))
+    else:
+        d.chord(box(-90, -30, 50, 55), 180, 360, fill=hx(lerp_color("#6f788b", "#e0c86a", cria)), outline=hx("#111111"), width=lw)
+        if cria < 0.5:
+            for i in range(2):
+                d.line([Q(-60 + i * 30, 5), Q(-30 + i * 30, 5)], fill=hx("#2b2f3a"), width=max(2, int(6 * s)))
+    # cuello y cabeza
+    hxc, hyc = 75, -60 + pk
+    d.polygon([Q(30, -40), Q(90, -40 + pk * 0.6), Q(100, 10 + pk * 0.3), Q(50, 20)], fill=hx(cuello), outline=hx("#111111"))
+    if cria < 0.5:
+        d.polygon([Q(50, -20), Q(95, -30 + pk * 0.5), Q(98, 0 + pk * 0.3), Q(55, 5)], fill=hx("#9b6bb8"))
+    r = lerp(38, 46, cria)
+    d.ellipse(box(hxc - r, hyc - r, hxc + r, hyc + r), fill=hx(lerp_color("#7a8396", "#e8d27a", cria)), outline=hx("#111111"), width=lw)
+    pico = lerp(30, 55, cria)
+    d.polygon([Q(hxc + r - 6, hyc - 6), Q(hxc + r - 6 + pico, hyc + 4), Q(hxc + r - 6, hyc + 14)], fill=hx(lerp_color("#3a3a3a", "#c9a46a", cria)), outline=hx("#111111"))
+    if cria < 0.5:
+        d.ellipse(box(hxc + r - 14, hyc - 14, hxc + r + 6, hyc - 2), fill=hx("#f2f2f2"))
+    e = Q(hxc + 10, hyc - 10)
+    d.ellipse([e[0] - 9 * s, e[1] - 9 * s, e[0] + 9 * s, e[1] + 9 * s], fill=hx("#ff8a1a" if cria < 0.5 else "#111111"), outline=hx("#111111"))
+    d.ellipse([e[0] - 4 * s, e[1] - 4 * s, e[0] + 4 * s, e[1] + 4 * s], fill=hx("#111111"))
+    if cria > 0.5:  # plumón
+        rnd = random.Random(8)
+        for i in range(14):
+            x, y = Q(rnd.uniform(-90, 80), rnd.uniform(-60, 60))
+            d.line([(x, y), (x + rnd.uniform(-10, 10) * s, y - 18 * s)], fill=hx("#fff2a8"), width=max(1, int(3 * s)))
+
+
+def ciudad_fondo(d, y_suelo=1500, color="#2a3550"):
+    rnd = random.Random(12)
+    x = 0
+    while x < W:
+        w = rnd.randint(110, 190)
+        h = rnd.randint(300, 750)
+        d.rectangle([x, y_suelo - h, x + w - 8, y_suelo], fill=hx(color), outline=hx("#111111"), width=3)
+        for yy in range(int(y_suelo - h + 30), y_suelo - 40, 70):
+            for xx in range(x + 18, x + w - 30, 45):
+                if rnd.random() < 0.5:
+                    d.rectangle([xx, yy, xx + 22, yy + 32], fill=hx("#ffd36b", 150))
+        x += w
+    d.rectangle([0, y_suelo, W, H], fill=hx("#5a5f6b"))
+
+
+def esc_palomas_ciudad(d, t, dur, P, a):
+    ciudad_fondo(d, 1500)
+    for i in range(6):
+        x = 120 + i * 170
+        paloma(d, x, 1470 + (i % 2) * 40, 0.5 * pop(t, 0.1 + i * 0.08), t + i, mira=1 if i % 2 else -1, picotea=True)
+    if a.get("pregunta"):
+        texto_centrado(d, W / 2, 1050, "?", 300 * max(pop(t, 0.6), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_nido_paloma(d, t, dur, P, a):
+    """Nido escondido bajo un puente/cornisa con pichones; padre alimentando."""
+    d.rectangle([0, 560, W, 760], fill=hx("#6b6f7a"), outline=hx("#111111"), width=6)  # viga/puente
+    for i in range(6):
+        d.rectangle([i * 200 + 40, 760, i * 200 + 80, 1300], fill=hx("#555a66"), outline=hx("#111111"), width=4)
+    d.rectangle([60, 1300, W - 60, 1360], fill=hx("#7a7f8a"), outline=hx("#111111"), width=5)  # cornisa
+    d.chord([W / 2 - 260, 1180, W / 2 + 260, 1340], 0, 180, fill=hx("#8a6a3a"), outline=hx("#111111"), width=5)
+    rnd = random.Random(5)
+    for i in range(26):
+        x = W / 2 + rnd.uniform(-240, 240)
+        d.line([(x, 1270 + rnd.uniform(-15, 30)), (x + rnd.uniform(-60, 60), 1260 + rnd.uniform(-10, 20))], fill=hx("#b08a4a"), width=4)
+    crece = a.get("crece", 0.0)
+    if a.get("animar_crece"):
+        crece = ease_out(clamp(t / max(1.0, dur * 0.8)))
+    cria = 1 - clamp(crece * 1.2)
+    sc = lerp(0.45, 0.6, crece)
+    for j, dx in enumerate((-110, 100)):
+        paloma(d, W / 2 + dx, 1215 - 60 * sc, sc * pop(t, 0.1 + j * 0.15), t, mira=1 if j else -1, cria=cria)
+    if a.get("padre"):
+        paloma(d, W / 2 + 330, 1180, 0.55, t, mira=-1, picotea=a.get("alimenta", False))
+        if a.get("alimenta"):
+            for i in range(4):
+                z = (t * 1.2 + i * 0.25) % 1
+                d.ellipse([W / 2 + 270 - z * 120 - 9, 1150 - 9, W / 2 + 270 - z * 120 + 9, 1150 + 9], fill=hx("#fff4d6", int(255 * (1 - z))))
+    if a.get("dias"):
+        texto_centrado(d, W / 2, 900, a["dias"], 110 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1480), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_buche(d, t, dur, P, a):
+    """Paloma grande con el buche brillando: leche de buche."""
+    paloma(d, W / 2 - 40, 1200, 1.5 * pop(t, 0.05, 0.5), t, mira=1)
+    cx, cy = W / 2 - 40 + 95 * 1.5, 1200 - 5 * 1.5
+    r = 55 + 8 * math.sin(t * 4)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#fff4d6", 200), outline=hx(P["dato"]), width=6)
+    filas = a.get("datos", [])
+    for i, txt in enumerate(filas):
+        s = pop(t, 0.5 + i * 0.4)
+        if s > 0.02:
+            etiqueta(d, 300 + i * 480, a.get("y_datos", 1480), txt, s, tam=40)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_cual_joven(d, t, dur, P, a):
+    """Dos palomas iguales: el joven ya parece adulto."""
+    ciudad_fondo(d, 1450, "#334066")
+    paloma(d, W / 2 - 230, 1340, 0.9 * pop(t, 0.1), t, mira=1, picotea=True)
+    paloma(d, W / 2 + 230, 1340, 0.86 * pop(t, 0.3), t + 0.5, mira=-1)
+    if a.get("revela") and t > 1.0:
+        etiqueta(d, W / 2 + 230, 1060, "JOVEN", pop(t, 1.0), fondo_c=P["dato"], tam=40)
+        etiqueta(d, W / 2 - 230, 1060, "ADULTO", pop(t, 1.1), tam=40)
+    elif a.get("pregunta"):
+        texto_centrado(d, W / 2, 1050, "?", 200 * max(pop(t, 0.5), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: cinco especies humanas
+HUMANOS = {
+    "sapiens": dict(alto=1.0, piel="#c98e62", ropa="#3f6bff", ceja=False, nombre="SAPIENS"),
+    "neandertal": dict(alto=0.92, piel="#e0b48a", ropa="#8a5a2b", ceja=True, ancho=1.25, nombre="NEANDERTAL"),
+    "denisovano": dict(alto=0.95, piel="#b07a52", ropa="#5a7a3a", ceja=True, ancho=1.15, nombre="DENISOVANO"),
+    "floresiensis": dict(alto=0.6, piel="#a8734a", ropa="#7a4a8a", ceja=True, nombre="FLORESIENSIS"),
+    "luzonensis": dict(alto=0.68, piel="#9a6a42", ropa="#2f8a7a", ceja=True, nombre="LUZONENSIS"),
+}
+
+
+def humano(d, cx, base, s, tipo="sapiens", alfa=255):
+    """Humano genérico dibujado (no representa a nadie real)."""
+    if s <= 0.02:
+        return
+    h = HUMANOS[tipo]
+    s2 = s * h["alto"]
+    an = h.get("ancho", 1.0)
+    lw = max(2, int(5 * s2))
+    o = hx("#111111", alfa)
+    d.rectangle([cx - 30 * s2 * an, base - 120 * s2, cx - 6 * s2, base], fill=hx("#5a4030", alfa), outline=o, width=lw)
+    d.rectangle([cx + 6 * s2, base - 120 * s2, cx + 30 * s2 * an, base], fill=hx("#5a4030", alfa), outline=o, width=lw)
+    d.rounded_rectangle([cx - 58 * s2 * an, base - 290 * s2, cx + 58 * s2 * an, base - 105 * s2], 26 * s2, fill=hx(h["ropa"], alfa), outline=o, width=lw)
+    for sg in (-1, 1):
+        d.line([(cx + sg * 58 * s2 * an, base - 270 * s2), (cx + sg * 78 * s2 * an, base - 150 * s2)], fill=hx(h["piel"], alfa), width=int(26 * s2))
+    d.ellipse([cx - 48 * s2, base - 400 * s2, cx + 48 * s2, base - 292 * s2], fill=hx(h["piel"], alfa), outline=o, width=lw)
+    d.chord([cx - 52 * s2, base - 410 * s2, cx + 52 * s2, base - 320 * s2], 180, 360, fill=hx("#3a2414", alfa))
+    if h["ceja"]:
+        d.line([(cx - 40 * s2, base - 352 * s2), (cx + 40 * s2, base - 352 * s2)], fill=hx("#3a2414", alfa), width=max(2, int(12 * s2)))
+    for ex in (-17, 17):
+        d.ellipse([cx + (ex - 6) * s2, base - 345 * s2, cx + (ex + 6) * s2, base - 331 * s2], fill=hx("#111111", alfa))
+
+
+def esc_cinco_humanos(d, t, dur, P, a):
+    """Cinco tipos de humanos en fila; los que no están en 'quedan' se desvanecen."""
+    tipos = a.get("tipos", ["neandertal", "denisovano", "sapiens", "floresiensis", "luzonensis"])
+    quedan = a.get("quedan")
+    yb = a.get("y", 1430)
+    d.rectangle([0, yb, W, yb + 14], fill=hx("#ffffff", 60))
+    n = len(tipos)
+    for i, tp in enumerate(tipos):
+        x = W / (n + 1) * (i + 1)
+        s = pop(t, 0.1 + i * 0.15)
+        alfa = 255
+        if quedan is not None and tp not in quedan:
+            alfa = int(255 * (1 - clamp((t - 0.8 - i * 0.2) / 0.6)) * 0.85 + 30)
+        humano(d, x, yb, 0.95 * s, tp, alfa)
+        if a.get("nombres", True) and s > 0.5:
+            d.text((x, yb + 45 + (i % 2) * 42), HUMANOS[tp]["nombre"], font=fuente(26), fill=hx("#ffffff", alfa), anchor="mm", stroke_width=4, stroke_fill=hx("#111111", alfa))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_mapa_humanos(d, t, dur, P, a):
+    """Mapa simplificado del Viejo Mundo con dónde vivía cada tipo de humano."""
+    tierra = "#3f7a4a"
+    d.polygon([(330, 900), (560, 880), (640, 1050), (600, 1300), (520, 1480), (440, 1400), (380, 1150), (300, 1020)], fill=hx(tierra), outline=hx("#111111"))  # África
+    d.polygon([(300, 620), (560, 560), (600, 760), (520, 860), (360, 850), (300, 760)], fill=hx(tierra), outline=hx("#111111"))  # Europa
+    d.polygon([(560, 560), (1000, 520), (1060, 760), (940, 940), (760, 1000), (640, 880), (600, 760)], fill=hx(tierra), outline=hx("#111111"))  # Asia
+    for x, y, r in ((900, 1130, 30), (980, 1060, 25), (1010, 1170, 20)):  # islas
+        d.ellipse([x - r * 1.5, y - r, x + r * 1.5, y + r], fill=hx(tierra), outline=hx("#111111"), width=3)
+    pins = a.get("pins", [["SAPIENS", 480, 1150], ["NEANDERTALES", 420, 700], ["DENISOVANOS", 820, 720], ["FLORES", 900, 1200], ["LUZÓN", 980, 1010]])
+    for i, (txt, x, y) in enumerate(pins):
+        s = pop(t, 0.3 + i * 0.3)
+        if s <= 0.02:
+            continue
+        d.ellipse([x - 18 * s, y - 18 * s, x + 18 * s, y + 18 * s], fill=hx(P["dato"]), outline=hx("#111111"), width=3)
+        d.text((x, y - 45 * s), txt, font=fuente(int(32 * s) + 1), fill=hx("#ffffff"), anchor="mm", stroke_width=4, stroke_fill=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1500), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_adn_mezcla(d, t, dur, P, a):
+    """Doble hélice con un tramo de otro color: ADN neandertal en nosotros."""
+    adn(d, W / 2, 1150, 600, t)
+    k = pop(t, 0.6)
+    if k > 0.02:
+        y = 1150 + 120
+        d.rounded_rectangle([W / 2 - 170, y - 40, W / 2 + 170, y + 40], 14, outline=hx(P["rojo"]), width=8)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, 1540 if a.get("abajo") else 740, a["valor"], 110 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 610), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

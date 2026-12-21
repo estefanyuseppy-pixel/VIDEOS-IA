@@ -1,0 +1,120 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El único tiburón blanco en un acuario (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (tiburón blanco en acuarios). Guion, voz, gráficos y música originales. Fuentes: Monterey Bay Aquarium / NBC News 2005 (liberación tras 198 días); Guinness World Records; Live Science; NBC Bay Area 2011 (fin del programa).",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "blanco?": "dato",
+  "ocho": "dato",
+  "abierto.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué ningún acuario tiene un tiburón blanco?",
+  "Porque casi todos los que lo intentaron fracasaron: los tiburones no comían, y morían en días.",
+  "Solo uno lo logró: el Acuario de Monterey, en California, en 2004.",
+  "Su tiburón blanco aguantó ciento noventa y ocho días. Todo un récord.",
+  "Pero empezó a atacar a otros animales del tanque, y la soltaron en el mar.",
+  "Hoy ese acuario ya no tiene tiburones blancos.",
+  "Su lugar es el océano abierto.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tanque_tiburon",
+   "etiqueta": "¿NINGÚN ACUARIO?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tumba_tanque",
+   "cruz": true,
+   "etiqueta": "FRACASOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "tanque_tiburon",
+   "etiqueta": "MONTEREY, 2004"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "contador",
+   "desde": 0,
+   "hasta": 198,
+   "unidad": "DÍAS: RÉCORD"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mar_abierto",
+   "libre": true,
+   "etiqueta": "DE VUELTA AL MAR"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "tumba_tanque",
+   "etiqueta": "YA NO LOS TIENEN"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "mar_abierto",
+   "etiqueta": "OCÉANO ABIERTO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tiburon"
+  }
+ ],
+ "descripcion_tiktok": "Solo un acuario logró tener un tiburón blanco 🦈 198 días.",
+ "hashtags": "#tiburonblanco #tiburon #acuario #datoscuriosos #oceano",
+ "portada": {
+  "linea1": "198 DÍAS",
+  "linea2": "Y LO SOLTARON",
+  "escena": "tanque_tiburon",
+  "args": {},
+  "etiqueta": "TIBURÓN BLANCO"
+ }
+}

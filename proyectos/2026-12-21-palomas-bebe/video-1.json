@@ -1,0 +1,147 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué nunca ves palomas bebé (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué no se ven palomas bebé). Guion, voz, gráficos y música originales. Fuentes: Audubon (Why do we never see baby pigeons?); Live Science; Mental Floss; datos de leche de buche (proteína y grasa).",
+ "gancho": "¿PALOMAS BEBÉ?",
+ "paleta": {
+  "fondo": [
+   "#243049",
+   "#0a0e18"
+  ],
+  "fondo2": [
+   "#2a3858",
+   "#0c101c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "bebé?": "dato",
+  "semanas": "dato",
+  "buche.": "dato",
+  "adulto,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Ves palomas todos los días. Pero ¿alguna vez has visto una paloma bebé?",
+  "Casi nadie las ha visto. Y no es porque no existan.",
+  "Las palomas hacen sus nidos en lugares escondidos: bajo puentes, en cornisas altas y en edificios viejos.",
+  "Ahí, los pichones se quedan unas cuatro o cinco semanas sin salir del nido.",
+  "Y comen algo rarísimo: leche de buche.",
+  "Es una papilla que el papá y la mamá producen en una bolsa de la garganta, cargada de proteína y grasa.",
+  "Con eso crecen rapidísimo.",
+  "Así que, cuando por fin salen del nido, ya tienen casi el tamaño de un adulto, y plumas de adulto.",
+  "O sea, sí has visto palomas jóvenes. Solo que no las pudiste distinguir.",
+  "¿Tú has visto alguna vez un pichón? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "palomas_ciudad",
+   "pregunta": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "palomas_ciudad",
+   "etiqueta": "SÍ EXISTEN"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "nido_paloma",
+   "padre": true,
+   "etiqueta": "NIDOS ESCONDIDOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "nido_paloma",
+   "dias": "4-5 SEMANAS",
+   "etiqueta": "SIN SALIR"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "buche",
+   "etiqueta": "LECHE DE BUCHE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "buche",
+   "datos": [
+    "PROTEÍNA",
+    "GRASA"
+   ],
+   "etiqueta": "PAPÁ Y MAMÁ"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "nido_paloma",
+   "animar_crece": true,
+   "padre": true,
+   "alimenta": true,
+   "etiqueta": "CRECEN RAPIDÍSIMO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "nido_paloma",
+   "crece": 1.0,
+   "etiqueta": "TAMAÑO DE ADULTO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cual_joven",
+   "revela": true,
+   "etiqueta": "¿CUÁL ES EL JOVEN?"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "paloma"
+  }
+ ],
+ "descripcion_tiktok": "¿Alguna vez viste una paloma bebé? 🐦 Hay una razón.",
+ "hashtags": "#palomas #aves #animales #datoscuriosos #sabiasque #ciencia",
+ "portada": {
+  "linea1": "¿PALOMAS",
+  "linea2": "BEBÉ?",
+  "escena": "nido_paloma",
+  "args": {
+   "padre": true
+  },
+  "etiqueta": "NUNCA LAS VES"
+ }
+}

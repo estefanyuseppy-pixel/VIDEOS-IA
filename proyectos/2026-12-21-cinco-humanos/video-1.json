@@ -1,0 +1,196 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué solo quedamos nosotros (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (otras especies humanas). Guion, voz, gráficos y música originales. Fuentes: Smithsonian Human Origins; National Geographic 2019 (Homo luzonensis); Scientific American (cueva de Denisova); NPR 2024 (mezcla con neandertales). Las causas de su desaparición siguen en debate.",
+ "gancho": "ÉRAMOS 5 TIPOS DE HUMANOS",
+ "paleta": {
+  "fondo": [
+   "#3a2a1a",
+   "#100a05"
+  ],
+  "fondo2": [
+   "#45321f",
+   "#140c06"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "humano": "dato",
+  "cinco": "dato",
+  "neandertales:": "dato",
+  "ciento": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Hace unos cincuenta mil años, no éramos la única especie de humano en la Tierra.",
+  "Había por lo menos cinco tipos de humanos viviendo en el mundo, más o menos al mismo tiempo.",
+  "Nosotros, los sapiens, salimos de África.",
+  "En Europa y el oeste de Asia vivían los neandertales: fuertes, de cejas marcadas, y que también usaban fuego y herramientas.",
+  "En Asia estaban los denisovanos, que conocemos sobre todo por su ADN.",
+  "Y en islas del sudeste asiático había humanos pequeñitos: el de Flores, de alrededor de un metro, y el de Luzón, en Filipinas.",
+  "Hoy solo quedamos nosotros. ¿Qué pasó con los demás?",
+  "Nadie lo sabe con certeza. Se habla de cambios de clima, de competencia con los sapiens, y de grupos muy pequeños.",
+  "Pero no desaparecieron del todo: si tus antepasados no son solo de África, puedes llevar hasta un dos por ciento de ADN neandertal.",
+  "¿Te imaginas convivir con otra especie humana? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cinco_humanos",
+   "nombres": false
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cinco_humanos",
+   "etiqueta": "AL MENOS 5 TIPOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ]
+   ],
+   "etiqueta": "DESDE ÁFRICA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ],
+    [
+     "NEANDERTALES",
+     420,
+     700
+    ]
+   ],
+   "etiqueta": "NEANDERTALES"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ],
+    [
+     "NEANDERTALES",
+     420,
+     700
+    ],
+    [
+     "DENISOVANOS",
+     820,
+     720
+    ]
+   ],
+   "etiqueta": "DENISOVANOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cinco_humanos",
+   "tipos": [
+    "floresiensis",
+    "sapiens",
+    "luzonensis"
+   ],
+   "etiqueta": "HUMANOS PEQUEÑITOS",
+   "sub": "Flores y Luzón"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cinco_humanos",
+   "quedan": [
+    "sapiens"
+   ],
+   "etiqueta": "SOLO QUEDAMOS NOSOTROS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "CLIMA",
+     "?"
+    ],
+    [
+     "COMPETENCIA",
+     "?"
+    ],
+    [
+     "GRUPOS PEQUEÑOS",
+     "?"
+    ]
+   ],
+   "etiqueta": "NADIE LO SABE SEGURO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "adn_mezcla",
+   "valor": "HASTA 2%",
+   "etiqueta": "ADN NEANDERTAL"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿TE IMAGINAS?",
+   "personaje": "neandertal"
+  }
+ ],
+ "descripcion_tiktok": "Hace 50.000 años había al menos 5 tipos de humanos 🧬 Hoy solo quedamos nosotros.",
+ "hashtags": "#historia #evolucion #neandertales #prehistoria #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "ÉRAMOS 5",
+  "linea2": "TIPOS DE HUMANOS",
+  "escena": "cinco_humanos",
+  "args": {
+   "nombres": false
+  },
+  "etiqueta": "¿QUÉ PASÓ?"
+ }
+}
