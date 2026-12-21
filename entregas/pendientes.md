@@ -12,15 +12,15 @@ Cuando confirme, pasar la línea a "Confirmados".
 ## Pendientes
 Nota 18 dic: en el celular de Giuseppe los zips NO se descargan (botón Descargar no aparece).
 Ahora se envían los videos SUELTOS (.mp4, display render), por tandas de un día/lote:
-él escribe "listo" y se manda la siguiente tanda. Los videos sueltos tampoco bajan. NUEVO MÉTODO: página privada "Mis videos para descargar" https://claude.ai/artifact/9ux8MZw3MpSZykRS8nqR5r (slug 482dc227-ccc0-474b-baa9-ea56cde9d269, capacidad downloads; fuente en descargas/index.html, videos en descargas/videos/; subir videos con publish_files en partes <64 MB y añadir el día a DIAS). Orden: 18 dic (descargado) → 17 (descargado) → 15 (en la página desde 18 dic) → 14 lote1 → lote2 → lote3.
-- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14.zip · `empaquetar.py 2026-12-14 lote1 orcas-regalos caracol-zombi brazos-trasplante` (orcas, caracol zombi, brazos)
-- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote2.zip · `empaquetar.py 2026-12-14 lote2 continentes mar-dentro-tierra xolo-mictlan` (continentes, mar, xolo)
-- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado)
-- 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto)
-- 2026-12-19 · entregas/2026-12-19/videos-2026-12-19-lote1.zip · `empaquetar.py 2026-12-19 lote1 aguacate-hueso delfines-duermen pez-remo` (aguacate, delfines, pez remo) — ya en la página de descargas
-- 2026-12-20 · entregas/2026-12-20/videos-2026-12-20-lote1.zip · `empaquetar.py 2026-12-20 lote1 mantis-golpe canas daga-meteorito` (camarón mantis, canas, daga de Tutankamón) — ya en la página de descargas
-- 2026-12-21 · entregas/2026-12-21/videos-2026-12-21-lote1.zip · `empaquetar.py 2026-12-21 lote1 tiburon-blanco palomas-bebe cinco-humanos` (tiburón blanco, palomas bebé, cinco tipos de humanos) — ya en la página de descargas (copias aligeradas, crf 25)
+él escribe "listo" y se manda la siguiente tanda. Los videos sueltos tampoco bajan. NUEVO MÉTODO: página privada "Mis videos para descargar" https://claude.ai/artifact/9ux8MZw3MpSZykRS8nqR5r (slug 482dc227-ccc0-474b-baa9-ea56cde9d269, capacidad downloads; fuente en descargas/index.html, videos en descargas/videos/; subir videos con publish_files en partes <64 MB y añadir el día a DIAS). Orden: 18, 17, 15, 19, 20, 21 dic descargados. Desde 21 dic la página tiene las 3 tandas del 14 dic (último atraso). Los días nuevos se agregan a la página cada mañana.
+- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14.zip · `empaquetar.py 2026-12-14 lote1 orcas-regalos caracol-zombi brazos-trasplante` (orcas, caracol zombi, brazos) — en la página de descargas desde 21 dic (copias aligeradas)
+- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote2.zip · `empaquetar.py 2026-12-14 lote2 continentes mar-dentro-tierra xolo-mictlan` (continentes, mar, xolo) — en la página de descargas desde 21 dic (copias aligeradas)
+- 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado) — en la página de descargas desde 21 dic (copias aligeradas)
 
 ## Confirmados
+- 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto) — descargado 21 dic (página de descargas)
+- 2026-12-19 · entregas/2026-12-19/videos-2026-12-19-lote1.zip · `empaquetar.py 2026-12-19 lote1 aguacate-hueso delfines-duermen pez-remo` (aguacate, delfines, pez remo) — descargado 21 dic (página de descargas)
+- 2026-12-20 · entregas/2026-12-20/videos-2026-12-20-lote1.zip · `empaquetar.py 2026-12-20 lote1 mantis-golpe canas daga-meteorito` (camarón mantis, canas, daga de Tutankamón) — descargado 21 dic (página de descargas)
+- 2026-12-21 · entregas/2026-12-21/videos-2026-12-21-lote1.zip · `empaquetar.py 2026-12-21 lote1 tiburon-blanco palomas-bebe cinco-humanos` (tiburón blanco, palomas bebé, cinco tipos de humanos) — descargado 21 dic (página de descargas)
 - 2026-12-17 · entregas/2026-12-17/videos-2026-12-17-lote1.zip · `empaquetar.py 2026-12-17 lote1 orca-humanos kril cicada-3301` (orca, kril, Cicada 3301) — descargado 18 dic (página de descargas)
 - 2026-12-18 · entregas/2026-12-18/videos-2026-12-18-lote1.zip · `empaquetar.py 2026-12-18 lote1 mamut-mastodonte flamencos-rosados bomba-luna` (mamut, flamencos, bomba en la Luna) — descargado 18 dic (página de descargas)

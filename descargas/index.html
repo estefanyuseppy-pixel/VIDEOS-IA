@@ -39,34 +39,27 @@ button:disabled{opacity:.6}
 <script>
 {
 const DIAS=[
- {dia:"21 dic (nuevos de hoy)",videos:[
-  ["tiburon-blanco-video-1.mp4","Ningún acuario tiene un tiburón blanco · versión 1"],
-  ["tiburon-blanco-video-2.mp4","Ningún acuario tiene un tiburón blanco · versión 2"],
-  ["palomas-bebe-video-1.mp4","¿Por qué no ves palomas bebé? · versión 1"],
-  ["palomas-bebe-video-2.mp4","¿Por qué no ves palomas bebé? · versión 2"],
-  ["cinco-humanos-video-1.mp4","Éramos 5 tipos de humanos · versión 1"],
-  ["cinco-humanos-video-2.mp4","Éramos 5 tipos de humanos · versión 2"]]},
- {dia:"20 dic",videos:[
-  ["mantis-golpe-video-1.mp4","El camarón mantis · versión 1"],
-  ["mantis-golpe-video-2.mp4","El camarón mantis · versión 2"],
-  ["canas-video-1.mp4","¿Por qué salen canas? · versión 1"],
-  ["canas-video-2.mp4","¿Por qué salen canas? · versión 2"],
-  ["daga-meteorito-video-1.mp4","La daga de Tutankamón · versión 1"],
-  ["daga-meteorito-video-2.mp4","La daga de Tutankamón · versión 2"]]},
- {dia:"19 dic",videos:[
-  ["aguacate-hueso-video-1.mp4","El hueso del aguacate · versión 1"],
-  ["aguacate-hueso-video-2.mp4","El hueso del aguacate · versión 2"],
-  ["delfines-duermen-video-1.mp4","Cómo duermen los delfines · versión 1"],
-  ["delfines-duermen-video-2.mp4","Cómo duermen los delfines · versión 2"],
-  ["pez-remo-video-1.mp4","El pez de los terremotos · versión 1"],
-  ["pez-remo-video-2.mp4","El pez de los terremotos · versión 2"]]},
- {dia:"15 dic",videos:[
-  ["trex-escapar-video-1.mp4","¿Puedes escapar de un T. rex? · versión 1"],
-  ["trex-escapar-video-2.mp4","¿Puedes escapar de un T. rex? · versión 2"],
-  ["titan-vivir-video-1.mp4","Vivir en Titán · versión 1"],
-  ["titan-vivir-video-2.mp4","Vivir en Titán · versión 2"],
-  ["hacerse-muerto-video-1.mp4","Animales que se hacen los muertos · versión 1"],
-  ["hacerse-muerto-video-2.mp4","Animales que se hacen los muertos · versión 2"]]}
+ {dia:"14 dic · tanda 1",videos:[
+  ["orcas-regalos-video-1.mp4","Orcas que le regalan comida a humanos · versión 1"],
+  ["orcas-regalos-video-2.mp4","Orcas que le regalan comida a humanos · versión 2"],
+  ["caracol-zombi-video-1.mp4","El caracol zombi · versión 1"],
+  ["caracol-zombi-video-2.mp4","El caracol zombi · versión 2"],
+  ["brazos-trasplante-video-1.mp4","23 años sin brazos: el trasplante · versión 1"],
+  ["brazos-trasplante-video-2.mp4","23 años sin brazos: el trasplante · versión 2"]]},
+ {dia:"14 dic · tanda 2",videos:[
+  ["continentes-video-1.mp4","Por qué Sudamérica y África encajan · versión 1"],
+  ["continentes-video-2.mp4","Por qué Sudamérica y África encajan · versión 2"],
+  ["mar-dentro-tierra-video-1.mp4","Por qué el mar no se escurre a la Tierra · versión 1"],
+  ["mar-dentro-tierra-video-2.mp4","Por qué el mar no se escurre a la Tierra · versión 2"],
+  ["xolo-mictlan-video-1.mp4","El perro que te lleva al Mictlán · versión 1"],
+  ["xolo-mictlan-video-2.mp4","El perro que te lleva al Mictlán · versión 2"]]},
+ {dia:"14 dic · tanda 3",videos:[
+  ["hormigas-tejedoras-video-1.mp4","Hormigas que usan a sus bebés como pegamento · versión 1"],
+  ["hormigas-tejedoras-video-2.mp4","Hormigas que usan a sus bebés como pegamento · versión 2"],
+  ["everest-limite-video-1.mp4","Por qué no hay montañas más altas que el Everest · versión 1"],
+  ["everest-limite-video-2.mp4","Por qué no hay montañas más altas que el Everest · versión 2"],
+  ["delfin-rosado-video-1.mp4","La leyenda del delfín rosado · versión 1"],
+  ["delfin-rosado-video-2.mp4","La leyenda del delfín rosado · versión 2"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");
