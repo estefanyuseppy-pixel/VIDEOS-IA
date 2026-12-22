@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Pan o arroz: culpa del clima (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué medio mundo come pan y el otro arroz). Guion, voz, gráficos y música originales. Fuentes: domesticación del trigo en la Media Luna Fértil (~10.000 años) y del arroz en el valle del Yangtsé (~10.000-8.000 años); Frontiers in Earth Science 2021 (monzón y arroz); Science Advances (cultivos y clima en Asia).",
+ "paleta": {
+  "fondo": [
+   "#2a2a1a",
+   "#0c0c05"
+  ],
+  "fondo2": [
+   "#33331f",
+   "#0e0e06"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "arroz?": "dato",
+  "clima.": "dato",
+  "dos.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué medio mundo come pan, y el otro medio arroz?",
+  "Por el clima.",
+  "El trigo nació en Medio Oriente hace unos diez mil años, y le gustan los climas frescos.",
+  "El arroz nació en China, y necesita calor y mucha agua.",
+  "Por eso muchos campos de arroz se siembran inundados.",
+  "Así, el trigo se fue hacia Europa, y el arroz se quedó en Asia.",
+  "Y nosotros, en Latinoamérica, comemos de los dos.",
+  "¿Pan o arroz? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "pan_arroz",
+   "etiqueta": "¿POR QUÉ?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "campos",
+   "titulos": [
+    [
+     "TRIGO",
+     270
+    ],
+    [
+     "ARROZ",
+     810
+    ]
+   ],
+   "etiqueta": "EL CLIMA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "campos",
+   "modo": "trigo",
+   "etiqueta": "TRIGO: MEDIO ORIENTE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "campos",
+   "modo": "arroz",
+   "etiqueta": "ARROZ: CHINA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "campos",
+   "modo": "arroz",
+   "etiqueta": "CAMPOS INUNDADOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "TRIGO",
+     600,
+     820
+    ],
+    [
+     "ARROZ",
+     930,
+     800
+    ]
+   ],
+   "etiqueta": "CADA UNO EN SU CLIMA",
+   "y_etiqueta": 540
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "pan_arroz",
+   "vs": false,
+   "etiqueta": "NOSOTROS: LOS DOS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "pan_arroz"
+  }
+ ],
+ "descripcion_tiktok": "¿Pan o arroz? 🍞🍚 La culpa es del clima.",
+ "hashtags": "#historia #comida #pan #arroz #datoscuriosos",
+ "portada": {
+  "linea1": "¿PAN",
+  "linea2": "O ARROZ?",
+  "escena": "pan_arroz",
+  "args": {},
+  "etiqueta": "CULPA DEL CLIMA"
+ }
+}

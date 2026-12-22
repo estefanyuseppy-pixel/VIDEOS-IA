@@ -417,6 +417,16 @@ def esc_cta(d, t, dur, P, a):
         paloma(d, W / 2 + 200, 1400, 0.8 * pop(t, 0.4), t, mira=-1, picotea=True)
     elif a.get("personaje") == "neandertal":
         humano(d, W / 2 + 300, 1520, 0.95 * pop(t, 0.4), "neandertal")
+    elif a.get("personaje") == "narval":
+        narval(d, W / 2 - 60, 1420, 0.5 * pop(t, 0.4), t)
+    elif a.get("personaje") == "copo":
+        r = 90 * pop(t, 0.4)
+        for k in range(3):
+            ang = k * math.pi / 3
+            d.line([(W / 2 + 200 - math.cos(ang) * r, 1420 - math.sin(ang) * r), (W / 2 + 200 + math.cos(ang) * r, 1420 + math.sin(ang) * r)], fill=hx("#dff3ff"), width=10)
+    elif a.get("personaje") == "pan_arroz":
+        pan(d, W / 2 - 60, 1420, 0.55 * pop(t, 0.4))
+        plato_arroz(d, W / 2 + 230, 1420, 0.55 * pop(t, 0.5))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -3896,6 +3906,301 @@ def esc_adn_mezcla(d, t, dur, P, a):
         texto_centrado(d, W / 2, 1540 if a.get("abajo") else 740, a["valor"], 110 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 610), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: cero absoluto
+def esc_termometro(d, t, dur, P, a):
+    """Termómetro que baja hasta un valor; muestra °C y K."""
+    cx, top, bot = W / 2 - 160, 680, 1450
+    d.rounded_rectangle([cx - 45, top, cx + 45, bot], 45, fill=hx("#e8eef2"), outline=hx("#111111"), width=6)
+    d.ellipse([cx - 80, bot - 60, cx + 80, bot + 100], fill=hx("#3fa9ff"), outline=hx("#111111"), width=6)
+    nivel = a.get("nivel", 0.05)
+    k = ease_out(clamp(t / 1.4))
+    f = lerp(a.get("desde", 0.7), nivel, k)
+    yv = lerp(bot - 30, top + 40, f)
+    d.rectangle([cx - 22, yv, cx + 22, bot], fill=hx("#3fa9ff"))
+    for i in range(9):
+        y = top + 60 + i * 80
+        d.line([(cx + 45, y), (cx + 75, y)], fill=hx("#ffffff"), width=5)
+    if a.get("valor"):
+        texto_centrado(d, W / 2 + 210, 960, a["valor"], 110 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111", ancho_max=560)
+    if a.get("valor2"):
+        texto_centrado(d, W / 2 + 210, 1110, a["valor2"], 60 * max(pop(t, 0.6), 0.01), "#ffffff", borde=6, color_borde="#111111", ancho_max=560)
+    if t > 0.4:  # escarcha
+        rnd = random.Random(3)
+        for i in range(int(24 * clamp((1 - f) * 1.2))):
+            x, y = rnd.uniform(60, W - 60), rnd.uniform(560, 1500)
+            r = rnd.uniform(6, 14)
+            d.line([(x - r, y), (x + r, y)], fill=hx("#dff3ff", 160), width=3)
+            d.line([(x, y - r), (x, y + r)], fill=hx("#dff3ff", 160), width=3)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_moleculas(d, t, dur, P, a):
+    """Caja con partículas que se mueven; 'frio' de 0 (caliente) a 1 (casi quietas)."""
+    x0, y0, x1, y1 = 140, 720, W - 140, 1460
+    frio = a.get("frio", 0.0)
+    if a.get("enfria"):
+        frio = ease_out(clamp(t / max(1.0, dur * 0.8)))
+    col = lerp_color("#ff6a3d", "#7fd3ff", frio)
+    d.rounded_rectangle([x0, y0, x1, y1], 30, fill=hx("#0d1b2a", 160), outline=hx(col), width=8)
+    rnd = random.Random(9)
+    vel = lerp(1.0, 0.04, frio)
+    for i in range(22):
+        bx, by = rnd.uniform(x0 + 60, x1 - 60), rnd.uniform(y0 + 60, y1 - 60)
+        ph, w = rnd.uniform(0, 6.28), rnd.uniform(3, 7)
+        amp = 70 * vel
+        x = bx + math.sin(t * w + ph) * amp
+        y = by + math.cos(t * w * 1.3 + ph) * amp
+        x, y = clamp((x - x0 - 30) / (x1 - x0 - 60)) * (x1 - x0 - 60) + x0 + 30, clamp((y - y0 - 30) / (y1 - y0 - 60)) * (y1 - y0 - 60) + y0 + 30
+        d.ellipse([x - 24, y - 24, x + 24, y + 24], fill=hx(col), outline=hx("#111111"), width=3)
+        if vel > 0.3:
+            d.line([(x - math.cos(t * w + ph) * 50 * vel, y + math.sin(t * w * 1.3 + ph) * 50 * vel), (x, y)], fill=hx(col, 90), width=6)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_espacio_frio(d, t, dur, P, a):
+    estrellas(d, 120)
+    if a.get("nebulosa"):
+        cx, cy = W / 2, 1100
+        for i in range(6, 0, -1):
+            r = 60 + i * 45 + 10 * math.sin(t + i)
+            d.ellipse([cx - r * 1.6, cy - r * 0.6, cx + r * 1.6, cy + r * 0.6], fill=hx("#7fb8ff", 22 + i * 4))
+        d.polygon([(cx - 420, cy - 200), (cx, cy), (cx - 420, cy + 200)], fill=hx("#a8c8ff", 60))
+        d.polygon([(cx + 420, cy - 200), (cx, cy), (cx + 420, cy + 200)], fill=hx("#a8c8ff", 60))
+        d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=hx("#ffffff"))
+    else:
+        tierra_r = 160 * pop(t, 0.1)
+        if tierra_r > 2:
+            d.ellipse([W / 2 - tierra_r, 1150 - tierra_r, W / 2 + tierra_r, 1150 + tierra_r], fill=hx("#2f6fb5"), outline=hx("#111111"), width=5)
+            d.ellipse([W / 2 - tierra_r * 0.6, 1150 - tierra_r * 0.5, W / 2 + tierra_r * 0.1, 1150 + tierra_r * 0.2], fill=hx("#3f9a4a"))
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 110 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_laser_frio(d, t, dur, P, a):
+    """Laboratorio: láseres que atrapan una nubecita de átomos."""
+    cx, cy = W / 2, 1100
+    d.rounded_rectangle([cx - 300, cy - 300, cx + 300, cy + 300], 40, fill=hx("#1b2733"), outline=hx("#9aa3c0"), width=8)
+    for ang in (0, math.pi / 2, math.pi / 4, -math.pi / 4):
+        dx, dy = math.cos(ang) * 520, math.sin(ang) * 520
+        alfa = int(120 + 60 * math.sin(t * 6 + ang))
+        d.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], fill=hx("#ff3d6a", alfa), width=10)
+    rnd = random.Random(2)
+    enc = clamp(t / 1.5)
+    for i in range(40):
+        r = lerp(240, 50, enc) * rnd.random()
+        ang = rnd.uniform(0, 6.28) + t * 0.5
+        x, y = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=hx("#7fd3ff"))
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1500), a["valor"], 70 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: narval
+def narval(d, cx, cy, s, t, mira=1, colmillo=1.0, color="#9aa6b2"):
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 2) * 12 * s
+    pts = []
+    for k in range(21):
+        f = k / 20
+        pts.append((cx + m * lerp(260, -260, f) * s, cy - 80 * math.sin(math.pi * min(1, f * 1.05 + 0.06)) * s + ond * f))
+    for k in range(20, -1, -1):
+        f = k / 20
+        pts.append((cx + m * lerp(260, -260, f) * s, cy + 70 * math.sin(math.pi * min(1, f * 1.05 + 0.06)) * s + ond * f))
+    d.polygon(pts, fill=hx(color), outline=hx("#111111"))
+    rnd = random.Random(6)
+    for i in range(26):  # manchas
+        x = cx + m * rnd.uniform(-200, 200) * s
+        y = cy + rnd.uniform(-55, 20) * s
+        r = rnd.uniform(5, 12) * s
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#5f6b78"))
+    d.polygon([(cx + m * 260 * s, cy - 10 * s), (cx + m * 260 * s, cy + 30 * s), (cx + m * 200 * s, cy + 10 * s)], fill=hx(color))
+    xc, yc = cx - m * 260 * s, cy + ond
+    d.polygon([(xc, yc), (xc - m * 110 * s, yc - 70 * s), (xc - m * 70 * s, yc), (xc - m * 110 * s, yc + 70 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(cx + m * 60 * s, cy + 50 * s), (cx + m * 10 * s, cy + 120 * s), (cx + m * 110 * s, cy + 55 * s)], fill=hx("#7f8b97"), outline=hx("#111111"))
+    d.ellipse([cx + m * 190 * s - 8 * s, cy - 22 * s, cx + m * 190 * s + 8 * s, cy - 6 * s], fill=hx("#111111"))
+    if colmillo > 0.01:
+        L = 360 * s * colmillo
+        x0, y0 = cx + m * 250 * s, cy - 5 * s
+        x1, y1 = x0 + m * L, y0 - L * 0.18
+        d.polygon([(x0, y0 - 12 * s), (x1, y1), (x0, y0 + 12 * s)], fill=hx("#f3ead2"), outline=hx("#111111"))
+        for j in range(1, 12):  # espiral
+            f = j / 12
+            x, y = lerp(x0, x1, f), lerp(y0, y1, f)
+            w = 12 * s * (1 - f)
+            d.line([(x - m * 6 * s, y - w), (x + m * 6 * s, y + w)], fill=hx("#b8a77a"), width=max(1, int(3 * s)))
+
+
+def hielo_artico(d, y=640):
+    d.rectangle([0, y, W, H], fill=hx("#0f4c7a", 150))
+    rnd = random.Random(4)
+    for i in range(6):
+        x = rnd.uniform(-60, W)
+        w = rnd.uniform(140, 300)
+        d.polygon([(x, y), (x + w, y), (x + w - 30, y + 40), (x + 20, y + 40)], fill=hx("#eaf6ff"), outline=hx("#9fc3d9"))
+
+
+def esc_narval(d, t, dur, P, a):
+    hielo_artico(d, a.get("y_hielo", 620))
+    particulas(d, t, 20)
+    k = a.get("colmillo", 1.0)
+    if a.get("crece"):
+        k = ease_out(clamp((t - 0.3) / 1.4))
+    narval(d, a.get("x", W / 2 - 200), a.get("y", 1150), a.get("s", 0.85) * pop(t, 0.05, 0.5), t, colmillo=k)
+    if a.get("metros"):
+        x0 = W / 2 - 200 + 250 * 0.85
+        d.line([(x0, 1290), (x0 + 306, 1235)], fill=hx(P["dato"]), width=6)
+        texto_centrado(d, x0 + 160, 1330, a["metros"], 64 * max(pop(t, 0.6), 0.01), P["dato"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_diente(d, t, dur, P, a):
+    """Corte del colmillo: es un diente con nervio por dentro."""
+    cx, cy = W / 2, 1100
+    L = 380
+    d.polygon([(cx - 120, cy - L), (cx + 120, cy - L), (cx + 60, cy + L), (cx - 60, cy + L)], fill=hx("#f3ead2"), outline=hx("#111111"))
+    d.polygon([(cx - 40, cy - L + 40), (cx + 40, cy - L + 40), (cx + 18, cy + L - 20), (cx - 18, cy + L - 20)], fill=hx("#ff8a8a"))
+    if a.get("nervios"):
+        k = clamp(t / 1.2)
+        rnd = random.Random(1)
+        for i in range(18):
+            y = cy - L + 80 + i * 38
+            if (i / 18) > k:
+                break
+            w = lerp(110, 50, i / 18)
+            dx = rnd.choice((-1, 1))
+            d.line([(cx, y), (cx + dx * w, y - 20)], fill=hx(P["dato"]), width=4)
+            if 0.5 < math.sin(t * 8 + i) :
+                d.ellipse([cx + dx * w - 8, y - 28, cx + dx * w + 8, y - 12], fill=hx("#ffffff"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_duelo_narvales(d, t, dur, P, a):
+    hielo_artico(d, 620)
+    k = 0.5 + 0.5 * math.sin(t * 2)
+    narval(d, W / 2 - 330 + 30 * k, 1080, 0.55, t, mira=1)
+    narval(d, W / 2 + 330 - 30 * k, 1180, 0.55, t + 1, mira=-1)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_unicornio(d, t, dur, P, a):
+    """Mercado antiguo: colmillo vendido como 'cuerno de unicornio'."""
+    d.rectangle([140, 1250, W - 140, 1330], fill=hx("#6b4a2a"), outline=hx("#111111"), width=5)
+    for x in (180, W - 180):
+        d.rectangle([x - 20, 1330, x + 20, 1560], fill=hx("#5a3d22"), outline=hx("#111111"), width=4)
+    ang = -0.12
+    L = 760 * pop(t, 0.1)
+    x0, y0 = W / 2 - L / 2, 1220
+    x1, y1 = W / 2 + L / 2, 1220 + L * ang
+    if L > 10:
+        d.polygon([(x0, y0 - 18), (x1, y1), (x0, y0 + 18)], fill=hx("#f3ead2"), outline=hx("#111111"))
+        for j in range(1, 14):
+            f = j / 14
+            x, y = lerp(x0, x1, f), lerp(y0, y1, f)
+            w = 18 * (1 - f)
+            d.line([(x - 8, y - w), (x + 8, y + w)], fill=hx("#b8a77a"), width=3)
+    if a.get("precio"):
+        etiqueta(d, W / 2 + 230, 1060, a["precio"], pop(t, 0.6), fondo_c="#ffd36b", tam=40)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: pan y arroz
+def trigo(d, x, base, s, t=0):
+    sway = math.sin(t * 2 + x) * 8 * s
+    d.line([(x, base), (x + sway, base - 260 * s)], fill=hx("#c9a24a"), width=max(2, int(6 * s)))
+    for i in range(7):
+        y = base - 200 * s - i * 18 * s
+        for sg in (-1, 1):
+            d.ellipse([x + sway + sg * 10 * s - 9 * s, y - 13 * s, x + sway + sg * 10 * s + 9 * s, y + 13 * s], fill=hx("#e8c25a"), outline=hx("#8a6a1a"))
+
+
+def arroz_planta(d, x, base, s, t=0):
+    sway = math.sin(t * 2 + x) * 6 * s
+    for k in (-1, 0, 1):
+        d.line([(x, base), (x + k * 40 * s + sway, base - 230 * s)], fill=hx("#4f9a3f"), width=max(2, int(6 * s)))
+    for i in range(6):
+        y = base - 210 * s + i * 16 * s
+        d.ellipse([x + 40 * s + sway + i * 6 * s - 7 * s, y - 10 * s, x + 40 * s + sway + i * 6 * s + 7 * s, y + 10 * s], fill=hx("#e8e0b0"), outline=hx("#8a7a3a"))
+
+
+def esc_campos(d, t, dur, P, a):
+    """Dos campos: trigo en tierra seca / arroz en agua con lluvia."""
+    modo = a.get("modo", "ambos")
+    yb = 1450
+    if modo in ("ambos", "trigo"):
+        x0, x1 = (0, W / 2) if modo == "ambos" else (0, W)
+        d.rectangle([x0, yb, x1, H], fill=hx("#8a6a3a"))
+        n = 5 if modo == "ambos" else 9
+        for i in range(n):
+            trigo(d, x0 + 60 + i * (x1 - x0 - 120) / max(1, n - 1), yb, 1.2, t)
+        if a.get("sol", True):
+            r = 70
+            sx = x0 + (x1 - x0) / 2
+            d.ellipse([sx - r, 780 - r, sx + r, 780 + r], fill=hx("#ffcc33"))
+    if modo in ("ambos", "arroz"):
+        x0, x1 = (W / 2, W) if modo == "ambos" else (0, W)
+        d.rectangle([x0, yb - 40, x1, H], fill=hx("#3a7ab5", 200))
+        n = 5 if modo == "ambos" else 9
+        for i in range(n):
+            arroz_planta(d, x0 + 60 + i * (x1 - x0 - 120) / max(1, n - 1), yb, 1.2, t)
+        rnd = random.Random(5)
+        for i in range(30 if modo == "arroz" else 16):  # lluvia
+            x = rnd.uniform(x0 + 10, x1 - 10)
+            y = (rnd.uniform(700, 1500) + t * 700) % 800 + 700
+            d.line([(x, y), (x - 8, y + 34)], fill=hx("#9fd0ff", 170), width=4)
+    if modo == "ambos":
+        d.line([(W / 2, 700), (W / 2, H)], fill=hx("#ffffff", 120), width=4)
+    for txt, x in a.get("titulos", []):
+        etiqueta(d, x, 1000, txt, pop(t, 0.4), tam=42)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def pan(d, cx, cy, s):
+    if s <= 0.02:
+        return
+    d.chord([cx - 170 * s, cy - 120 * s, cx + 170 * s, cy + 80 * s], 180, 360, fill=hx("#d9953f"), outline=hx("#111111"), width=5)
+    d.rectangle([cx - 170 * s, cy - 20 * s, cx + 170 * s, cy + 40 * s], fill=hx("#d9953f"), outline=hx("#111111"), width=5)
+    for i in range(3):
+        x = cx - 80 * s + i * 80 * s
+        d.line([(x - 25 * s, cy - 70 * s), (x + 25 * s, cy - 40 * s)], fill=hx("#f2c27a"), width=max(2, int(8 * s)))
+
+
+def plato_arroz(d, cx, cy, s):
+    if s <= 0.02:
+        return
+    d.ellipse([cx - 160 * s, cy - 90 * s, cx + 160 * s, cy + 70 * s], fill=hx("#f7f4ea"), outline=hx("#111111"), width=4)
+    d.chord([cx - 175 * s, cy - 100 * s, cx + 175 * s, cy + 140 * s], 0, 180, fill=hx("#3f6bff"), outline=hx("#111111"), width=5)
+    rnd = random.Random(2)
+    for i in range(30):
+        x, y = cx + rnd.uniform(-130, 130) * s, cy + rnd.uniform(-90, 10) * s
+        if (x - cx) ** 2 / (150 * s) ** 2 + (y - cy + 30 * s) ** 2 / (90 * s) ** 2 < 1:
+            d.ellipse([x - 7 * s, y - 3 * s, x + 7 * s, y + 3 * s], fill=hx("#e0dccb"))
+
+
+def esc_pan_arroz(d, t, dur, P, a):
+    izq, der = a.get("izq", True), a.get("der", True)
+    if izq:
+        pan(d, W / 2 - 280 if der else W / 2, 1150, (0.85 if der else 1.5) * pop(t, 0.1))
+    if der:
+        plato_arroz(d, W / 2 + 280 if izq else W / 2, 1150, (0.85 if izq else 1.5) * pop(t, 0.3))
+    if izq and der and a.get("vs", True):
+        texto_centrado(d, W / 2, 1140, "VS", 90 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

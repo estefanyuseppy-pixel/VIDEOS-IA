@@ -1,0 +1,148 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué nada es más frío que −273 °C (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué nada es más frío que −273 °C). Guion, voz, gráficos y música originales. Fuentes: NIST; ESA (nebulosa Bumerán, ~1 K); NASA (fondo cósmico ~2,7 K); Live Science y Space.com (récords de frío en laboratorio).",
+ "gancho": "EL FRÍO TIENE LÍMITE",
+ "paleta": {
+  "fondo": [
+   "#0b2a4a",
+   "#020a16"
+  ],
+  "fondo2": [
+   "#0d3360",
+   "#030c1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "grados.": "dato",
+  "lento.": "dato",
+  "absoluto.": "dato",
+  "Bumerán,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Puedes calentar algo casi sin límite. Pero hay un frío que nada en el universo puede pasar: menos doscientos setenta y tres grados.",
+  "Para entenderlo, hay que saber qué es la temperatura.",
+  "Todo está hecho de partículas que se mueven y vibran. Mientras más rápido se mueven, más caliente está algo.",
+  "Si enfrías algo, sus partículas se mueven cada vez más lento.",
+  "Y llega un punto en que ya no se pueden frenar más: menos doscientos setenta y tres coma quince grados. El cero absoluto.",
+  "No hay nada más frío, porque no se le puede quitar más movimiento que ese mínimo.",
+  "Ni el espacio llega ahí: el fondo del universo está a unos menos doscientos setenta grados.",
+  "El lugar natural más frío que conocemos es la nebulosa Bumerán, a unos menos doscientos setenta y dos.",
+  "Y en laboratorios, con láseres, han enfriado átomos a una mínima fracción de grado del cero absoluto. Pero llegar exacto, nadie lo ha logrado.",
+  "¿Sabías que el frío tenía un límite? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "termometro",
+   "desde": 0.9,
+   "nivel": 0.05
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "termometro",
+   "desde": 0.6,
+   "nivel": 0.5,
+   "etiqueta": "¿QUÉ ES LA TEMPERATURA?"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "moleculas",
+   "frio": 0,
+   "etiqueta": "CALOR = MOVIMIENTO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "moleculas",
+   "enfria": true,
+   "etiqueta": "AL ENFRIAR"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "termometro",
+   "valor": "−273,15 °C",
+   "valor2": "0 KELVIN",
+   "etiqueta": "CERO ABSOLUTO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "moleculas",
+   "frio": 1,
+   "etiqueta": "EL MÍNIMO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "espacio_frio",
+   "valor": "−270 °C",
+   "etiqueta": "EL ESPACIO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "espacio_frio",
+   "nebulosa": true,
+   "valor": "−272 °C",
+   "etiqueta": "NEBULOSA BUMERÁN"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "laser_frio",
+   "valor": "CASI, PERO NUNCA EXACTO",
+   "etiqueta": "LÁSERES"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "copo"
+  }
+ ],
+ "descripcion_tiktok": "El frío tiene un límite 🥶 −273,15 °C, y nada puede pasarlo.",
+ "hashtags": "#ciencia #fisica #ceroabsoluto #espacio #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "EL FRÍO",
+  "linea2": "TIENE LÍMITE",
+  "escena": "termometro",
+  "args": {
+   "valor": "−273 °C"
+  },
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

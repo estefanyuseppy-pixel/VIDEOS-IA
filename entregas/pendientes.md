@@ -17,6 +17,7 @@ Ahora se envían los videos SUELTOS (.mp4, display render), por tandas de un dí
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote2.zip · `empaquetar.py 2026-12-14 lote2 continentes mar-dentro-tierra xolo-mictlan` (continentes, mar, xolo) — en la página de descargas desde 21 dic (copias aligeradas)
 - 2026-12-14 · entregas/2026-12-14/videos-2026-12-14-lote3.zip · `empaquetar.py 2026-12-14 lote3 hormigas-tejedoras everest-limite delfin-rosado` (hormigas, Everest, delfín rosado) — en la página de descargas desde 21 dic (copias aligeradas)
 
+- 2026-12-22 · entregas/2026-12-22/videos-2026-12-22-lote1.zip · `empaquetar.py 2026-12-22 lote1 cero-absoluto narval-diente pan-arroz` (cero absoluto, narval, pan o arroz) — en la página de descargas (copias aligeradas)
 ## Confirmados
 - 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto) — descargado 21 dic (página de descargas)
 - 2026-12-19 · entregas/2026-12-19/videos-2026-12-19-lote1.zip · `empaquetar.py 2026-12-19 lote1 aguacate-hueso delfines-duermen pez-remo` (aguacate, delfines, pez remo) — descargado 21 dic (página de descargas)

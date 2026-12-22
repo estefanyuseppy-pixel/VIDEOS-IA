@@ -1,0 +1,139 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El narval y su diente gigante (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (el diente del narval). Guion, voz, gráficos y música originales. Fuentes: Nweeia y otros, The Anatomical Record 2014; Harvard Gazette (2005 y 2014); PBS NOVA (debate sobre su función); historia del comercio de 'cuernos de unicornio'.",
+ "gancho": "NO ES UN CUERNO",
+ "paleta": {
+  "fondo": [
+   "#0d3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0f4468",
+   "#03121e"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "diente.": "dato",
+  "espiral.": "dato",
+  "nervios.": "dato",
+  "unicornio,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Este animal tiene un cuerno de casi tres metros. Y no es un cuerno: es un diente.",
+  "Es el narval, una ballena que vive en las aguas heladas del Ártico.",
+  "Ese colmillo le crece desde la mandíbula de arriba, atraviesa el labio, y sale en espiral.",
+  "Casi siempre lo tienen los machos. Algunas hembras también, y muy pocos narvales tienen dos.",
+  "Y por dentro no es un hueso muerto: tiene nervios.",
+  "Un estudio de 2014 encontró que puede notar cambios en el agua, como la cantidad de sal.",
+  "Otros científicos creen que sirve sobre todo para lucirse ante las hembras y competir con otros machos. Puede que sirva para las dos cosas.",
+  "Y en la Edad Media, en Europa, estos colmillos se vendían como cuernos de unicornio, por precios altísimos.",
+  "El unicornio sí existía. Solo que vivía en el mar.",
+  "¿Lo habías visto antes? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "narval",
+   "metros": "~2,7 m"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "narval",
+   "etiqueta": "NARVAL",
+   "sub": "ballena del Ártico"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "narval",
+   "crece": true,
+   "etiqueta": "ATRAVIESA EL LABIO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "duelo_narvales",
+   "etiqueta": "SOBRE TODO MACHOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "diente",
+   "etiqueta": "TIENE NERVIOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "diente",
+   "nervios": true,
+   "etiqueta": "ESTUDIO 2014",
+   "sub": "nota la sal del agua"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "duelo_narvales",
+   "etiqueta": "¿PARA LUCIRSE?"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "unicornio",
+   "precio": "«UNICORNIO»",
+   "etiqueta": "EDAD MEDIA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "narval",
+   "etiqueta": "EL UNICORNIO DEL MAR"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿LO SABÍAS?",
+   "personaje": "narval"
+  }
+ ],
+ "descripcion_tiktok": "No es un cuerno: es un diente de casi 3 metros 🦷🐋 El narval.",
+ "hashtags": "#narval #animales #oceano #artico #datoscuriosos #sabiasque #unicornio",
+ "portada": {
+  "linea1": "NO ES",
+  "linea2": "UN CUERNO",
+  "escena": "narval",
+  "args": {},
+  "etiqueta": "ES UN DIENTE"
+ }
+}

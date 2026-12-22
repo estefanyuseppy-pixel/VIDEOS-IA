@@ -1,0 +1,111 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El diente del narval (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (el diente del narval). Guion, voz, gráficos y música originales. Fuentes: Nweeia y otros, The Anatomical Record 2014; Harvard Gazette (2005 y 2014); PBS NOVA (debate sobre su función); historia del comercio de 'cuernos de unicornio'.",
+ "paleta": {
+  "fondo": [
+   "#0d3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0f4468",
+   "#03121e"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "metros?": "dato",
+  "diente": "dato",
+  "unicornio.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué el narval tiene un diente de casi tres metros?",
+  "Este animal vive en el Ártico, entre el hielo.",
+  "Y ese colmillo no es un cuerno: es un diente que atraviesa su labio y crece en espiral.",
+  "Tiene nervios por dentro, y puede notar cambios en el agua, como la sal.",
+  "Casi siempre lo tienen los machos, que lo usarían para lucirse y competir.",
+  "En la Edad Media, en Europa, se vendían como cuernos de unicornio.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "narval",
+   "metros": "~2,7 m"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "narval",
+   "etiqueta": "EL ÁRTICO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "narval",
+   "crece": true,
+   "etiqueta": "UN DIENTE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "diente",
+   "nervios": true,
+   "etiqueta": "CON NERVIOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "duelo_narvales",
+   "etiqueta": "MACHOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "unicornio",
+   "precio": "«UNICORNIO»",
+   "etiqueta": "EDAD MEDIA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "narval"
+  }
+ ],
+ "descripcion_tiktok": "El 'cuerno' del narval es un diente 🦷 Y tiene nervios.",
+ "hashtags": "#narval #animales #datoscuriosos #oceano #artico",
+ "portada": {
+  "linea1": "EL UNICORNIO",
+  "linea2": "DEL MAR",
+  "escena": "narval",
+  "args": {},
+  "etiqueta": "NARVAL"
+ }
+}

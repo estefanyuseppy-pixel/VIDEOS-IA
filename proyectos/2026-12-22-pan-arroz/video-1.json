@@ -1,0 +1,177 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué medio mundo come pan y el otro arroz (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué medio mundo come pan y el otro arroz). Guion, voz, gráficos y música originales. Fuentes: domesticación del trigo en la Media Luna Fértil (~10.000 años) y del arroz en el valle del Yangtsé (~10.000-8.000 años); Frontiers in Earth Science 2021 (monzón y arroz); Science Advances (cultivos y clima en Asia).",
+ "gancho": "PAN O ARROZ",
+ "paleta": {
+  "fondo": [
+   "#2a2a1a",
+   "#0c0c05"
+  ],
+  "fondo2": [
+   "#33331f",
+   "#0e0e06"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "gusto.": "dato",
+  "trigo.": "dato",
+  "arroz.": "dato",
+  "monzón.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Medio mundo come pan, y el otro medio come arroz. Y no fue por gusto.",
+  "Todo empezó hace unos diez mil años, cuando los humanos comenzaron a cultivar.",
+  "En Medio Oriente, en una zona llamada la Media Luna Fértil, domesticaron el trigo.",
+  "Y en China, cerca del río Yangtsé, domesticaron el arroz.",
+  "Y cada planta necesita un clima distinto.",
+  "El trigo prefiere inviernos frescos y lluvia moderada. Por eso se extendió hacia Europa y el norte de África.",
+  "El arroz necesita calor y mucha agua, como la de las lluvias del monzón. Por eso se quedó sobre todo en el sur y el este de Asia.",
+  "Así, cada región armó su comida alrededor de su grano.",
+  "Y en Latinoamérica, que recibió los dos mucho después, comemos de ambos.",
+  "¿Tú eres más de pan o de arroz? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "pan_arroz"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "campos",
+   "titulos": [
+    [
+     "TRIGO",
+     270
+    ],
+    [
+     "ARROZ",
+     810
+    ]
+   ],
+   "etiqueta": "HACE ~10.000 AÑOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "TRIGO",
+     600,
+     820
+    ]
+   ],
+   "etiqueta": "MEDIA LUNA FÉRTIL",
+   "y_etiqueta": 1500
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "TRIGO",
+     600,
+     820
+    ],
+    [
+     "ARROZ",
+     930,
+     800
+    ]
+   ],
+   "etiqueta": "RÍO YANGTSÉ, CHINA",
+   "y_etiqueta": 1500
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "campos",
+   "titulos": [
+    [
+     "TRIGO",
+     270
+    ],
+    [
+     "ARROZ",
+     810
+    ]
+   ],
+   "etiqueta": "DOS CLIMAS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "campos",
+   "modo": "trigo",
+   "etiqueta": "FRESCO Y MODERADO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "campos",
+   "modo": "arroz",
+   "etiqueta": "CALOR Y MUCHA AGUA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "pan_arroz",
+   "etiqueta": "CADA UNO CON SU GRANO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "pan_arroz",
+   "vs": false,
+   "etiqueta": "LATINOAMÉRICA: LOS DOS"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "pan_arroz"
+  }
+ ],
+ "descripcion_tiktok": "Medio mundo come pan y el otro medio arroz 🍞🍚 No fue por gusto.",
+ "hashtags": "#historia #comida #pan #arroz #datoscuriosos #sabiasque #cultura",
+ "portada": {
+  "linea1": "¿PAN",
+  "linea2": "O ARROZ?",
+  "escena": "pan_arroz",
+  "args": {},
+  "etiqueta": "NO FUE POR GUSTO"
+ }
+}

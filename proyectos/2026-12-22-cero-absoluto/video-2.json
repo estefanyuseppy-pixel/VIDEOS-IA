@@ -1,0 +1,119 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El límite del frío (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué nada es más frío que −273 °C). Guion, voz, gráficos y música originales. Fuentes: NIST; ESA (nebulosa Bumerán, ~1 K); NASA (fondo cósmico ~2,7 K); Live Science y Space.com (récords de frío en laboratorio).",
+ "paleta": {
+  "fondo": [
+   "#0b2a4a",
+   "#020a16"
+  ],
+  "fondo2": [
+   "#0d3360",
+   "#030c1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "grados?": "dato",
+  "movimiento:": "dato",
+  "absoluto.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué nada puede estar más frío que menos doscientos setenta y tres grados?",
+  "Porque el calor es movimiento: las partículas de todo vibran.",
+  "Al enfriar, se mueven cada vez más lento.",
+  "Y a menos doscientos setenta y tres coma quince grados llegan a su mínimo. Es el cero absoluto.",
+  "Ni el espacio llega tan bajo: está a unos menos doscientos setenta.",
+  "Y en laboratorios se han acercado muchísimo, pero nunca lo han alcanzado.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "termometro",
+   "valor": "−273 °C",
+   "etiqueta": "EL LÍMITE"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "moleculas",
+   "frio": 0,
+   "etiqueta": "CALOR = MOVIMIENTO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "moleculas",
+   "enfria": true,
+   "etiqueta": "AL ENFRIAR"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "termometro",
+   "valor": "−273,15 °C",
+   "valor2": "0 KELVIN",
+   "etiqueta": "CERO ABSOLUTO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "espacio_frio",
+   "valor": "−270 °C",
+   "y_valor": 1400,
+   "etiqueta": "EL ESPACIO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "laser_frio",
+   "valor": "CASI, PERO NUNCA",
+   "y_valor": 1450,
+   "etiqueta": "LABORATORIO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "copo"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué nada es más frío que −273 °C? 🥶",
+ "hashtags": "#ciencia #fisica #ceroabsoluto #datoscuriosos #espacio",
+ "portada": {
+  "linea1": "−273 °C",
+  "linea2": "EL LÍMITE",
+  "escena": "moleculas",
+  "args": {
+   "frio": 1
+  },
+  "etiqueta": "CERO ABSOLUTO"
+ }
+}
