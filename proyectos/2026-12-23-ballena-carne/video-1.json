@@ -1,0 +1,175 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué casi nadie come ballena (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué casi nadie come ballena). Guion, voz, gráficos y música originales. Fuentes: NRDC 'Commercial Whaling 101'; Comisión Ballenera Internacional (moratoria aprobada en 1982, vigente desde 1986); EIA; encuesta 2006 en Japón; Universidad de Washington SMEA.",
+ "gancho": "¿POR QUÉ NADIE LA COME?",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "come.": "dato",
+  "aceite,": "dato",
+  "1986": "dato",
+  "protege,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Una ballena puede tener más carne que muchísimas vacas juntas. Y aun así, casi nadie en el mundo la come.",
+  "La caza de ballenas creció sobre todo por su aceite, no por su carne.",
+  "En los años 1800, ese aceite se usaba para encender lámparas, y para hacer jabones y velas.",
+  "Con barcos y arpones cada vez más modernos, cazaron tantas que muchas especies quedaron al borde de desaparecer.",
+  "Por eso, en 1986 empezó una pausa mundial a la caza comercial de ballenas.",
+  "Hoy solo unos pocos países las siguen cazando, como Japón, Noruega e Islandia.",
+  "Y aun allí, la mayoría de la gente casi nunca come carne de ballena.",
+  "En Japón, una encuesta encontró que la gran mayoría rara vez o nunca la come.",
+  "Hoy, para casi todo el mundo, la ballena es un animal que se protege, no una comida.",
+  "¿Sabías que todavía se cazan? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "ballena_nada"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "lampara",
+   "etiqueta": "POR SU ACEITE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "lampara",
+   "grande": "AÑOS 1800",
+   "etiqueta": "LÁMPARAS, JABÓN, VELAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ballena_nada",
+   "s": 0.6,
+   "etiqueta": "CASI DESAPARECEN"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ballena_nada",
+   "grande": "1986",
+   "etiqueta": "PAUSA MUNDIAL",
+   "sub": "a la caza comercial"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "ISLANDIA",
+     260,
+     600
+    ],
+    [
+     "NORUEGA",
+     480,
+     610
+    ],
+    [
+     "JAPÓN",
+     980,
+     800
+    ]
+   ],
+   "etiqueta": "AÚN CAZAN",
+   "y_etiqueta": 1500
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "JAPÓN",
+     "MUY POCO"
+    ],
+    [
+     "NORUEGA",
+     "MUY POCO"
+    ],
+    [
+     "ISLANDIA",
+     "MUY POCO"
+    ]
+   ],
+   "etiqueta": "¿QUIÉN LA COME?"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "RARA VEZ O NUNCA LA COME",
+     "95%"
+    ]
+   ],
+   "etiqueta": "ENCUESTA EN JAPÓN, 2006"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "ballena_nada",
+   "etiqueta": "UN ANIMAL QUE SE PROTEGE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "ballena"
+  }
+ ],
+ "descripcion_tiktok": "Tiene más carne que muchas vacas, pero casi nadie come ballena 🐋 ¿Por qué?",
+ "hashtags": "#ballenas #historia #oceano #animales #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "¿POR QUÉ NADIE",
+  "linea2": "COME BALLENA?",
+  "escena": "ballena_nada",
+  "args": {},
+  "etiqueta": "LA HISTORIA"
+ }
+}

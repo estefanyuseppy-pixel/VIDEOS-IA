@@ -1,0 +1,116 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Todo se vuelve cangrejo (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (carcinización). Guion, voz, gráficos y música originales. Fuentes: Scientific American ('Why do animals keep evolving into crabs?'); Cunningham y otros, Nature 1992 (cangrejo real y ermitaños); Scholtz 2014 (evolución de los cangrejos).",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "cangrejos?": "dato",
+  "cinco": "dato",
+  "ermitaños.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué la evolución no deja de fabricar cangrejos?",
+  "Animales de cuerpo largo, parecidos a langostas, terminan con forma de cangrejo.",
+  "Su cuerpo se aplana, y la cola se esconde debajo.",
+  "Ya ha pasado por separado al menos cinco veces.",
+  "El cangrejo real, por ejemplo, viene de parientes de los cangrejos ermitaños.",
+  "Se cree que la forma de cangrejo los protege y les ayuda a esconderse.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cangrejizar",
+   "forma": 1.0,
+   "etiqueta": "¿OTRO CANGREJO?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cangrejizar",
+   "forma": 0.0,
+   "etiqueta": "ANTES"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cangrejizar",
+   "etiqueta": "SE APLANA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cinco_cangrejos",
+   "etiqueta": "AL MENOS 5 VECES"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "cangrejizar",
+   "forma": 0.25,
+   "concha": true,
+   "etiqueta": "PARIENTE ERMITAÑO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ventaja_cangrejo",
+   "datos": [
+    "SE ESCONDE",
+    "SE PROTEGE"
+   ],
+   "etiqueta": "LA VENTAJA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "cangrejo"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué la evolución no deja de fabricar cangrejos? 🦀",
+ "hashtags": "#cangrejos #evolucion #animales #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "TODO SE VUELVE",
+  "linea2": "CANGREJO",
+  "escena": "cinco_cangrejos",
+  "args": {},
+  "etiqueta": "5 VECES"
+ }
+}

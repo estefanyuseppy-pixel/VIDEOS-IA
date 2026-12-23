@@ -1,0 +1,147 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La evolución no deja de fabricar cangrejos (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (carcinización). Guion, voz, gráficos y música originales. Fuentes: Scientific American ('Why do animals keep evolving into crabs?'); Cunningham y otros, Nature 1992 (cangrejo real y ermitaños); Scholtz 2014 (evolución de los cangrejos).",
+ "gancho": "TODO SE VUELVE CANGREJO",
+ "paleta": {
+  "fondo": [
+   "#0b3a5a",
+   "#02101c"
+  ],
+  "fondo2": [
+   "#0d4060",
+   "#030e1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "cangrejos.": "dato",
+  "carcinización.": "dato",
+  "cinco": "dato",
+  "ermitaños.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "La evolución tiene una obsesión rara: convertir animales en cangrejos.",
+  "Tiene hasta nombre: carcinización. Viene de la palabra griega para cangrejo.",
+  "Pasa así: un crustáceo de cuerpo largo y con cola, parecido a una langosta, va cambiando durante millones de años.",
+  "El cuerpo se aplana y se ensancha, y la cola se dobla y se esconde debajo.",
+  "Y ha pasado por separado al menos cinco veces, en grupos distintos de crustáceos.",
+  "Por ejemplo, el cangrejo real no es un cangrejo verdadero: según estudios de ADN, viene de antepasados parecidos a los cangrejos ermitaños.",
+  "¿Por qué tanto cangrejo? No se sabe del todo. Se cree que un cuerpo plano, con la cola protegida, ayuda a esconderse en grietas y a moverse rápido.",
+  "Y ojo: algunos grupos también hicieron el camino contrario, y dejaron de parecer cangrejos.",
+  "Pero la forma de cangrejo funciona tan bien que la naturaleza la repite una y otra vez.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cangrejizar"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cangrejizar",
+   "forma": 1.0,
+   "etiqueta": "CARCINIZACIÓN",
+   "sub": "del griego «cangrejo»"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cangrejizar",
+   "forma": 0.0,
+   "etiqueta": "ANTES: CUERPO LARGO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cangrejizar",
+   "etiqueta": "SE APLANA Y ESCONDE LA COLA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "cinco_cangrejos",
+   "etiqueta": "AL MENOS 5 VECES"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cangrejizar",
+   "forma": 0.25,
+   "concha": true,
+   "etiqueta": "DE ERMITAÑO…",
+   "sub": "según estudios de ADN"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "ventaja_cangrejo",
+   "datos": [
+    "CUERPO PLANO",
+    "COLA PROTEGIDA"
+   ],
+   "etiqueta": "¿POR QUÉ?"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cangrejizar",
+   "forma": 0.2,
+   "etiqueta": "EL CAMINO CONTRARIO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cinco_cangrejos",
+   "ancestro": false,
+   "etiqueta": "UNA Y OTRA VEZ"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "cangrejo"
+  }
+ ],
+ "descripcion_tiktok": "La evolución no deja de fabricar cangrejos 🦀 Ya van al menos 5 veces.",
+ "hashtags": "#cangrejos #evolucion #animales #ciencia #datoscuriosos #sabiasque #oceano",
+ "portada": {
+  "linea1": "TODO SE VUELVE",
+  "linea2": "CANGREJO",
+  "escena": "cangrejizar",
+  "args": {
+   "forma": 1
+  },
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

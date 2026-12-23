@@ -1,0 +1,135 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Nadie come ballena (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué casi nadie come ballena). Guion, voz, gráficos y música originales. Fuentes: NRDC 'Commercial Whaling 101'; Comisión Ballenera Internacional (moratoria aprobada en 1982, vigente desde 1986); EIA; encuesta 2006 en Japón; Universidad de Washington SMEA.",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "ballena?": "dato",
+  "aceite,": "dato",
+  "1986": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué casi nadie come ballena?",
+  "Durante siglos se cazaron ballenas, sobre todo por su aceite, para encender lámparas.",
+  "Cazaron tantas que muchas especies casi desaparecen.",
+  "Por eso, desde 1986 hay una pausa mundial a la caza comercial.",
+  "Hoy solo unos pocos países siguen cazando, como Japón, Noruega e Islandia.",
+  "Y ni siquiera allí la come la mayoría.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "ballena_nada",
+   "etiqueta": "¿Y LA BALLENA?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "lampara",
+   "etiqueta": "POR SU ACEITE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "ballena_nada",
+   "s": 0.6,
+   "etiqueta": "CASI DESAPARECEN"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ballena_nada",
+   "grande": "1986",
+   "y_grande": 1420,
+   "etiqueta": "PAUSA MUNDIAL"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "ISLANDIA",
+     260,
+     600
+    ],
+    [
+     "NORUEGA",
+     480,
+     610
+    ],
+    [
+     "JAPÓN",
+     980,
+     800
+    ]
+   ],
+   "etiqueta": "POCOS PAÍSES",
+   "y_etiqueta": 470
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "estudio",
+   "filas": [
+    [
+     "RARA VEZ O NUNCA LA COME",
+     "95%"
+    ]
+   ],
+   "etiqueta": "JAPÓN, 2006"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "ballena"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué casi nadie come ballena? 🐋",
+ "hashtags": "#ballenas #historia #oceano #datoscuriosos #animales",
+ "portada": {
+  "linea1": "¿POR QUÉ NADIE",
+  "linea2": "COME BALLENA?",
+  "escena": "ballena_nada",
+  "args": {},
+  "etiqueta": "1986"
+ }
+}

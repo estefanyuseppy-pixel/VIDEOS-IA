@@ -427,6 +427,12 @@ def esc_cta(d, t, dur, P, a):
     elif a.get("personaje") == "pan_arroz":
         pan(d, W / 2 - 60, 1420, 0.55 * pop(t, 0.4))
         plato_arroz(d, W / 2 + 230, 1420, 0.55 * pop(t, 0.5))
+    elif a.get("personaje") == "cangrejo":
+        crustaceo(d, W / 2 + 200, 1450, 0.6 * pop(t, 0.4), t, forma=1.0)
+    elif a.get("personaje") == "cohete":
+        estallido(d, W / 2 + 200, 1420, 160 * pop(t, 0.4), "#3d7bff", (t * 0.6) % 1)
+    elif a.get("personaje") == "ballena":
+        ballena_azul(d, W / 2 + 60, 1450, 0.45 * pop(t, 0.4), t, mira=-1)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -4201,6 +4207,204 @@ def esc_pan_arroz(d, t, dur, P, a):
         texto_centrado(d, W / 2, 1140, "VS", 90 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: cangrejos (carcinización)
+def crustaceo(d, cx, cy, s, t, forma=1.0, color="#e2544a", concha=False, espinas=False):
+    """forma 0 = cuerpo largo con cola (tipo langosta); 1 = cangrejo (cola escondida)."""
+    if s <= 0.02:
+        return
+    lw = max(2, int(4 * s))
+    k = clamp(forma)
+    cola_l = lerp(260, 0, k)
+    ancho = lerp(90, 170, k)
+    alto = lerp(70, 110, k)
+    # patas
+    for i in range(4):
+        for sg in (-1, 1):
+            bx = cx + sg * ancho * 0.6 * s
+            by = cy + (-30 + i * 25) * s
+            ang = sg * (0.6 + i * 0.25) + math.sin(t * 6 + i) * 0.08
+            mx, my = bx + sg * 70 * s, by + 40 * s
+            ex, ey = mx + sg * 30 * s, my + 70 * s
+            pl = lerp(0.8, 1.6 if espinas else 1.0, k)
+            d.line([(bx, by), (bx + (mx - bx) * pl, by + (my - by) * pl), (bx + (ex - bx) * pl, by + (ey - by) * pl)], fill=hx(color), width=max(2, int(10 * s)))
+    # cola
+    if cola_l > 5:
+        n = 5
+        for i in range(n):
+            x = cx - ancho * s - (i + 0.5) * cola_l / n * s
+            r = lerp(alto * 0.6, alto * 0.35, i / n) * s
+            d.ellipse([x - cola_l / n * 0.7 * s, cy - r, x + cola_l / n * 0.7 * s, cy + r], fill=hx(color), outline=hx("#111111"), width=lw)
+        xc = cx - ancho * s - cola_l * s
+        d.polygon([(xc, cy), (xc - 60 * s, cy - 45 * s), (xc - 60 * s, cy + 45 * s)], fill=hx(color), outline=hx("#111111"))
+    if concha:
+        d.ellipse([cx - 260 * s, cy - 150 * s, cx - 20 * s, cy + 90 * s], fill=hx("#d9b98a"), outline=hx("#111111"), width=lw)
+        d.arc([cx - 210 * s, cy - 100 * s, cx - 70 * s, cy + 40 * s], 0, 300, fill=hx("#8a6a3a"), width=max(2, int(6 * s)))
+    # caparazón
+    d.ellipse([cx - ancho * s, cy - alto * s, cx + ancho * s, cy + alto * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    if espinas:
+        for i in range(9):
+            ang = math.pi + i * math.pi / 8
+            x, y = cx + math.cos(ang) * ancho * 0.85 * s, cy + math.sin(ang) * alto * 0.85 * s
+            d.polygon([(x - 8 * s, y), (x + 8 * s, y), (x, y - 22 * s)], fill=hx("#ffffff", 160))
+    # pinzas
+    for sg in (-1, 1) if k > 0.4 else (1,):
+        px = cx + sg * (ancho + 60) * s if k > 0.4 else cx + (ancho + 90) * s
+        py = cy - (alto + 30) * s if k > 0.4 else cy - 20 * s
+        d.line([(cx + sg * ancho * 0.7 * s, cy - alto * 0.5 * s), (px, py)], fill=hx(color), width=max(2, int(16 * s)))
+        ab = 0.3 + 0.2 * math.sin(t * 5)
+        d.pieslice([px - 40 * s, py - 40 * s, px + 40 * s, py + 40 * s], -60 + 40 * ab * sg, 300 - 40 * ab * sg, fill=hx(color), outline=hx("#111111"), width=lw)
+    # ojos
+    for dx in (-30, 30):
+        ex, ey = cx + dx * s, cy - alto * s - 30 * s
+        d.line([(ex, cy - alto * 0.8 * s), (ex, ey)], fill=hx(color), width=max(2, int(7 * s)))
+        d.ellipse([ex - 12 * s, ey - 12 * s, ex + 12 * s, ey + 12 * s], fill=hx("#ffffff"), outline=hx("#111111"), width=lw)
+        d.ellipse([ex - 5 * s, ey - 5 * s, ex + 5 * s, ey + 5 * s], fill=hx("#111111"))
+
+
+def esc_cangrejizar(d, t, dur, P, a):
+    """Un animal de cuerpo largo se va convirtiendo en cangrejo."""
+    fondo_mar(d, t)
+    k = a.get("forma", None)
+    if k is None:
+        k = ease_out(clamp((t - 0.4) / max(1.0, dur * 0.7)))
+    crustaceo(d, a.get("x", W / 2 + 80), 1250, a.get("s", 1.15) * pop(t, 0.05, 0.5), t, forma=k, color=a.get("color", "#e2544a"),
+              concha=a.get("concha", False), espinas=a.get("espinas", False))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_cinco_cangrejos(d, t, dur, P, a):
+    """Árbol: un ancestro y cinco ramas que terminan en cangrejo."""
+    base = (W / 2, 1480)
+    cols = ["#e2544a", "#ff9f1a", "#9b59b6", "#2fbf71", "#3f6bff"]
+    n = a.get("n", 5)
+    for i in range(n):
+        s = pop(t, 0.2 + i * 0.25)
+        if s <= 0.02:
+            continue
+        x = 150 + i * (W - 300) / 4
+        y = 860 if i % 2 == 0 else 1040
+        d.line([base, (lerp(base[0], x, s), lerp(base[1], y + 90, s))], fill=hx("#dff3ff"), width=8)
+        crustaceo(d, x, y, 0.3 * s, t + i, forma=1.0, color=cols[i % 5])
+    if a.get("ancestro", True):
+        crustaceo(d, base[0], base[1] + 30, 0.35, t, forma=0.0, color="#c8a27a")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ventaja_cangrejo(d, t, dur, P, a):
+    """Cuerpo plano y cola escondida: corre de lado y se mete en grietas."""
+    fondo_mar(d, t)
+    for x0 in (120, 760):  # rocas
+        d.polygon([(x0, 1450), (x0 + 60, 1200), (x0 + 160, 1180), (x0 + 220, 1450)], fill=hx("#5a5f6b"), outline=hx("#111111"))
+    x = W / 2 + math.sin(t * 2) * 220
+    crustaceo(d, x, 1360, 0.7, t * 2, forma=1.0)
+    for i, txt in enumerate(a.get("datos", [])):
+        etiqueta(d, W / 2, 860 + i * 110, txt, pop(t, 0.4 + i * 0.4), tam=42)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: fuegos artificiales
+def estallido(d, cx, cy, r, color, k, n=18):
+    if r <= 2:
+        return
+    alfa = int(255 * (1 - clamp((k - 0.6) / 0.4)))
+    for i in range(n):
+        ang = i / n * 2 * math.pi
+        x0, y0 = cx + math.cos(ang) * r * 0.25, cy + math.sin(ang) * r * 0.25
+        x1, y1 = cx + math.cos(ang) * r, cy + math.sin(ang) * r + k * 40
+        d.line([(x0, y0), (x1, y1)], fill=hx(color, alfa), width=6)
+        d.ellipse([x1 - 9, y1 - 9, x1 + 9, y1 + 9], fill=hx("#ffffff", alfa))
+
+
+def esc_fuegos(d, t, dur, P, a):
+    cielo = a.get("cielo")
+    if cielo:
+        d.rectangle([0, 0, W, H], fill=hx(cielo, 210))
+    else:
+        estrellas(d, 60)
+    ciudad_fondo(d, 1520, "#141b2e")
+    cols = a.get("colores", ["#ff3d3d", "#2fdc5a", "#ffd23d", "#ff8a1a", "#d04dff"])
+    pos = [(260, 820), (800, 760), (540, 1000), (330, 1180), (780, 1180)]
+    for i, col in enumerate(cols):
+        ph = (t * 0.6 + i * 0.37) % 1
+        x, y = pos[i % len(pos)]
+        estallido(d, x, y, ease_out(ph) * a.get("r", 230), col, ph)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 1650 if a.get("abajo") else 640, a["grande"], 90 * max(pop(t, 0.3), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_metales(d, t, dur, P, a):
+    """Cada metal da un color: tarjetas con llama de color."""
+    filas = a.get("filas", [["ESTRONCIO", "#ff3d3d"], ["BARIO", "#2fdc5a"], ["SODIO", "#ffd23d"], ["COBRE", "#3d7bff"]])
+    for i, (txt, col) in enumerate(filas):
+        s = pop(t, 0.2 + i * 0.35)
+        if s <= 0.02:
+            continue
+        y = 760 + i * 190
+        d.rounded_rectangle([140, y - 75, W - 140, y + 75], 20, fill=hx("#f2efe6"), outline=hx("#111111"), width=5)
+        texto_centrado(d, 430, y, txt, 50 * s, "#111111", ancho_max=520)
+        fx, fy = W - 300, y + 40
+        f = 1 + 0.1 * math.sin(t * 9 + i)
+        d.polygon([(fx - 40, fy), (fx, fy - 110 * f * s), (fx + 40, fy)], fill=hx(col), outline=hx("#111111"))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ventana_azul(d, t, dur, P, a):
+    """Barra de temperatura: el azul vive en una franja angosta."""
+    x0, x1, y = 140, W - 140, 1100
+    for i in range(60):
+        f = i / 59
+        d.rectangle([lerp(x0, x1, f), y - 50, lerp(x0, x1, f) + (x1 - x0) / 59 + 1, y + 50], fill=hx(lerp_color("#3a2a6a", "#ff5a1a", f)))
+    d.rectangle([x0, y - 50, x1, y + 50], outline=hx("#111111"), width=5)
+    zx0, zx1 = lerp(x0, x1, 0.42), lerp(x0, x1, 0.52)
+    d.rectangle([zx0, y - 80, zx1, y + 80], outline=hx("#3d9bff"), width=10)
+    texto_centrado(d, (zx0 + zx1) / 2, y - 140, "AZUL", 56, "#3d9bff", borde=6, color_borde="#111111")
+    texto_centrado(d, x0 + 90, y + 120, "FRÍO", 40, "#ffffff", borde=4, color_borde="#111111")
+    texto_centrado(d, x1 - 90, y + 120, "CALIENTE", 40, "#ffffff", borde=4, color_borde="#111111")
+    k = 0.47 + 0.35 * math.sin(t * 1.5) if a.get("mueve", True) else 0.47
+    mx = lerp(x0, x1, k)
+    d.polygon([(mx - 26, y + 70), (mx + 26, y + 70), (mx, y + 30)], fill=hx("#ffffff"), outline=hx("#111111"))
+    dentro = 0.42 <= k <= 0.52
+    col = "#3d9bff" if dentro else ("#7a6a9a" if k < 0.42 else "#f2f2f2")
+    r = 110 + 10 * math.sin(t * 7)
+    d.ellipse([W / 2 - r, 1400 - r * 0.6, W / 2 + r, 1400 + r * 0.6], fill=hx(col, 220))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: ballenas
+def esc_ballena_nada(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#0a3a5a", 120))
+    particulas(d, t, 30)
+    ballena_azul(d, W / 2 + math.sin(t * 0.6) * 60, a.get("y", 1150), a.get("s", 0.95) * pop(t, 0.05, 0.6), t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1450), a["grande"], 100 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_lampara(d, t, dur, P, a):
+    """Lámpara de aceite de los años 1800."""
+    cx, cy = W / 2, 1150
+    d.ellipse([cx - 160, cy + 60, cx + 160, cy + 200], fill=hx("#b88a3a"), outline=hx("#111111"), width=6)
+    d.rectangle([cx - 40, cy - 40, cx + 40, cy + 80], fill=hx("#8a6a2a"), outline=hx("#111111"), width=5)
+    d.chord([cx - 110, cy - 330, cx + 110, cy - 10], 0, 360, fill=hx("#ffffff", 50), outline=hx("#dff3ff"), width=6)
+    f = 1 + 0.12 * math.sin(t * 11)
+    d.polygon([(cx - 30, cy - 50), (cx, cy - 50 - 120 * f), (cx + 30, cy - 50)], fill=hx("#ffb02e"), outline=hx("#ff6a1a"))
+    for i in range(3):
+        r = 220 + i * 70 + 10 * math.sin(t * 3 + i)
+        d.ellipse([cx - r, cy - 110 - r, cx + r, cy - 110 + r], outline=hx("#ffd36b", 50 - i * 14), width=6)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 1480, a["grande"], 90 * max(pop(t, 0.3), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 650), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

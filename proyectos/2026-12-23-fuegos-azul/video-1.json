@@ -1,0 +1,156 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el azul es el color más difícil en fuegos artificiales (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el azul es el color más difícil en fuegos artificiales). Guion, voz, gráficos y música originales. Fuentes: PBS NOVA (química de los fuegos artificiales); Live Science ('Why blue fireworks are so rare'); The Conversation 2019; APS News 2026.",
+ "gancho": "EL COLOR MÁS DIFÍCIL",
+ "paleta": {
+  "fondo": [
+   "#14183a",
+   "#04050f"
+  ],
+  "fondo2": [
+   "#1a1f48",
+   "#060712"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "azul.": "dato",
+  "cobre.": "dato",
+  "temperatura.": "dato",
+  "Nuevo,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El color más difícil de lograr en unos fuegos artificiales es el azul.",
+  "Cada color sale de un metal distinto que se quema en el cohete.",
+  "El rojo, del estroncio. El verde, del bario. El amarillo, del sodio. Y el azul, del cobre.",
+  "El problema es que el azul del cobre solo aparece en un rango muy estrecho de temperatura.",
+  "Si la mezcla está muy fría, el color sale apagado.",
+  "Y si está muy caliente, los compuestos de cobre se rompen antes de brillar, y el azul se ve blanquecino.",
+  "Los otros colores aguantan más calor, por eso se ven más fuertes.",
+  "Y encima, el azul tiene que destacar contra un cielo nocturno que también es azulado.",
+  "Así que este Año Nuevo, si ves un azul bien intenso, aplaude: es de los más difíciles.",
+  "¿Cuál es tu color favorito? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "fuegos",
+   "colores": [
+    "#3d7bff",
+    "#3d7bff",
+    "#5aa0ff"
+   ]
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "fuegos",
+   "etiqueta": "CADA COLOR, UN METAL"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "metales",
+   "etiqueta": "ROJO, VERDE, AMARILLO, AZUL"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ventana_azul",
+   "etiqueta": "UNA ZONA MUY ESTRECHA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ventana_azul",
+   "etiqueta": "MUY FRÍO: APAGADO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "ventana_azul",
+   "etiqueta": "MUY CALIENTE: SE ROMPE"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "fuegos",
+   "colores": [
+    "#ff3d3d",
+    "#2fdc5a",
+    "#ffd23d"
+   ],
+   "etiqueta": "LOS OTROS AGUANTAN MÁS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "fuegos",
+   "colores": [
+    "#3d7bff",
+    "#3d7bff"
+   ],
+   "cielo": "#14306a",
+   "etiqueta": "CIELO AZULADO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "fuegos",
+   "grande": "¡FELIZ AÑO!",
+   "abajo": true,
+   "etiqueta": "ESTE AÑO NUEVO",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y EL TUYO?",
+   "personaje": "cohete"
+  }
+ ],
+ "descripcion_tiktok": "El azul es el color más difícil en los fuegos artificiales 🎆 Este Año Nuevo, búscalo.",
+ "hashtags": "#añonuevo #fuegosartificiales #ciencia #quimica #datoscuriosos #sabiasque #navidad",
+ "portada": {
+  "linea1": "EL COLOR",
+  "linea2": "MÁS DIFÍCIL",
+  "escena": "fuegos",
+  "args": {
+   "colores": [
+    "#3d7bff",
+    "#3d7bff"
+   ]
+  },
+  "etiqueta": "¿POR QUÉ EL AZUL?"
+ }
+}
