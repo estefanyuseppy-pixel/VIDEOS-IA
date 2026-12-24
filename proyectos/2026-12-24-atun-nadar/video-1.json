@@ -1,0 +1,135 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el atún nunca puede dejar de nadar (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el atún no puede dejar de nadar). Guion, voz, gráficos y música originales. Fuentes: NOAA Southwest Fisheries Science Center (estudios de ventilación en atunes: 'obligate ram ventilators'); American Scientist ('How Tunas and Lamnid Sharks Swim'); Live Science (tiburones que deben nadar).",
+ "gancho": "SI PARA, SE AHOGA",
+ "paleta": {
+  "fondo": [
+   "#0a3a62",
+   "#02101e"
+  ],
+  "fondo2": [
+   "#0c426c",
+   "#03111f"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "nadar.": "dato",
+  "branquias,": "dato",
+  "embestida.": "dato",
+  "oxígeno": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El atún no puede dejar de nadar. Si se queda quieto, se ahoga en el agua.",
+  "Suena raro, porque es un pez. Pero tiene que ver con cómo respira.",
+  "Los peces sacan el oxígeno del agua con sus branquias, que están a los lados de la cabeza.",
+  "La mayoría de los peces puede quedarse quieta y bombear agua, abriendo y cerrando la boca y las tapas de las branquias.",
+  "El atún casi no puede hacer eso. Respira nadando hacia adelante con la boca abierta, y así el agua pasa sola por sus branquias.",
+  "Los científicos lo llaman ventilación por embestida.",
+  "Si el atún se detiene, el agua deja de pasar, le llega muy poco oxígeno y se va ahogando.",
+  "Por eso nada toda su vida, de día y de noche.",
+  "Y no es el único: algunos tiburones, como el tiburón blanco, también necesitan moverse para respirar.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "atun_nada"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "atun_nada",
+   "etiqueta": "¿UN PEZ QUE SE AHOGA?"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "branquias",
+   "etiqueta": "LAS BRANQUIAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "pez_bombea",
+   "etiqueta": "LA MAYORÍA: BOMBEA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "atun_nada",
+   "etiqueta": "EL ATÚN: NADA CON LA BOCA ABIERTA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "branquias",
+   "etiqueta": "VENTILACIÓN POR EMBESTIDA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "atun_nada",
+   "para": true,
+   "etiqueta": "SI SE DETIENE"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "atun_nada",
+   "grande": "TODA SU VIDA",
+   "etiqueta": "DÍA Y NOCHE"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "tanque_tiburon",
+   "etiqueta": "EL TIBURÓN BLANCO TAMBIÉN"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "atun"
+  }
+ ],
+ "descripcion_tiktok": "El atún no puede dejar de nadar: si se detiene, se ahoga 🐟 ¿Lo sabías?",
+ "hashtags": "#atun #peces #oceano #animales #ciencia #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "SI PARA,",
+  "linea2": "SE AHOGA",
+  "escena": "atun_nada",
+  "args": {},
+  "etiqueta": "EL ATÚN"
+ }
+}

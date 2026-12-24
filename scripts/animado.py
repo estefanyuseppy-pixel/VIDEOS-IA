@@ -433,6 +433,14 @@ def esc_cta(d, t, dur, P, a):
         estallido(d, W / 2 + 200, 1420, 160 * pop(t, 0.4), "#3d7bff", (t * 0.6) % 1)
     elif a.get("personaje") == "ballena":
         ballena_azul(d, W / 2 + 60, 1450, 0.45 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "atun":
+        atun(d, W / 2 + 150, 1460, 0.55 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "papel":
+        d.rectangle([W / 2 + 120, 1360, W / 2 + 340, 1520], fill=hx("#f6f3ea"), outline=hx("#111111"), width=4)
+        d.polygon([(W / 2 + 120, 1360), (W / 2 + 230, 1440), (W / 2 + 340, 1360)], outline=hx("#9a9a9a"))
+    elif a.get("personaje") == "minero":
+        figura(d, W / 2 + 230, 1520, 0.9 * pop(t, 0.4), brazos=1.0, color="#ff8a1a")
+        d.chord([W / 2 + 180, 1240, W / 2 + 280, 1330], 180, 360, fill=hx("#ffd23d"), outline=hx("#111111"))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -4405,6 +4413,258 @@ def esc_lampara(d, t, dur, P, a):
         texto_centrado(d, W / 2, 1480, a["grande"], 90 * max(pop(t, 0.3), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 650), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: atún
+def atun(d, cx, cy, s, t, mira=1, boca=0.6, color="#2b4c7e"):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    def Q(x, y):
+        return (cx + m * x * s, cy + y * s)
+    ond = math.sin(t * 8) * 18
+    d.polygon([Q(-250, 0), Q(-330, -90 + ond), Q(-300, 0), Q(-330, 90 + ond)], fill=hx(color), outline=hx("#111111"))
+    for i in range(5):  # aletillas amarillas
+        d.polygon([Q(-200 + i * 22, -55), Q(-190 + i * 22, -75), Q(-180 + i * 22, -52)], fill=hx("#ffd23d"))
+        d.polygon([Q(-200 + i * 22, 52), Q(-190 + i * 22, 72), Q(-180 + i * 22, 50)], fill=hx("#ffd23d"))
+    pts = [Q(x, y) for x, y in ((-260, 0), (-150, -75), (60, -105), (200, -60), (250, -12 - boca * 18), (250, 12 + boca * 18), (200, 60), (60, 100), (-150, 70))]
+    d.polygon(pts, fill=hx(color), outline=hx("#111111"))
+    d.polygon([Q(-200, 10), Q(60, 30), Q(200, 30), Q(240, 10), Q(200, 58), Q(60, 98), Q(-150, 66)], fill=hx("#c9d3de"))
+    d.polygon([Q(-40, -100), Q(20, -180), Q(60, -102)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([Q(40, 20), Q(-60, 70), Q(60, 40)], fill=hx("#7d8fa8"), outline=hx("#111111"))
+    d.arc([min(Q(100, -60)[0], Q(170, 60)[0]), Q(0, -60)[1], max(Q(100, -60)[0], Q(170, 60)[0]), Q(0, 60)[1]], -70 if m > 0 else 110, 70 if m > 0 else 250, fill=hx("#111111"), width=lw)
+    ex, ey = Q(195, -25)
+    d.ellipse([ex - 16 * s, ey - 16 * s, ex + 16 * s, ey + 16 * s], fill=hx("#ffffff"), outline=hx("#111111"), width=lw)
+    d.ellipse([ex - 7 * s, ey - 7 * s, ex + 7 * s, ey + 7 * s], fill=hx("#111111"))
+
+
+def esc_atun_nada(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#0a4a7a", 120))
+    particulas(d, t, 30)
+    para = a.get("para", False)
+    x = W / 2 if para else W / 2 + math.sin(t * 0.9) * 60
+    if a.get("agua", True) and not para:  # flujo de agua por la boca
+        for i in range(7):
+            k = ((t * 1.4 + i / 7) % 1)
+            xx = lerp(x + 420, x + 40, k)
+            yy = 1150 + (i - 3) * 14 * (1 - k)
+            d.line([(xx, yy), (xx + 40, yy)], fill=hx("#bfe6ff", int(220 * (1 - k))), width=6)
+    atun(d, x, 1150, a.get("s", 1.3) * pop(t, 0.05, 0.5), 0 if para else t, mira=1, boca=0.8)
+    if para:
+        for i in range(6):
+            yy = 1050 - ((t * 120 + i * 60) % 300)
+            d.ellipse([x + 300 - 10, yy - 10, x + 300 + 10, yy + 10], outline=hx("#ffffff", 160), width=3)
+        texto_centrado(d, W / 2, 1480, a.get("grande", "SIN OXÍGENO"), 80 * max(pop(t, 0.4), 0.01), P["rojo"], borde=8, color_borde="#111111")
+    elif a.get("grande"):
+        texto_centrado(d, W / 2, 1480, a["grande"], 90 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_branquias(d, t, dur, P, a):
+    """Corte de branquias: agua entra, oxígeno pasa a la sangre."""
+    cx, cy = W / 2, 1120
+    for i in range(6):
+        y = cy - 200 + i * 80
+        d.rounded_rectangle([cx - 180, y - 25, cx + 180, y + 25], 25, fill=hx("#e24a5a"), outline=hx("#111111"), width=4)
+        for j in range(12):
+            d.line([(cx - 160 + j * 30, y - 25), (cx - 160 + j * 30, y + 25)], fill=hx("#a8283a"), width=3)
+    flujo = a.get("flujo", 1.0)
+    for i in range(10):
+        k = ((t * 0.8 * flujo + i / 10) % 1) if flujo > 0 else 0.0
+        if flujo <= 0:
+            continue
+        x = lerp(80, W - 80, k)
+        y = cy - 230 + (i % 7) * 80
+        d.line([(x, y), (x + 50, y)], fill=hx("#bfe6ff", 200), width=6)
+        if 0.35 < k < 0.65:
+            d.ellipse([x - 12, y + 18, x + 12, y + 42], fill=hx("#ffffff"), outline=hx("#3d9bff"), width=3)
+    texto_centrado(d, 220, cy + 330, "AGUA", 44, "#bfe6ff", borde=4, color_borde="#111111")
+    texto_centrado(d, W - 220, cy + 330, "O₂ → SANGRE" if flujo > 0 else "O₂: CASI CERO", 44, "#ffffff" if flujo > 0 else P["rojo"], borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_pez_bombea(d, t, dur, P, a):
+    """Pez común quieto que bombea agua abriendo y cerrando boca y opérculo."""
+    d.rectangle([0, 0, W, H], fill=hx("#0a4a7a", 120))
+    particulas(d, t, 20)
+    b = 0.5 + 0.5 * math.sin(t * 5)
+    atun(d, W / 2, 1150, 1.0 * pop(t, 0.05), 0, boca=b, color="#d8892a")
+    texto_centrado(d, W / 2, 1450, "ABRE Y CIERRA", 64 * max(pop(t, 0.4), 0.01), "#ffffff", borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: papel doblado
+def esc_doblar_papel(d, t, dur, P, a):
+    """Una hoja que se dobla: el número de capas se duplica."""
+    n0, n1 = a.get("desde", 0), a.get("hasta", 7)
+    k = clamp((t - 0.3) / max(0.5, dur * 0.7))
+    n = int(round(lerp(n0, n1, k)))
+    capas = 2 ** n
+    ancho = 700 / (2 ** (n / 2))
+    alto = min(600, 6 * capas)
+    cx, base = W / 2, 1400
+    if capas <= 32:
+        for i in range(capas):
+            y = base - (i + 1) * (alto / capas)
+            d.rectangle([cx - ancho / 2, y, cx + ancho / 2, y + alto / capas - 1], fill=hx("#f6f3ea"), outline=hx("#9a9a9a"), width=1)
+    else:
+        d.rectangle([cx - max(ancho, 30) / 2, base - alto, cx + max(ancho, 30) / 2, base], fill=hx("#f6f3ea"), outline=hx("#9a9a9a"), width=2)
+        for i in range(0, int(alto), 6):
+            d.line([(cx - max(ancho, 30) / 2, base - i), (cx + max(ancho, 30) / 2, base - i)], fill=hx("#c8c8c8"), width=1)
+    d.line([(100, base), (W - 100, base)], fill=hx("#ffffff", 120), width=4)
+    yt = a.get("y_txt", 1520)
+    texto_centrado(d, W / 2, yt, f"{n} DOBLECES", 64, "#ffffff", borde=6, color_borde="#111111")
+    texto_centrado(d, W / 2, yt + 90, f"{capas:,} CAPAS".replace(",", "."), 56, P["dato"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_torre_papel(d, t, dur, P, a):
+    """Altura del papel doblado comparada con algo conocido."""
+    estrellas(d, 50) if a.get("espacio") else None
+    cx, base = W / 2 - 170, 1450
+    k = ease_out(clamp((t - 0.2) / 1.2))
+    h = lerp(30, a.get("alto", 700), k)
+    d.rectangle([cx - 40, base - h, cx + 40, base], fill=hx("#f6f3ea"), outline=hx("#111111"), width=4)
+    obj = a.get("objeto", "")
+    ox = W / 2 + 200
+    if obj == "luna":
+        r = 150
+        d.ellipse([ox - r, 520 - r, ox + r, 520 + r], fill=hx("#d9d9d9"), outline=hx("#111111"), width=5)
+        for (dx, dy, rr) in ((-50, -30, 30), (40, 40, 22), (60, -60, 18)):
+            d.ellipse([ox + dx - rr, 520 + dy - rr, ox + dx + rr, 520 + dy + rr], fill=hx("#b5b5b5"))
+        d.ellipse([ox - 70, base - 140, ox + 70, base], fill=hx("#3d7bff"), outline=hx("#111111"), width=4)
+        d.polygon([(ox - 40, base - 110), (ox + 10, base - 120), (ox + 30, base - 60), (ox - 20, base - 40)], fill=hx("#2fbf71"))
+    elif obj == "edificio":
+        bh = a.get("alto_obj", 600)
+        d.rectangle([ox - 110, base - bh, ox + 110, base], fill=hx("#4a5a7a"), outline=hx("#111111"), width=4)
+        for yy in range(int(base - bh + 30), base - 20, 50):
+            for xx in (ox - 70, ox - 10, ox + 50):
+                d.rectangle([xx, yy, xx + 30, yy + 25], fill=hx("#ffd36b"))
+    elif obj == "cuaderno":
+        d.rectangle([ox - 130, base - 60, ox + 130, base], fill=hx("#3f6bff"), outline=hx("#111111"), width=4)
+    d.line([(80, base), (W - 80, base)], fill=hx("#ffffff", 120), width=4)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1580), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_rollo_papel(d, t, dur, P, a):
+    """Estudiante (figura genérica) con una tira de papel larguísima."""
+    base = 1450
+    figura(d, 230, base, 1.0 * pop(t, 0.1), brazos=1.0)
+    k = ease_out(clamp((t - 0.3) / 1.5))
+    x1 = lerp(330, W + 200, k)
+    d.rectangle([300, base - 140, x1, base - 120], fill=hx("#f6f3ea"), outline=hx("#9a9a9a"), width=2)
+    d.ellipse([280, base - 170, 360, base - 90], fill=hx("#f6f3ea"), outline=hx("#111111"), width=4)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 1100, a["grande"], 110 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: los 33 mineros
+def esc_mina(d, t, dur, P, a):
+    """Corte de la montaña: superficie, túnel y refugio a 700 m."""
+    d.rectangle([0, 0, W, 560], fill=hx("#f0a35a", 90))
+    d.polygon([(0, 560), (300, 470), (620, 520), (W, 460), (W, H), (0, H)], fill=hx("#8a5a3a"))
+    for i in range(8):
+        y = 620 + i * 140
+        d.line([(0, y), (W, y + (i % 2) * 30)], fill=hx("#6e452c"), width=4)
+    # túnel en zigzag
+    pts = [(180, 540), (820, 760), (220, 980), (840, 1200), (330, 1420)]
+    for p0, p1 in zip(pts, pts[1:]):
+        d.line([p0, p1], fill=hx("#3a2516"), width=40)
+    rx, ry = 330, 1420
+    d.rounded_rectangle([rx - 140, ry - 60, rx + 140, ry + 60], 20, fill=hx("#2a1a10"), outline=hx("#ffd36b" if a.get("luz") else "#111111"), width=5)
+    if a.get("mineros", True):
+        for i in range(5):
+            x = rx - 100 + i * 50
+            d.ellipse([x - 12, ry - 10, x + 12, ry + 14], fill=hx("#e9b88a"))
+            d.chord([x - 15, ry - 22, x + 15, ry + 4], 180, 360, fill=hx("#ffd23d"))
+            d.ellipse([x - 4, ry - 18, x + 4, ry - 10], fill=hx("#ffffff"))
+    if a.get("derrumbe"):
+        rnd = random.Random(int(t * 6))
+        for i in range(30):
+            x = rnd.uniform(500, 900); y = rnd.uniform(700, 1000)
+            d.polygon([(x, y), (x + 30, y + 10), (x + 10, y + 30)], fill=hx("#5a3a22"))
+        d.rectangle([640, 820, 900, 900], fill=hx("#5a3a22"))
+    if a.get("sonda"):
+        k = clamp((t - 0.2) / 1.5) if a.get("sube") is None else a["sube"]
+        y = lerp(560, ry - 70, k if not a.get("bajando", False) else k)
+        d.line([(W - 260, 560), (W - 260, y)], fill=hx("#d0d0d0"), width=10)
+        d.line([(W - 260, y), (rx + 140, ry - 50)], fill=hx("#d0d0d0", 0), width=1)
+    if a.get("capsula") is not None:
+        k = a["capsula"] if isinstance(a["capsula"], float) else ease_out(clamp((t - 0.3) / max(1.0, dur * 0.7)))
+        d.line([(W - 260, 560), (W - 260, ry)], fill=hx("#1a120a"), width=46)
+        y = lerp(ry - 40, 520, k)
+        d.rounded_rectangle([W - 290, y - 70, W - 230, y + 70], 25, fill=hx("#ffffff"), outline=hx("#111111"), width=4)
+        d.rectangle([W - 290, y - 20, W - 230, y + 20], fill=hx("#d52b1e"))
+    texto_centrado(d, 150, 1500, "700 m", 54, "#ffffff", borde=6, color_borde="#111111") if a.get("prof", True) else None
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 660), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_campamento(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#101830", 200))
+    estrellas(d, 70)
+    d.rectangle([0, 1400, W, H], fill=hx("#8a5a3a"))
+    for i, x in enumerate((180, 440, 700, 940)):
+        d.polygon([(x - 110, 1400), (x, 1240), (x + 110, 1400)], fill=hx(["#3f6bff", "#e2544a", "#2fbf71", "#ffb02e"][i]), outline=hx("#111111"))
+        d.line([(x + 80, 1400), (x + 80, 1200)], fill=hx("#dddddd"), width=5)
+        d.rectangle([x + 80, 1200, x + 160, 1250], fill=hx("#ffffff"), outline=hx("#111111"))
+        d.rectangle([x + 80, 1225, x + 160, 1250], fill=hx("#d52b1e"))
+        d.rectangle([x + 80, 1200, x + 105, 1225], fill=hx("#0039a6"))
+    f = 1 + 0.15 * math.sin(t * 9)
+    d.polygon([(W / 2 - 50, 1460), (W / 2, 1460 - 120 * f), (W / 2 + 50, 1460)], fill=hx("#ff8a1a"))
+    for i, x in enumerate((360, 470, 640, 740)):
+        figura(d, x, 1560, 0.55, brazos=1.0, color=["#9b59b6", "#3f6bff", "#2fbf71", "#e2544a"][i])
+    if a.get("grande"):
+        texto_centrado(d, W / 2, 900, a["grande"], 110 * max(pop(t, 0.3), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_nota(d, t, dur, P, a):
+    """Papel con el mensaje escrito a mano."""
+    s = pop(t, 0.2, 0.5)
+    ang = math.sin(t * 1.5) * 2
+    cx, cy = W / 2, 1050
+    w, h = 820 * s, 380 * s
+    if s > 0.02:
+        d.rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], fill=hx("#fbf6e4"), outline=hx("#111111"), width=5)
+        for i in range(1, 6):
+            d.line([(cx - w / 2 + 20, cy - h / 2 + i * h / 6), (cx + w / 2 - 20, cy - h / 2 + i * h / 6)], fill=hx("#b9d3ef"), width=2)
+        d.line([(cx - w / 2 + 70 * s, cy - h / 2), (cx - w / 2 + 70 * s, cy + h / 2)], fill=hx("#ef9a9a"), width=3)
+        lin = a.get("lineas", ["ESTAMOS BIEN", "EN EL REFUGIO", "LOS 33"])
+        for i, l in enumerate(lin):
+            texto_centrado(d, cx + 20, cy - h / 2 + (i + 1) * h / (len(lin) + 1), l, 64 * s, "#c0392b", ancho_max=700)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_racion(d, t, dur, P, a):
+    """Dos cucharadas de atún y un poco de leche cada 48 horas."""
+    cx = W / 2
+    for i in range(2):
+        s = pop(t, 0.2 + i * 0.4)
+        x = cx - 200 + i * 160
+        d.ellipse([x - 60 * s, 1100 - 40 * s, x + 60 * s, 1100 + 40 * s], fill=hx("#c0c6cc"), outline=hx("#111111"), width=4)
+        d.ellipse([x - 40 * s, 1090 - 22 * s, x + 40 * s, 1090 + 22 * s], fill=hx("#d9a47a"))
+        d.line([(x + 50 * s, 1100), (x + 190 * s, 1180)], fill=hx("#c0c6cc"), width=max(2, int(14 * s)))
+    s = pop(t, 1.0)
+    if s > 0.02:
+        x = cx + 230
+        d.polygon([(x - 50 * s, 1000), (x + 50 * s, 1000), (x + 40 * s, 1180), (x - 40 * s, 1180)], fill=hx("#ffffff", 120), outline=hx("#111111"))
+        d.rectangle([x - 42 * s, 1130, x + 42 * s, 1178], fill=hx("#ffffff"))
+    texto_centrado(d, cx, 1360, a.get("grande", "CADA 48 HORAS"), 80 * max(pop(t, 1.3), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

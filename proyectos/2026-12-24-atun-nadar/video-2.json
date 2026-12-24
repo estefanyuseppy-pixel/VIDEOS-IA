@@ -1,0 +1,117 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El pez que se ahoga si para (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué el atún no puede dejar de nadar). Guion, voz, gráficos y música originales. Fuentes: NOAA Southwest Fisheries Science Center (estudios de ventilación en atunes: 'obligate ram ventilators'); American Scientist ('How Tunas and Lamnid Sharks Swim'); Live Science (tiburones que deben nadar).",
+ "paleta": {
+  "fondo": [
+   "#0a3a62",
+   "#02101e"
+  ],
+  "fondo2": [
+   "#0c426c",
+   "#03111f"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "nadar?": "dato",
+  "abierta.": "dato",
+  "ahogando.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Sabías que el atún se ahoga si deja de nadar?",
+  "La mayoría de los peces puede quedarse quieta y bombear agua hacia sus branquias.",
+  "El atún casi no puede. Respira nadando con la boca abierta.",
+  "Así el agua pasa sola por sus branquias y le da oxígeno.",
+  "Si se detiene, el agua deja de pasar, y se va ahogando.",
+  "Por eso nada toda su vida.",
+  "Y no es el único: algunos tiburones, como el tiburón blanco, también necesitan moverse para respirar.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "atun_nada",
+   "etiqueta": "¿SE AHOGA?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "pez_bombea",
+   "etiqueta": "LA MAYORÍA BOMBEA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "atun_nada",
+   "etiqueta": "BOCA ABIERTA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "branquias",
+   "etiqueta": "EL AGUA PASA SOLA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "branquias",
+   "flujo": 0,
+   "etiqueta": "SI SE DETIENE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "atun_nada",
+   "etiqueta": "TODA SU VIDA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "tanque_tiburon",
+   "etiqueta": "EL TIBURÓN BLANCO TAMBIÉN"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "atun"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué el atún no puede dejar de nadar? 🐟",
+ "hashtags": "#atun #peces #oceano #datoscuriosos #animales",
+ "portada": {
+  "linea1": "EL PEZ QUE SE",
+  "linea2": "AHOGA SI PARA",
+  "escena": "atun_nada",
+  "args": {},
+  "etiqueta": "EL ATÚN"
+ }
+}

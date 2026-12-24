@@ -1,0 +1,106 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Los 33 bajo tierra (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (cómo sobrevivieron los 33 mineros de Chile). Guion, voz, gráficos y música originales; sin imágenes reales. Hechos verificados (13 dic): derrumbe de la mina San José el 5 de agosto de 2010, unos 700 m de profundidad, nota 'Estamos bien en el refugio los 33' el 22 de agosto (día 17), raciones de 2 cucharadas de atún y un poco de leche cada 48 horas, rescate en la cápsula Fénix tras 69 días (13 de octubre de 2010).",
+ "paleta": {
+  "fondo": [
+   "#3a2416",
+   "#120a05"
+  ],
+  "fondo2": [
+   "#40281a",
+   "#140b06"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "33": "dato",
+  "700": "dato",
+  "vivos.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Cómo sobrevivieron 33 mineros 69 días bajo tierra?",
+  "En 2010, una mina en Chile se derrumbó, y quedaron atrapados a 700 metros.",
+  "Comían dos cucharadas de atún y un poco de leche cada dos días.",
+  "El día 17, una sonda subió con una nota: Estamos bien en el refugio los 33.",
+  "En octubre los sacaron uno por uno en una cápsula. Salieron todos vivos.",
+  "¿Te acuerdas? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "mina",
+   "luz": true,
+   "etiqueta": "69 DÍAS"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mina",
+   "derrumbe": true,
+   "etiqueta": "CHILE, 2010"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "racion",
+   "etiqueta": "LA COMIDA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "nota",
+   "etiqueta": "DÍA 17"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mina",
+   "capsula": true,
+   "luz": true,
+   "etiqueta": "CÁPSULA FÉNIX"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "minero"
+  }
+ ],
+ "descripcion_tiktok": "¿Cómo sobrevivieron 33 mineros 69 días bajo tierra? ⛏️",
+ "hashtags": "#chile #historia #mineros #historiasreales #latinoamerica",
+ "portada": {
+  "linea1": "69 DÍAS",
+  "linea2": "BAJO TIERRA",
+  "escena": "mina",
+  "args": {
+   "luz": true
+  },
+  "etiqueta": "LOS 33"
+ }
+}

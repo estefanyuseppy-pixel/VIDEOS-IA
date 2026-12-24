@@ -1,0 +1,131 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El papel que llega a la Luna (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué no se puede doblar un papel más de 7 veces). Guion, voz, gráficos y música originales. Fuentes: Guinness World Records (Britney Gallivan, 12 dobleces, 2002); Science News ('Folding Paper in Half—Twelve Times'); Scientific American (cuántos dobleces para llegar a la Luna). Cálculo: hoja de 0,1 mm × 2^n.",
+ "paleta": {
+  "fondo": [
+   "#1d2340",
+   "#070912"
+  ],
+  "fondo2": [
+   "#232a4c",
+   "#080a16"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "siete": "dato",
+  "128": "dato",
+  "Luna.": "dato",
+  "12": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué no puedes doblar una hoja más de siete veces?",
+  "Porque cada doblez duplica el grosor, y además necesitas mucho más papel que en el doblez anterior.",
+  "A los siete dobleces ya son 128 capas, y el papel no cede.",
+  "Si siguieras hasta 42 dobleces, llegarías más allá de la Luna.",
+  "Pero en 2002 una estudiante lo dobló 12 veces, con una tira de más de un kilómetro.",
+  "Así que sí se puede… pero necesitas muchísimo papel.",
+  "¿Cuántas veces lo lograste tú? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "doblar_papel",
+   "desde": 0,
+   "hasta": 7,
+   "y_txt": 520,
+   "etiqueta": "¿MÁS DE 7?",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "doblar_papel",
+   "desde": 0,
+   "hasta": 3,
+   "y_txt": 520,
+   "etiqueta": "SE DUPLICA",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "doblar_papel",
+   "desde": 5,
+   "hasta": 7,
+   "y_txt": 520,
+   "etiqueta": "128 CAPAS",
+   "y_etiqueta": 760
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "torre_papel",
+   "objeto": "luna",
+   "espacio": true,
+   "alto": 900,
+   "grande": "42 = LA LUNA",
+   "y_grande": 1820
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "rollo_papel",
+   "grande": "12",
+   "etiqueta": "RÉCORD 2002"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "rollo_papel",
+   "grande": "+1 KM",
+   "etiqueta": "MUCHÍSIMO PAPEL"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "papel"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué no puedes doblar un papel más de 7 veces? 📄",
+ "hashtags": "#papel #retos #matematicas #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "EL PAPEL QUE",
+  "linea2": "LLEGA A LA LUNA",
+  "escena": "torre_papel",
+  "args": {
+   "objeto": "luna",
+   "espacio": true,
+   "alto": 900
+  },
+  "etiqueta": "42 DOBLECES"
+ }
+}

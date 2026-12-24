@@ -1,0 +1,146 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Los 33 mineros de Chile: 69 días bajo tierra (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (cómo sobrevivieron los 33 mineros de Chile). Guion, voz, gráficos y música originales; sin imágenes reales. Hechos verificados (13 dic): derrumbe de la mina San José el 5 de agosto de 2010, unos 700 m de profundidad, nota 'Estamos bien en el refugio los 33' el 22 de agosto (día 17), raciones de 2 cucharadas de atún y un poco de leche cada 48 horas, rescate en la cápsula Fénix tras 69 días (13 de octubre de 2010).",
+ "gancho": "17 DÍAS SIN SABER SI VIVÍAN",
+ "paleta": {
+  "fondo": [
+   "#3a2416",
+   "#120a05"
+  ],
+  "fondo2": [
+   "#40281a",
+   "#140b06"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "700": "dato",
+  "2010.": "dato",
+  "refugio": "dato",
+  "Fénix.": "dato",
+  "69": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "33 hombres atrapados a 700 metros bajo tierra. Y durante 17 días, nadie sabía si seguían vivos.",
+  "Chile, 5 de agosto de 2010. La mina San José, en el desierto de Atacama, se derrumba.",
+  "Los 33 mineros quedan encerrados, y logran llegar a un refugio de emergencia.",
+  "Arriba, sus familias arman un campamento junto a la mina y no se mueven de ahí.",
+  "Abajo, la comida alcanzaba para muy poco: dos cucharadas de atún y un poco de leche cada dos días.",
+  "Mientras tanto, desde la superficie perforaban agujeros para encontrarlos.",
+  "El día 17, una sonda subió con un papel amarrado. Decía: Estamos bien en el refugio los 33.",
+  "Desde ahí les bajaron comida y agua por el agujero, y empezó un rescate de semanas.",
+  "Por fin, en octubre, subieron uno por uno dentro de una cápsula llamada Fénix. Después de 69 días, salieron los 33. Vivos.",
+  "¿Te acuerdas de esta historia? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "mina"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mina",
+   "derrumbe": true,
+   "etiqueta": "5 DE AGOSTO DE 2010",
+   "sub": "Mina San José, Chile"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mina",
+   "luz": true,
+   "etiqueta": "EL REFUGIO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "campamento",
+   "etiqueta": "LAS FAMILIAS ESPERAN"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "racion",
+   "etiqueta": "LA COMIDA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mina",
+   "sonda": true,
+   "etiqueta": "BUSCÁNDOLOS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "nota",
+   "etiqueta": "DÍA 17"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "mina",
+   "sonda": true,
+   "sube": 1.0,
+   "luz": true,
+   "etiqueta": "COMIDA POR EL AGUJERO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "mina",
+   "capsula": true,
+   "luz": true,
+   "etiqueta": "CÁPSULA FÉNIX",
+   "sub": "69 días después"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿TE ACUERDAS?",
+   "personaje": "minero"
+  }
+ ],
+ "descripcion_tiktok": "33 mineros atrapados a 700 metros. 17 días sin saber si vivían ⛏️ La historia real.",
+ "hashtags": "#chile #historia #mineros #historiasreales #sabiasque #latinoamerica #datoscuriosos",
+ "portada": {
+  "linea1": "17 DÍAS SIN SABER",
+  "linea2": "SI VIVÍAN",
+  "escena": "mina",
+  "args": {
+   "luz": true
+  },
+  "etiqueta": "LOS 33"
+ }
+}

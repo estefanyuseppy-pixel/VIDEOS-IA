@@ -1,0 +1,157 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué no puedes doblar un papel más de 7 veces (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué no se puede doblar un papel más de 7 veces). Guion, voz, gráficos y música originales. Fuentes: Guinness World Records (Britney Gallivan, 12 dobleces, 2002); Science News ('Folding Paper in Half—Twelve Times'); Scientific American (cuántos dobleces para llegar a la Luna). Cálculo: hoja de 0,1 mm × 2^n.",
+ "gancho": "¿MÁS DE 7 VECES?",
+ "paleta": {
+  "fondo": [
+   "#1d2340",
+   "#070912"
+  ],
+  "fondo2": [
+   "#232a4c",
+   "#080a16"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "siete": "dato",
+  "duplica.": "dato",
+  "128": "dato",
+  "Luna.": "dato",
+  "12": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Intenta doblar una hoja de papel por la mitad más de siete veces. Casi seguro no vas a poder.",
+  "El problema es que cada vez que la doblas, el grosor se duplica.",
+  "Dos capas, cuatro, ocho, dieciséis… a los siete dobleces ya tienes 128 capas.",
+  "Eso es casi tan grueso como un cuaderno, pero en un pedacito de papel cada vez más pequeño y duro.",
+  "Ahora imagina que pudieras seguir. Con 23 dobleces, el papel mediría unos 800 metros de alto.",
+  "Y con 42 dobleces llegaría más allá de la Luna.",
+  "En 2002, una estudiante de Estados Unidos, Britney Gallivan, rompió el mito: dobló un papel 12 veces.",
+  "Para lograrlo usó una tira de papel larguísima, de más de un kilómetro.",
+  "Así que sí se puede doblar más de siete veces… pero necesitas muchísimo papel.",
+  "¿Cuántas veces lo lograste tú? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "doblar_papel",
+   "desde": 0,
+   "hasta": 7
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "doblar_papel",
+   "desde": 0,
+   "hasta": 2,
+   "etiqueta": "EL GROSOR SE DUPLICA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "doblar_papel",
+   "desde": 1,
+   "hasta": 7,
+   "etiqueta": "7 DOBLECES"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "torre_papel",
+   "objeto": "cuaderno",
+   "alto": 60,
+   "grande": "CASI UN CUADERNO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "torre_papel",
+   "objeto": "edificio",
+   "alto": 700,
+   "alto_obj": 650,
+   "grande": "23 ≈ 800 m",
+   "etiqueta": "SI PUDIERAS SEGUIR…"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "torre_papel",
+   "objeto": "luna",
+   "espacio": true,
+   "alto": 900,
+   "grande": "42 = LA LUNA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "rollo_papel",
+   "grande": "12",
+   "etiqueta": "RÉCORD 2002",
+   "sub": "Britney Gallivan"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "rollo_papel",
+   "grande": "+1 KM",
+   "etiqueta": "UNA TIRA LARGUÍSIMA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "doblar_papel",
+   "desde": 10,
+   "hasta": 12,
+   "etiqueta": "SÍ SE PUEDE…"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "papel"
+  }
+ ],
+ "descripcion_tiktok": "¿Puedes doblar una hoja más de 7 veces? 📄 Con 42 dobleces llegarías a la Luna.",
+ "hashtags": "#papel #retos #matematicas #ciencia #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "¿MÁS DE",
+  "linea2": "7 VECES?",
+  "escena": "doblar_papel",
+  "args": {
+   "desde": 7,
+   "hasta": 7
+  },
+  "etiqueta": "INTÉNTALO"
+ }
+}
