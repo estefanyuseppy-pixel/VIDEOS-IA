@@ -1,0 +1,149 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el río Amazonas no tiene puentes (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el río Amazonas no tiene puentes). Guion, voz, gráficos y música originales. Fuentes: Live Science ('Why are there no bridges over the Amazon River?'); IFLScience; Fisher Scientific 'A Bridgeless Wonder'. Nota: sí hay un puente sobre el río Negro, su principal afluente, en Manaos (Brasil).",
+ "gancho": "NI UN SOLO PUENTE",
+ "paleta": {
+  "fondo": [
+   "#14381f",
+   "#04100a"
+  ],
+  "fondo2": [
+   "#184226",
+   "#06140c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "puente": "dato",
+  "carreteras": "dato",
+  "carretera:": "dato",
+  "barco.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El río Amazonas cruza Sudamérica por más de seis mil kilómetros, y no tiene ni un solo puente que lo atraviese.",
+  "Nace en los Andes del Perú y llega hasta el océano Atlántico, en Brasil.",
+  "No es que sea imposible construirlo. Es que casi no hay carreteras que conectar.",
+  "A lo largo del río hay muy poca gente, y alrededor solo hay selva.",
+  "Allí, el río es la carretera: la gente viaja en barco y lancha.",
+  "Por ejemplo, Macapá, una ciudad de Brasil con cientos de miles de personas, no tiene carreteras hacia el resto del país.",
+  "Además, en la temporada de lluvias el río crece y se desborda sobre la selva, y eso haría un puente carísimo.",
+  "Lo más cerca es un puente sobre el río Negro, el afluente más grande, en la ciudad de Manaos.",
+  "Así que el gran Amazonas se sigue cruzando como hace siglos: en barco.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "rio_selva",
+   "tachado": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "mapa_amazonas",
+   "grande": "+6.000 KM",
+   "etiqueta": "DE LOS ANDES AL ATLÁNTICO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "rio_selva",
+   "botes": false,
+   "etiqueta": "¿Y LAS CARRETERAS?"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "rio_selva",
+   "botes": false,
+   "etiqueta": "POCA GENTE, MUCHA SELVA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "rio_selva",
+   "etiqueta": "EL RÍO ES LA CARRETERA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mapa_amazonas",
+   "ciudades": [
+    [
+     29,
+     "MACAPÁ"
+    ]
+   ],
+   "grande": "SIN CARRETERAS",
+   "etiqueta": "MACAPÁ, BRASIL"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "rio_selva",
+   "crece": true,
+   "etiqueta": "EN LLUVIAS, CRECE"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "rio_selva",
+   "puente": true,
+   "etiqueta": "PUENTE DEL RÍO NEGRO",
+   "sub": "Manaos, Brasil"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "rio_selva",
+   "etiqueta": "SE CRUZA EN BARCO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "bote"
+  }
+ ],
+ "descripcion_tiktok": "El río Amazonas mide más de 6.000 km y no tiene ni un puente 🌎 ¿Por qué?",
+ "hashtags": "#amazonas #sudamerica #latinoamerica #geografia #datoscuriosos #sabiasque #brasil",
+ "portada": {
+  "linea1": "NI UN SOLO",
+  "linea2": "PUENTE",
+  "escena": "rio_selva",
+  "args": {
+   "tachado": true
+  },
+  "etiqueta": "EL AMAZONAS"
+ }
+}

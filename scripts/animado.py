@@ -441,6 +441,14 @@ def esc_cta(d, t, dur, P, a):
     elif a.get("personaje") == "minero":
         figura(d, W / 2 + 230, 1520, 0.9 * pop(t, 0.4), brazos=1.0, color="#ff8a1a")
         d.chord([W / 2 + 180, 1240, W / 2 + 280, 1330], 180, 360, fill=hx("#ffd23d"), outline=hx("#111111"))
+    elif a.get("personaje") == "calamar":
+        calamar(d, W / 2 + 180, 1460, 0.6 * pop(t, 0.4), t, ang=math.pi - 0.4, abierto=0.8)
+    elif a.get("personaje") == "rana":
+        rana(d, W / 2 + 200, 1450, 0.8 * pop(t, 0.4), t, salta=True)
+    elif a.get("personaje") == "bote":
+        x, y = W / 2 + 200, 1460
+        d.polygon([(x - 120, y - 20), (x + 120, y - 20), (x + 80, y + 30), (x - 80, y + 30)], fill=hx("#f2efe6"), outline=hx("#111111"))
+        d.rectangle([x - 40, y - 75, x + 40, y - 20], fill=hx("#3f6bff"), outline=hx("#111111"))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -4665,6 +4673,245 @@ def esc_racion(d, t, dur, P, a):
     texto_centrado(d, cx, 1360, a.get("grande", "CADA 48 HORAS"), 80 * max(pop(t, 1.3), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: calamar volador
+def calamar(d, cx, cy, s, t, ang=0.0, abierto=0.0, color="#e2675a"):
+    """Calamar visto de lado; ang en radianes (0 = cabeza a la derecha). abierto 0..1 aletas y brazos extendidos."""
+    if s <= 0.02:
+        return
+    ca, sa = math.cos(ang), math.sin(ang)
+    def Q(x, y):
+        return (cx + (x * ca - y * sa) * s, cy + (x * sa + y * ca) * s)
+    lw = max(2, int(4 * s))
+    # brazos (delante de la cabeza, hacia la derecha)
+    for i in range(6):
+        ab = (i - 2.5) * lerp(6, 22, abierto)
+        ond = math.sin(t * 6 + i) * 6
+        d.line([Q(120, (i - 2.5) * 8), Q(200, ab + ond), Q(260, ab * 1.4 + ond)], fill=hx(color), width=max(2, int(9 * s)))
+    if abierto > 0.3:
+        d.polygon([Q(130, -20), Q(250, -35 * abierto - 20), Q(250, 35 * abierto + 20), Q(130, 20)], fill=hx(color, 110))
+    # manto
+    d.polygon([Q(-230, 0), Q(-120, -55), Q(100, -45), Q(130, 0), Q(100, 45), Q(-120, 55)], fill=hx(color), outline=hx("#111111"))
+    # aletas en la punta
+    ex = lerp(40, 90, abierto)
+    d.polygon([Q(-230, 0), Q(-150, -ex), Q(-120, -30)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([Q(-230, 0), Q(-150, ex), Q(-120, 30)], fill=hx(color), outline=hx("#111111"))
+    for i in range(6):
+        p = Q(-80 + i * 30, -10 + (i % 2) * 20)
+        d.ellipse([p[0] - 6 * s, p[1] - 6 * s, p[0] + 6 * s, p[1] + 6 * s], fill=hx("#a8372e"))
+    e = Q(95, -12)
+    d.ellipse([e[0] - 18 * s, e[1] - 18 * s, e[0] + 18 * s, e[1] + 18 * s], fill=hx("#ffffff"), outline=hx("#111111"), width=lw)
+    d.ellipse([e[0] - 8 * s, e[1] - 8 * s, e[0] + 8 * s, e[1] + 8 * s], fill=hx("#111111"))
+
+
+def mar_superficie(d, y=1150, t=0.0):
+    d.rectangle([0, y, W, H], fill=hx("#0b4f86", 200))
+    pts = [(x, y + math.sin(x / 70 + t * 2) * 10) for x in range(0, W + 20, 20)]
+    d.line(pts, fill=hx("#bfe6ff"), width=6)
+
+
+def esc_calamar_vuela(d, t, dur, P, a):
+    d.rectangle([0, 0, W, 1150], fill=hx("#3a6ea8"))
+    d.ellipse([90, 820, 240, 970], fill=hx("#ffe08a"))
+    mar_superficie(d, 1150, t)
+    ciclo = a.get("k")
+    k = ciclo if ciclo is not None else ((t * 0.45) % 1.15)
+    k = min(k, 1.0)
+    x = lerp(120, W - 120, k)
+    y = 1150 - math.sin(k * math.pi) * a.get("altura", 380)
+    ang = -math.cos(k * math.pi) * 0.5 + math.pi  # vuela con el manto por delante
+    # chorro de agua al salir
+    if k < 0.35:
+        for i in range(8):
+            q = i / 8
+            d.ellipse([x - 240 * (1 + q) - 10, y + 40 * q - 10, x - 240 * (1 + q) + 10, y + 40 * q + 10], fill=hx("#dff3ff", int(200 * (1 - q))))
+    if a.get("estela", True):
+        for i in range(1, 12):
+            kk = k - i * 0.03
+            if kk <= 0:
+                break
+            xx = lerp(120, W - 120, kk); yy = 1150 - math.sin(kk * math.pi) * a.get("altura", 380)
+            d.ellipse([xx - 5, yy - 5, xx + 5, yy + 5], fill=hx("#ffffff", 150 - i * 12))
+    calamar(d, x, y, a.get("s", 0.8), t, ang=ang, abierto=clamp((k - 0.15) / 0.2) if k < 0.9 else 0.4)
+    if a.get("medida"):
+        d.line([(120, 1230), (W - 120, 1230)], fill=hx("#ffffff"), width=5)
+        for xx in (120, W - 120):
+            d.line([(xx, 1205), (xx, 1255)], fill=hx("#ffffff"), width=5)
+        texto_centrado(d, W / 2, 1300, a["medida"], 70, P["dato"], borde=7, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_calamar_chorro(d, t, dur, P, a):
+    """Bajo el agua: el calamar se impulsa expulsando agua por su sifón."""
+    d.rectangle([0, 0, W, H], fill=hx("#0a4a7a", 140))
+    particulas(d, t, 30)
+    pulso = (math.sin(t * 4) + 1) / 2
+    x = W / 2 + 80 + pulso * 60
+    calamar(d, x, 1150, 1.0 * pop(t, 0.05), t, ang=math.pi, abierto=0.0)
+    for i in range(10):
+        q = ((t * 1.5 + i / 10) % 1)
+        d.ellipse([x - 120 - q * 420 - 14, 1170 + math.sin(i) * 20 * q - 14, x - 120 - q * 420 + 14, 1170 + math.sin(i) * 20 * q + 14], fill=hx("#dff3ff", int(210 * (1 - q))))
+    texto_centrado(d, W / 2, 1480, a.get("grande", "CHORRO DE AGUA"), 70 * max(pop(t, 0.4), 0.01), "#ffffff", borde=7, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: rana congelada
+def rana(d, cx, cy, s, t, hielo=0.0, color="#8a6a3a", salta=False):
+    if s <= 0.02:
+        return
+    lw = max(2, int(4 * s))
+    col = lerp_color(color, "#cfe8ff", hielo * 0.7)
+    dy = -abs(math.sin(t * 3)) * 60 * s if salta else 0
+    cy = cy + dy
+    for sg in (-1, 1):  # patas traseras
+        d.ellipse([cx + sg * 90 * s - 70 * s, cy + 10 * s, cx + sg * 90 * s + 70 * s, cy + 90 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+        d.ellipse([cx + sg * 150 * s - 50 * s, cy + 70 * s, cx + sg * 150 * s + 40 * s, cy + 100 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+    d.ellipse([cx - 120 * s, cy - 70 * s, cx + 120 * s, cy + 80 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+    # antifaz típico de la rana de bosque
+    d.polygon([(cx - 100 * s, cy - 40 * s), (cx - 40 * s, cy - 55 * s), (cx - 30 * s, cy - 20 * s), (cx - 95 * s, cy - 10 * s)], fill=hx("#3a2a18"))
+    d.polygon([(cx + 100 * s, cy - 40 * s), (cx + 40 * s, cy - 55 * s), (cx + 30 * s, cy - 20 * s), (cx + 95 * s, cy - 10 * s)], fill=hx("#3a2a18"))
+    for sg in (-1, 1):
+        ex, ey = cx + sg * 60 * s, cy - 70 * s
+        d.ellipse([ex - 30 * s, ey - 30 * s, ex + 30 * s, ey + 30 * s], fill=hx(col), outline=hx("#111111"), width=lw)
+        if hielo > 0.7:
+            d.line([(ex - 14 * s, ey), (ex + 14 * s, ey)], fill=hx("#111111"), width=lw)
+        else:
+            d.ellipse([ex - 13 * s, ey - 13 * s, ex + 13 * s, ey + 13 * s], fill=hx("#111111"))
+    d.arc([cx - 60 * s, cy - 20 * s, cx + 60 * s, cy + 30 * s], 20, 160, fill=hx("#111111"), width=lw)
+    if hielo > 0.05:
+        rnd = random.Random(5)
+        for i in range(int(18 * hielo)):
+            x = cx + rnd.uniform(-130, 130) * s; y = cy + rnd.uniform(-90, 90) * s
+            r = rnd.uniform(6, 14) * s
+            for k in range(3):
+                an = k * math.pi / 3
+                d.line([(x - math.cos(an) * r, y - math.sin(an) * r), (x + math.cos(an) * r, y + math.sin(an) * r)], fill=hx("#ffffff", 220), width=max(1, int(3 * s)))
+
+
+def esc_rana(d, t, dur, P, a):
+    hielo = a.get("hielo", None)
+    if hielo is None:
+        hielo = clamp((t - 0.3) / max(0.5, dur * 0.6)) if a.get("congela") else (1 - clamp((t - 0.3) / max(0.5, dur * 0.6)) if a.get("descongela") else 0.0)
+    fondo = lerp_color("#2f5a2a", "#9fc6e8", hielo)
+    d.rectangle([0, 1300, W, H], fill=hx(fondo, 180))
+    for i in range(14):  # hojas en el suelo
+        x = 60 + i * 75
+        d.ellipse([x - 40, 1300 + (i % 3) * 20, x + 40, 1340 + (i % 3) * 20], fill=hx(lerp_color("#8a5a2a", "#d8ecff", hielo)))
+    if hielo > 0.3:
+        rnd = random.Random(2)
+        for i in range(40):
+            x = rnd.uniform(0, W); y = (rnd.uniform(0, 1300) + t * 60) % 1300
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#ffffff", 180))
+    rana(d, W / 2, 1180, a.get("s", 1.4) * pop(t, 0.05, 0.5), t, hielo=hielo, salta=a.get("salta", False))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1480), a["grande"], 84 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_latido(d, t, dur, P, a):
+    """Monitor de corazón: late, se detiene o vuelve a latir."""
+    modo = a.get("modo", "late")  # late | para | vuelve
+    x0, x1, yb = 100, W - 100, 1100
+    d.rounded_rectangle([x0 - 30, yb - 300, x1 + 30, yb + 300], 30, fill=hx("#06120a"), outline=hx("#2fdc5a"), width=6)
+    pts = []
+    for i in range(240):
+        x = lerp(x0, x1, i / 239)
+        ph = (i / 40 - t * 1.2) % 1
+        activo = modo == "late" or (modo == "vuelve" and i / 239 < clamp(t / max(1.0, dur * 0.8))) or (modo == "para" and i / 239 > clamp(t / max(1.0, dur * 0.6)))
+        y = yb
+        if activo and 0.0 < ph < 0.12:
+            y = yb - math.sin(ph / 0.12 * math.pi * 2) * 180
+        pts.append((x, y))
+    d.line(pts, fill=hx("#2fdc5a"), width=6)
+    r = 70 + (10 * math.sin(t * 8) if modo != "para" else 0)
+    texto_centrado(d, W / 2, yb + 400, {"late": "♥ LATE", "para": "SE DETIENE", "vuelve": "♥ VUELVE A LATIR"}[modo], 70, P["rojo"] if modo == "para" else "#2fdc5a", borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_glucosa(d, t, dur, P, a):
+    """El hígado manda azúcar a los órganos: protege las células del hielo."""
+    hx_, hy = W / 2, 1250
+    d.ellipse([hx_ - 200, hy - 90, hx_ + 120, hy + 90], fill=hx("#9b3b2f"), outline=hx("#111111"), width=5)
+    texto_centrado(d, hx_ - 40, hy, "HÍGADO", 44, "#ffffff", borde=4, color_borde="#111111")
+    organos = [(250, 820, "CORAZÓN"), (W - 250, 820, "CÉLULAS")]
+    for (ox, oy, txt) in organos:
+        d.ellipse([ox - 110, oy - 80, ox + 110, oy + 80], fill=hx("#e2544a", 220), outline=hx("#111111"), width=5)
+        texto_centrado(d, ox, oy, txt, 38, "#ffffff", borde=4, color_borde="#111111")
+        for i in range(6):
+            q = ((t * 0.7 + i / 6) % 1)
+            x = lerp(hx_ - 40, ox, q); y = lerp(hy - 90, oy + 80, q)
+            d.rectangle([x - 12, y - 12, x + 12, y + 12], fill=hx("#ffffff"), outline=hx("#c8c8c8"), width=2)
+    texto_centrado(d, W / 2, 1460, a.get("grande", "AZÚCAR = ANTICONGELANTE"), 60 * max(pop(t, 0.4), 0.01), P["dato"], borde=6, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: Amazonas sin puentes
+def selva(d, y0, y1, t=0.0, seed=3):
+    rnd = random.Random(seed)
+    for i in range(int((y1 - y0) / 18)):
+        x = rnd.uniform(-40, W + 40); y = rnd.uniform(y0, y1)
+        r = rnd.uniform(40, 90)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx(rnd.choice(["#1f6b34", "#2a8a43", "#18592b", "#2f9a4c"])))
+
+
+def esc_rio_selva(d, t, dur, P, a):
+    """Río ancho cruzando la selva; botes; nivel del agua opcional."""
+    d.rectangle([0, 0, W, H], fill=hx("#1d4d2a", 200))
+    nivel = a.get("nivel", 0.0)
+    if nivel is None:
+        nivel = 0.0
+    if a.get("crece"):
+        nivel = clamp((t - 0.3) / max(0.5, dur * 0.6))
+    ancho = lerp(300, 620, nivel)
+    yc = 1150
+    selva(d, 500, yc - ancho / 2 + 60, seed=3)
+    selva(d, yc + ancho / 2 - 60, 1900, seed=7)
+    d.rectangle([0, yc - ancho / 2, W, yc + ancho / 2], fill=hx("#a8773a"))
+    for i in range(6):
+        y = yc - ancho / 2 + 30 + i * (ancho - 60) / 5
+        xs = [(x, y + math.sin(x / 90 + t * 2 + i) * 6) for x in range(0, W + 20, 30)]
+        d.line(xs, fill=hx("#c99a5a"), width=3)
+    if a.get("botes", True):
+        for i, v in enumerate((90, -70)):
+            x = (W / 2 + t * v + i * 400) % (W + 300) - 150
+            y = yc + (i - 0.5) * ancho * 0.4
+            d.polygon([(x - 90, y - 15), (x + 90, y - 15), (x + 60, y + 20), (x - 60, y + 20)], fill=hx("#f2efe6"), outline=hx("#111111"))
+            d.rectangle([x - 30, y - 55, x + 30, y - 15], fill=hx("#3f6bff"), outline=hx("#111111"))
+    if a.get("puente"):
+        d.rectangle([W / 2 - 50, yc - ancho / 2 - 80, W / 2 + 50, yc + ancho / 2 + 80], fill=hx("#d0d0d0"), outline=hx("#111111"), width=5)
+        d.line([(W / 2, yc - ancho / 2 - 80), (W / 2, yc + ancho / 2 + 80)], fill=hx("#ffd23d"), width=4)
+    if a.get("tachado"):
+        d.line([(160, yc - 220), (W - 160, yc + 220)], fill=hx(P["rojo"]), width=24)
+        d.line([(160, yc + 220), (W - 160, yc - 220)], fill=hx(P["rojo"]), width=24)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1520), a["grande"], 86 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_mapa_amazonas(d, t, dur, P, a):
+    """Mapa simple: el río cruza de oeste a este, con pocas ciudades y casi sin carreteras."""
+    d.rectangle([0, 0, W, H], fill=hx("#123a22", 160))
+    d.polygon([(80, 760), (W - 60, 700), (W - 40, 1500), (120, 1560)], fill=hx("#2a8a43"), outline=hx("#111111"))
+    k = ease_out(clamp((t - 0.2) / 1.4))
+    pts = [(lerp(120, W - 60, i / 30), 1130 + math.sin(i / 3.0) * 60 + (i - 15) * 2) for i in range(31)]
+    n = max(2, int(31 * k))
+    d.line(pts[:n], fill=hx("#5aa0ff"), width=18)
+    for (i, nom) in a.get("ciudades", [(6, "IQUITOS"), (16, "MANAOS"), (29, "MACAPÁ")]):
+        if i < n:
+            x, y = pts[i]
+            d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=hx("#ffd23d"), outline=hx("#111111"), width=3)
+            texto_centrado(d, clamp(x, 120, W - 120), y - 50, nom, 34, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1460), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

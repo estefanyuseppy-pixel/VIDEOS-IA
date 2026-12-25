@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El calamar volador (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (el calamar que vuela). Guion, voz, gráficos y música originales. Fuentes: equipo de Jun Yamamoto, Universidad de Hokkaido, estudio publicado en Marine Biology (2013) sobre el calamar volador japonés (Todarodes pacificus); Wikipedia (Ommastrephidae: vuelos de hasta ~30 m).",
+ "paleta": {
+  "fondo": [
+   "#0b3a62",
+   "#02101e"
+  ],
+  "fondo2": [
+   "#0c426c",
+   "#03111f"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "vuela?": "dato",
+  "cohete.": "dato",
+  "30": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Sabías que hay un calamar que vuela?",
+  "Llena su cuerpo de agua y la expulsa con fuerza, como un cohete.",
+  "Con ese chorro sale disparado fuera del mar.",
+  "Científicos de Japón lo fotografiaron en pleno vuelo, y lo publicaron en un estudio en 2013.",
+  "En el aire abre sus aletas y sus brazos, y planea.",
+  "Puede recorrer hasta unos 30 metros, y se cree que lo hace para escapar de los peces.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.5,
+   "etiqueta": "¿VUELA?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "calamar_chorro",
+   "etiqueta": "COMO UN COHETE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.15,
+   "etiqueta": "SALE DISPARADO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "calamar_vuela",
+   "etiqueta": "FOTOGRAFIADO EN 2013"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.5,
+   "etiqueta": "PLANEA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "calamar_vuela",
+   "medida": "HASTA ~30 m",
+   "etiqueta": "PARA ESCAPAR"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "calamar"
+  }
+ ],
+ "descripcion_tiktok": "¿Sabías que hay un calamar que vuela? 🦑",
+ "hashtags": "#calamar #oceano #animales #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "EL CALAMAR",
+  "linea2": "VOLADOR",
+  "escena": "calamar_vuela",
+  "args": {
+   "k": 0.5
+  },
+  "etiqueta": "¿VUELA?"
+ }
+}

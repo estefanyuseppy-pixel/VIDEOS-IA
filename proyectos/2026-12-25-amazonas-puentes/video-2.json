@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El río sin puentes (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué el río Amazonas no tiene puentes). Guion, voz, gráficos y música originales. Fuentes: Live Science ('Why are there no bridges over the Amazon River?'); IFLScience; Fisher Scientific 'A Bridgeless Wonder'. Nota: sí hay un puente sobre el río Negro, su principal afluente, en Manaos (Brasil).",
+ "paleta": {
+  "fondo": [
+   "#14381f",
+   "#04100a"
+  ],
+  "fondo2": [
+   "#184226",
+   "#06140c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "puente?": "dato",
+  "carretera:": "dato",
+  "barco.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué el río Amazonas no tiene ni un solo puente?",
+  "No es porque sea imposible. Es porque casi no hay carreteras que conectar.",
+  "A su alrededor hay selva y poca gente, y el río es la carretera: todos viajan en barco.",
+  "Además, en lluvias el río crece y se desborda sobre la selva.",
+  "El único puente cercano cruza el río Negro, su afluente más grande, en Manaos.",
+  "Por eso, el Amazonas se sigue cruzando en barco.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "rio_selva",
+   "tachado": true,
+   "etiqueta": "¿SIN PUENTES?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "rio_selva",
+   "botes": false,
+   "etiqueta": "¿QUÉ CARRETERAS?"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "rio_selva",
+   "etiqueta": "EL RÍO ES LA CARRETERA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "rio_selva",
+   "crece": true,
+   "etiqueta": "EN LLUVIAS, CRECE"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "rio_selva",
+   "puente": true,
+   "etiqueta": "RÍO NEGRO, MANAOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "rio_selva",
+   "etiqueta": "EN BARCO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "bote"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué el río Amazonas no tiene puentes? 🌎",
+ "hashtags": "#amazonas #latinoamerica #geografia #datoscuriosos #sudamerica",
+ "portada": {
+  "linea1": "EL RÍO",
+  "linea2": "SIN PUENTES",
+  "escena": "rio_selva",
+  "args": {
+   "tachado": true
+  },
+  "etiqueta": "AMAZONAS"
+ }
+}

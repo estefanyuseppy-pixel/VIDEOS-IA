@@ -1,0 +1,116 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La rana de hielo (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (la rana que se congela y revive). Guion, voz, gráficos y música originales. Fuentes: Larson y otros 2014, Journal of Experimental Biology (ranas de bosque en Alaska, glucosa y supervivencia); Servicio de Parques Nacionales de EE. UU. (Gates of the Arctic: 'Biological Miracle'); Audubon; Scientific American.",
+ "paleta": {
+  "fondo": [
+   "#143046",
+   "#050d16"
+  ],
+  "fondo2": [
+   "#183852",
+   "#060f1a"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "vida,": "dato",
+  "azúcar,": "dato",
+  "latir": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué esta rana puede congelarse y volver a la vida, y tú no?",
+  "Es la rana de bosque. En invierno, su corazón se detiene y se congela casi por completo.",
+  "Su hígado llena el cuerpo de azúcar, que funciona como anticongelante.",
+  "Así el hielo no rompe sus células por dentro.",
+  "En primavera se descongela, su corazón vuelve a latir y sigue saltando.",
+  "Los científicos la estudian para aprender a conservar órganos para trasplantes.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "rana",
+   "congela": true,
+   "etiqueta": "¿Y TÚ NO?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "latido",
+   "modo": "para",
+   "etiqueta": "SE DETIENE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "glucosa",
+   "grande": "ANTICONGELANTE",
+   "etiqueta": "AZÚCAR"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "rana",
+   "hielo": 0.8,
+   "etiqueta": "CÉLULAS A SALVO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "rana",
+   "descongela": true,
+   "etiqueta": "PRIMAVERA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "rana",
+   "salta": true,
+   "etiqueta": "PARA LOS TRASPLANTES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "rana"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué esta rana se congela y revive, y tú no? 🐸❄️",
+ "hashtags": "#rana #animales #ciencia #datoscuriosos #naturaleza",
+ "portada": {
+  "linea1": "LA RANA",
+  "linea2": "DE HIELO",
+  "escena": "rana",
+  "args": {
+   "hielo": 0.8
+  },
+  "etiqueta": "REVIVE"
+ }
+}

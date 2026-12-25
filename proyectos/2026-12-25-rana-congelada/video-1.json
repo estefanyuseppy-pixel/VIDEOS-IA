@@ -1,0 +1,145 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La rana que se congela y revive (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (la rana que se congela y revive). Guion, voz, gráficos y música originales. Fuentes: Larson y otros 2014, Journal of Experimental Biology (ranas de bosque en Alaska, glucosa y supervivencia); Servicio de Parques Nacionales de EE. UU. (Gates of the Arctic: 'Biological Miracle'); Audubon; Scientific American.",
+ "gancho": "SE CONGELA Y REVIVE",
+ "paleta": {
+  "fondo": [
+   "#143046",
+   "#050d16"
+  ],
+  "fondo2": [
+   "#183852",
+   "#060f1a"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "vida.": "dato",
+  "latir": "dato",
+  "azúcar,": "dato",
+  "primavera": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Hay una rana que cada invierno se congela casi por completo… y en primavera vuelve a la vida.",
+  "Es la rana de bosque, y vive en lugares muy fríos de Norteamérica, incluso en Alaska.",
+  "Cuando llega el invierno, se esconde entre las hojas del suelo y deja que el hielo la cubra.",
+  "Su corazón deja de latir y deja de respirar. Parece muerta.",
+  "Una gran parte del agua de su cuerpo se convierte en hielo.",
+  "El truco está en su hígado: llena sus órganos y sus células de azúcar, que funciona como anticongelante.",
+  "Así el hielo se forma por fuera de las células, y no las rompe por dentro.",
+  "En primavera se descongela, y su corazón vuelve a latir primero. Al rato, ya está saltando.",
+  "Los científicos la estudian para aprender a conservar órganos para trasplantes.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "rana",
+   "congela": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "rana",
+   "etiqueta": "RANA DE BOSQUE",
+   "sub": "Norteamérica y Alaska"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "rana",
+   "congela": true,
+   "etiqueta": "SE ESCONDE EN LAS HOJAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "latido",
+   "modo": "para",
+   "etiqueta": "PARECE MUERTA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "rana",
+   "hielo": 1.0,
+   "grande": "HIELO",
+   "etiqueta": "SE CONGELA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "glucosa",
+   "etiqueta": "EL TRUCO: EL HÍGADO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "rana",
+   "hielo": 0.8,
+   "etiqueta": "EL HIELO, POR FUERA",
+   "sub": "de las células"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "latido",
+   "modo": "vuelve",
+   "etiqueta": "PRIMAVERA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "rana",
+   "salta": true,
+   "etiqueta": "PARA LOS TRASPLANTES"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "rana"
+  }
+ ],
+ "descripcion_tiktok": "Esta rana se congela en invierno y revive en primavera 🐸❄️ ¿Cómo lo hace?",
+ "hashtags": "#rana #animales #naturaleza #ciencia #datoscuriosos #sabiasque #invierno",
+ "portada": {
+  "linea1": "SE CONGELA",
+  "linea2": "Y REVIVE",
+  "escena": "rana",
+  "args": {
+   "hielo": 0.8
+  },
+  "etiqueta": "LA RANA DE BOSQUE"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El calamar que vuela (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (el calamar que vuela). Guion, voz, gráficos y música originales. Fuentes: equipo de Jun Yamamoto, Universidad de Hokkaido, estudio publicado en Marine Biology (2013) sobre el calamar volador japonés (Todarodes pacificus); Wikipedia (Ommastrephidae: vuelos de hasta ~30 m).",
+ "gancho": "UN CALAMAR QUE VUELA",
+ "paleta": {
+  "fondo": [
+   "#0b3a62",
+   "#02101e"
+  ],
+  "fondo2": [
+   "#0c426c",
+   "#03111f"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "vuela": "dato",
+  "chorro:": "dato",
+  "planea": "dato",
+  "30": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Existe un calamar que sale del mar y vuela por el aire.",
+  "Se llama calamar volador, y vive en el océano, por ejemplo cerca de Japón.",
+  "Los calamares nadan a chorro: llenan su cuerpo de agua y la expulsan con fuerza por un tubo, como un cohete.",
+  "Este calamar usa ese mismo chorro para salir disparado fuera del agua.",
+  "Ya en el aire, abre sus aletas y sus brazos, y planea como un pequeño avión.",
+  "Científicos de Japón fotografiaron a un grupo haciéndolo, y lo describieron en un estudio en 2013.",
+  "Según las observaciones, estos calamares pueden recorrer hasta unos 30 metros por encima del agua.",
+  "¿Para qué vuela? La explicación más aceptada es que así escapa de los peces que quieren comérselo.",
+  "Así que si un día ves algo saltando del mar, puede que no sea un pez.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "calamar_vuela"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.5,
+   "etiqueta": "CALAMAR VOLADOR"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "calamar_chorro",
+   "etiqueta": "NADA A CHORRO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.15,
+   "etiqueta": "SALE DISPARADO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "calamar_vuela",
+   "k": 0.5,
+   "etiqueta": "ABRE ALETAS Y BRAZOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "calamar_vuela",
+   "etiqueta": "ESTUDIO DE 2013",
+   "sub": "Universidad de Hokkaido, Japón"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "calamar_vuela",
+   "medida": "HASTA ~30 METROS",
+   "etiqueta": "EN EL AIRE"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "calamar_chorro",
+   "grande": "¡ESCAPA!",
+   "etiqueta": "¿PARA QUÉ VUELA?"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "calamar_vuela",
+   "etiqueta": "¿UN PEZ? NO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "calamar"
+  }
+ ],
+ "descripcion_tiktok": "Existe un calamar que sale del mar y vuela 🦑 Hasta unos 30 metros por el aire.",
+ "hashtags": "#calamar #oceano #animales #ciencia #datoscuriosos #sabiasque #naturaleza",
+ "portada": {
+  "linea1": "UN CALAMAR",
+  "linea2": "QUE VUELA",
+  "escena": "calamar_vuela",
+  "args": {
+   "k": 0.5
+  },
+  "etiqueta": "¿DE VERDAD?"
+ }
+}
