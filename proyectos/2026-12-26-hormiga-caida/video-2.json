@@ -1,0 +1,128 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La hormiga que no se rompe (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué casi ninguna caída mata a una hormiga). Guion, voz, gráficos y música originales. Fuentes: J. B. S. Haldane, 'On Being the Right Size' (1926); Universidad de Illinois, Q&A de física ('An ant dropped off the Empire State Building'); ScienceABC (por qué los animales pequeños sobreviven caídas). Las velocidades son estimaciones, no mediciones.",
+ "paleta": {
+  "fondo": [
+   "#1c3a5c",
+   "#060f1a"
+  ],
+  "fondo2": [
+   "#20426a",
+   "#07111e"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "hormiga?": "dato",
+  "aire": "dato",
+  "pequeño.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué casi ninguna caída puede matar a una hormiga?",
+  "Cuando algo cae, el peso lo jala hacia abajo y el aire lo frena.",
+  "La hormiga pesa tan poco que el aire casi la equilibra, y nunca cae rápido.",
+  "Además es liviana y tiene un caparazón duro, así que el golpe casi no le hace nada.",
+  "Una persona, en cambio, cae cada vez más rápido.",
+  "Por eso, para caer, mejor ser pequeño.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "hormiga_cae",
+   "etiqueta": "¿Y SOBREVIVE?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "peso_aire",
+   "quien": "persona",
+   "etiqueta": "PESO VS. AIRE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "peso_aire",
+   "etiqueta": "CASI EMPATAN"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "hormiga_cae",
+   "cae": false,
+   "etiqueta": "LIVIANA Y DURA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "tamanos_caida",
+   "filas": [
+    [
+     "HORMIGA",
+     "SIGUE",
+     "hormiga"
+    ],
+    [
+     "RATÓN",
+     "CAMINA",
+     "raton"
+    ],
+    [
+     "PERSONA",
+     "PELIGRO",
+     "persona"
+    ]
+   ],
+   "etiqueta": "EL TAMAÑO IMPORTA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hormiga_cae",
+   "cae": false,
+   "etiqueta": "SER PEQUEÑO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "hormiga"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué casi ninguna caída mata a una hormiga? 🐜",
+ "hashtags": "#hormigas #fisica #ciencia #datoscuriosos #animales",
+ "portada": {
+  "linea1": "CAE DE UN",
+  "linea2": "EDIFICIO",
+  "escena": "hormiga_cae",
+  "args": {},
+  "etiqueta": "Y SIGUE"
+ }
+}

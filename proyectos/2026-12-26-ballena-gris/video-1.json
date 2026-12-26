@@ -1,0 +1,163 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La ballena gris que volvió al Atlántico (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (la ballena gris que volvió al Atlántico). Guion, voz, gráficos y música originales. Fuentes: New England Aquarium vía Smithsonian, CBS News, NBC News, National Geographic y Live Science (avistamiento al sur de Nantucket el 1 de marzo de 2024; misma ballena que la vista frente a Florida en diciembre de 2023; avistamientos en Israel 2010 y sur de Francia 2021; extinta en el Atlántico desde el siglo XVIII por la caza; posible paso del Noroeste por el deshielo del Ártico).",
+ "gancho": "NO DEBERÍA ESTAR AQUÍ",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "2024": "dato",
+  "dieciocho.": "dato",
+  "Pacífico.": "dato",
+  "Ártico,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "En 2024 apareció en el océano Atlántico una ballena que allí no debería existir.",
+  "Es la ballena gris. Hace siglos vivía en el Atlántico, pero la caza de ballenas la hizo desaparecer de allí en el siglo dieciocho.",
+  "Desde entonces, solo quedaban ballenas grises en el océano Pacífico.",
+  "Hasta que en 2010 vieron una frente a Israel, y en 2021 otra cerca del sur de Francia.",
+  "Y en marzo de 2024, científicos vieron una nadando cerca de Nantucket, en Estados Unidos.",
+  "Comparando fotos, descubrieron que era la misma ballena que unos pescadores habían visto en Florida meses antes.",
+  "¿Cómo llegó? Los científicos creen que cruzó por el Ártico, por un paso que antes estaba cerrado por el hielo y que ahora se abre más por el calentamiento.",
+  "Aún así, para los científicos sigue extinta en el Atlántico, porque no hay una población que se reproduzca allí.",
+  "Pero cada vez que aparece una, es una señal de cuánto está cambiando el océano.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "ballena_gris"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "ballena_gris",
+   "grande": "1700s",
+   "etiqueta": "DESAPARECIÓ DEL ATLÁNTICO",
+   "sub": "por la caza"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mapa_ballena",
+   "etiqueta": "SOLO EN EL PACÍFICO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "mapa_ballena",
+   "pins": [
+    [
+     "ISRAEL, 2010",
+     1010,
+     1020
+    ]
+   ],
+   "etiqueta": "ALGUNAS SE VEN"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "mapa_ballena",
+   "pins": [
+    [
+     "NANTUCKET",
+     640,
+     1000
+    ]
+   ],
+   "etiqueta": "MARZO DE 2024"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mapa_ballena",
+   "pins": [
+    [
+     "NANTUCKET",
+     640,
+     1000
+    ],
+    [
+     "FLORIDA",
+     560,
+     1230
+    ]
+   ],
+   "etiqueta": "LA MISMA BALLENA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "mapa_ballena",
+   "ruta": true,
+   "etiqueta": "¿POR EL ÁRTICO?"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "ballena_gris",
+   "etiqueta": "SIGUE EXTINTA ALLÍ",
+   "sub": "no hay población que se reproduzca"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "ballena_gris",
+   "etiqueta": "EL OCÉANO ESTÁ CAMBIANDO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "ballena_gris"
+  }
+ ],
+ "descripcion_tiktok": "Desapareció del Atlántico hace siglos… y en 2024 volvió a aparecer 🐋",
+ "hashtags": "#ballenas #oceano #animales #naturaleza #datoscuriosos #sabiasque #ciencia",
+ "portada": {
+  "linea1": "NO DEBERÍA",
+  "linea2": "ESTAR AQUÍ",
+  "escena": "ballena_gris",
+  "args": {},
+  "etiqueta": "LA BALLENA GRIS"
+ }
+}

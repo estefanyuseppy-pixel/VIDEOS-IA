@@ -1,0 +1,110 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Los pies del pingüino (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué a los pingüinos no se les congelan los pies). Guion, voz, gráficos y música originales. Fuentes: BBC Wildlife / Discover Wildlife ('Do penguins' feet freeze?'); NIEHS (por qué las aves no sufren congelación en las patas); estudio de termografía en pingüinos emperador (PMC3645025); Audubon.",
+ "paleta": {
+  "fondo": [
+   "#14284a",
+   "#050b18"
+  ],
+  "fondo2": [
+   "#183056",
+   "#060d1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "pies?": "dato",
+  "pasa": "dato",
+  "congelarse.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué a los pingüinos no se les congelan los pies?",
+  "La sangre caliente que baja hacia las patas pasa pegada a la sangre fría que sube.",
+  "El calor pasa de una a otra, y casi no se pierde.",
+  "Así los pies quedan muy fríos, pero sin congelarse.",
+  "Y si hace demasiado frío, el pingüino puede mandar un poco más de sangre caliente a sus pies.",
+  "Y algunos, como el emperador, se apoyan en los talones para tocar menos el hielo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "pinguino_hielo",
+   "etiqueta": "¿SIN CONGELARSE?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "contracorriente",
+   "etiqueta": "CALIENTE BAJA, FRÍA SUBE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "contracorriente",
+   "etiqueta": "EL CALOR PASA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "pinguino_hielo",
+   "n": 4,
+   "etiqueta": "FRÍOS, NO CONGELADOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "pinguino_hielo",
+   "etiqueta": "MÁS SANGRE SI HACE FALTA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "pinguino_hielo",
+   "inclina": -0.25,
+   "etiqueta": "SOBRE LOS TALONES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "pinguino"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué a los pingüinos no se les congelan los pies? 🐧",
+ "hashtags": "#pinguinos #animales #ciencia #datoscuriosos #antartida",
+ "portada": {
+  "linea1": "LOS PIES DEL",
+  "linea2": "PINGÜINO",
+  "escena": "pinguino_hielo",
+  "args": {},
+  "etiqueta": "EL TRUCO"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué casi ninguna caída mata a una hormiga (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué casi ninguna caída mata a una hormiga). Guion, voz, gráficos y música originales. Fuentes: J. B. S. Haldane, 'On Being the Right Size' (1926); Universidad de Illinois, Q&A de física ('An ant dropped off the Empire State Building'); ScienceABC (por qué los animales pequeños sobreviven caídas). Las velocidades son estimaciones, no mediciones.",
+ "gancho": "CAE Y SIGUE CAMINANDO",
+ "paleta": {
+  "fondo": [
+   "#1c3a5c",
+   "#060f1a"
+  ],
+  "fondo2": [
+   "#20426a",
+   "#07111e"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "edificio,": "dato",
+  "tamaño.": "dato",
+  "aire": "dato",
+  "1926:": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Si una hormiga cae desde lo alto de un edificio, casi seguro sigue caminando como si nada.",
+  "Y no es que sea súper fuerte. Es un tema de tamaño.",
+  "Cuando algo cae, su peso lo jala hacia abajo, pero el aire lo frena.",
+  "En una persona, el peso gana por mucho, y cae cada vez más rápido.",
+  "Pero la hormiga pesa tan poco que el aire casi la equilibra.",
+  "Por eso nunca llega a caer rápido: según los cálculos, apenas unos pocos kilómetros por hora.",
+  "Además, su cuerpo es tan liviano y tiene un caparazón tan duro que el golpe casi no le hace nada.",
+  "Un científico, J. B. S. Haldane, lo explicó en 1926: un ratón puede caer en un pozo profundo y salir caminando. Una persona, no.",
+  "Ser pequeño tiene sus ventajas.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "hormiga_cae"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "hormiga_cae",
+   "cae": false,
+   "etiqueta": "ES EL TAMAÑO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "peso_aire",
+   "quien": "persona",
+   "etiqueta": "PESO VS. AIRE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "peso_aire",
+   "quien": "persona",
+   "etiqueta": "PERSONA: GANA EL PESO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "peso_aire",
+   "etiqueta": "HORMIGA: CASI EMPATAN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hormiga_cae",
+   "viento": true,
+   "vel": "LENTA",
+   "etiqueta": "POCOS KM/H",
+   "sub": "según los cálculos"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "hormiga_cae",
+   "cae": false,
+   "grande": "¡SIGUE!",
+   "etiqueta": "LIVIANA Y DURA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "tamanos_caida",
+   "filas": [
+    [
+     "HORMIGA",
+     "SIGUE",
+     "hormiga"
+    ],
+    [
+     "RATÓN",
+     "CAMINA",
+     "raton"
+    ],
+    [
+     "PERSONA",
+     "PELIGRO",
+     "persona"
+    ]
+   ],
+   "etiqueta": "HALDANE, 1926"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "hormiga_cae",
+   "cae": false,
+   "etiqueta": "VENTAJA DE SER CHICO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "hormiga"
+  }
+ ],
+ "descripcion_tiktok": "Una hormiga puede caer de un edificio y seguir caminando 🐜 ¿Por qué?",
+ "hashtags": "#hormigas #fisica #ciencia #animales #datoscuriosos #sabiasque #insectos",
+ "portada": {
+  "linea1": "CAE Y SIGUE",
+  "linea2": "CAMINANDO",
+  "escena": "hormiga_cae",
+  "args": {
+   "cae": false
+  },
+  "etiqueta": "LA HORMIGA"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La ballena que volvió (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (la ballena gris que volvió al Atlántico). Guion, voz, gráficos y música originales. Fuentes: New England Aquarium vía Smithsonian, CBS News, NBC News, National Geographic y Live Science (avistamiento al sur de Nantucket el 1 de marzo de 2024; misma ballena que la vista frente a Florida en diciembre de 2023; avistamientos en Israel 2010 y sur de Francia 2021; extinta en el Atlántico desde el siglo XVIII por la caza; posible paso del Noroeste por el deshielo del Ártico).",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "siglos?": "dato",
+  "2024": "dato",
+  "Ártico,": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué volvió al Atlántico una ballena que desapareció de allí hace siglos?",
+  "La ballena gris dejó de verse en el Atlántico en el siglo dieciocho, por la caza.",
+  "Pero en 2024 vieron una cerca de Nantucket, en Estados Unidos. Era la misma que habían visto en Florida.",
+  "Los científicos creen que llegó desde el Pacífico cruzando el Ártico, ahora con menos hielo.",
+  "Aún no hay una población allí, pero es una señal de que el océano está cambiando.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "ballena_gris",
+   "etiqueta": "¿VOLVIÓ?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "ballena_gris",
+   "grande": "1700s",
+   "etiqueta": "POR LA CAZA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mapa_ballena",
+   "pins": [
+    [
+     "NANTUCKET",
+     640,
+     1000
+    ],
+    [
+     "FLORIDA",
+     560,
+     1230
+    ]
+   ],
+   "etiqueta": "2024"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "mapa_ballena",
+   "ruta": true,
+   "etiqueta": "POR EL ÁRTICO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ballena_gris",
+   "etiqueta": "EL OCÉANO CAMBIA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "ballena_gris"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué volvió al Atlántico una ballena desaparecida hace siglos? 🐋",
+ "hashtags": "#ballenas #oceano #naturaleza #datoscuriosos #animales",
+ "portada": {
+  "linea1": "LA BALLENA",
+  "linea2": "QUE VOLVIÓ",
+  "escena": "ballena_gris",
+  "args": {},
+  "etiqueta": "2024"
+ }
+}

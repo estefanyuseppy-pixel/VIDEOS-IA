@@ -449,6 +449,12 @@ def esc_cta(d, t, dur, P, a):
         x, y = W / 2 + 200, 1460
         d.polygon([(x - 120, y - 20), (x + 120, y - 20), (x + 80, y + 30), (x - 80, y + 30)], fill=hx("#f2efe6"), outline=hx("#111111"))
         d.rectangle([x - 40, y - 75, x + 40, y - 20], fill=hx("#3f6bff"), outline=hx("#111111"))
+    elif a.get("personaje") == "hormiga":
+        hormiga(d, W / 2 + 200, 1450, 0.7 * pop(t, 0.4), t)
+    elif a.get("personaje") == "pinguino":
+        pinguino(d, W / 2 + 220, 1560, 0.6 * pop(t, 0.4), t)
+    elif a.get("personaje") == "ballena_gris":
+        ballena_azul(d, W / 2 + 60, 1450, 0.45 * pop(t, 0.4), t, mira=-1, color="#7b8794", manchas=True)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -2250,7 +2256,7 @@ def esc_tiburon(d, t, dur, P, a):
 
 
 # ---------------------------------------------------------------- escenas: orca y humanos
-def ballena_azul(d, cx, cy, s, t, mira=1):
+def ballena_azul(d, cx, cy, s, t, mira=1, color="#5f86b5", manchas=False):
     if s <= 0.02:
         return
     m = mira
@@ -2262,14 +2268,20 @@ def ballena_azul(d, cx, cy, s, t, mira=1):
     for k in range(24, -1, -1):
         f = k / 24
         pts.append((cx + m * lerp(420, -420, f) * s, cy + 70 * math.sin(math.pi * min(1, f * 1.1 + 0.05)) * s + ond * f))
-    d.polygon(pts, fill=hx("#5f86b5"), outline=hx("#111111"))
+    d.polygon(pts, fill=hx(color), outline=hx("#111111"))
     for i in range(6):  # pliegues de la garganta
         y = cy + (20 + i * 9) * s
         d.line([(cx + m * 380 * s, y), (cx + m * 180 * s, y + 6 * s)], fill=hx("#9fb8d6"), width=max(1, int(3 * s)))
     d.ellipse([cx + m * 300 * s - 9 * s, cy - 15 * s, cx + m * 300 * s + 9 * s, cy + 3 * s], fill=hx("#111111"))
     xc, yc = cx - m * 420 * s, cy + ond
-    d.polygon([(xc, yc), (xc - m * 140 * s, yc - 80 * s), (xc - m * 90 * s, yc), (xc - m * 140 * s, yc + 80 * s)], fill=hx("#5f86b5"), outline=hx("#111111"))
-    d.polygon([(cx - m * 200 * s, cy - 60 * s), (cx - m * 240 * s, cy - 110 * s), (cx - m * 260 * s, cy - 55 * s)], fill=hx("#5f86b5"), outline=hx("#111111"))
+    d.polygon([(xc, yc), (xc - m * 140 * s, yc - 80 * s), (xc - m * 90 * s, yc), (xc - m * 140 * s, yc + 80 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(cx - m * 200 * s, cy - 60 * s), (cx - m * 240 * s, cy - 110 * s), (cx - m * 260 * s, cy - 55 * s)], fill=hx(color), outline=hx("#111111"))
+    if manchas:
+        rnd = random.Random(9)
+        for k in range(22):
+            x = cx + m * rnd.uniform(-330, 330) * s; y = cy + rnd.uniform(-60, 40) * s
+            r = rnd.uniform(6, 16) * s
+            d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=hx("#d8dde2", 200))
 
 
 def esc_orca_tiburon(d, t, dur, P, a):
@@ -4912,6 +4924,197 @@ def esc_mapa_amazonas(d, t, dur, P, a):
         texto_centrado(d, W / 2, a.get("y_grande", 1460), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: hormiga que cae
+def edificio_alto(d, x, y_base, ancho, alto, color="#4a5a7a"):
+    d.rectangle([x, y_base - alto, x + ancho, y_base], fill=hx(color), outline=hx("#111111"), width=4)
+    for yy in range(int(y_base - alto + 30), int(y_base) - 20, 60):
+        for xx in range(int(x) + 20, int(x + ancho) - 30, 55):
+            d.rectangle([xx, yy, xx + 28, yy + 30], fill=hx("#ffd36b"))
+
+
+def esc_hormiga_cae(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#6fa8dc", 140))
+    edificio_alto(d, 60, 1600, 360, 1200)
+    d.rectangle([0, 1600, W, H], fill=hx("#5a7a3a"))
+    k = clamp((t - 0.2) / max(1.0, dur * 0.85))
+    x = 600 + math.sin(t * 3) * 40
+    y = lerp(420, 1560, k) if a.get("cae", True) else 1560
+    hormiga(d, x, y, a.get("s", 0.9), t, ang=t * 2 if a.get("gira", True) and y < 1560 else 0.0)
+    if a.get("viento"):
+        for i in range(6):
+            yy = y + 60 + i * 35
+            d.line([(x - 60, yy + (t * 200 % 30)), (x - 60, yy + 20 + (t * 200 % 30))], fill=hx("#ffffff", 160), width=4)
+            d.line([(x + 60, yy + (t * 200 % 30)), (x + 60, yy + 20 + (t * 200 % 30))], fill=hx("#ffffff", 160), width=4)
+    if a.get("vel"):
+        texto_centrado(d, 780, 1000, a["vel"], 64, P["dato"], borde=7, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1720), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2 + 160, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=44, sub=a.get("sub"))
+
+
+def esc_peso_aire(d, t, dur, P, a):
+    """Balanza: el peso empuja hacia abajo, el aire frena. En la hormiga, casi empatan."""
+    tipo = a.get("quien", "hormiga")
+    cx, cy = W / 2, 1150
+    if tipo == "hormiga":
+        hormiga(d, cx, cy, 1.4 * pop(t, 0.1), t)
+        abajo, arriba = 140, 130
+    else:
+        figura(d, cx, cy + 160, 1.1 * pop(t, 0.1), brazos=1.0)
+        abajo, arriba = 380, 90
+    k = pop(t, 0.4)
+    d.line([(cx, cy + 120), (cx, cy + 120 + abajo * k)], fill=hx(P["rojo"]), width=22)
+    d.polygon([(cx - 40, cy + 120 + abajo * k), (cx + 40, cy + 120 + abajo * k), (cx, cy + 180 + abajo * k)], fill=hx(P["rojo"]))
+    d.line([(cx + 230, cy + 60), (cx + 230, cy + 60 - arriba * k)], fill=hx("#bfe6ff"), width=22)
+    d.polygon([(cx + 190, cy + 60 - arriba * k), (cx + 270, cy + 60 - arriba * k), (cx + 230, cy - arriba * k)], fill=hx("#bfe6ff"))
+    texto_centrado(d, cx - 200, cy + 200, "PESO", 46, P["rojo"], borde=5, color_borde="#111111")
+    texto_centrado(d, cx + 230, cy + 120, "AIRE", 46, "#bfe6ff", borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_tamanos_caida(d, t, dur, P, a):
+    """Del más chico al más grande: velocidad al caer."""
+    filas = a.get("filas", [["HORMIGA", "LENTA", "hormiga"], ["RATÓN", "SE LEVANTA", "raton"], ["PERSONA", "PELIGRO", "persona"]])
+    for i, (txt, val, ic) in enumerate(filas):
+        s = pop(t, 0.2 + i * 0.4)
+        if s <= 0.02:
+            continue
+        y = 800 + i * 230
+        d.rounded_rectangle([110, y - 95, W - 110, y + 95], 20, fill=hx("#f2efe6"), outline=hx("#111111"), width=5)
+        if ic == "hormiga":
+            hormiga(d, 230, y, 0.45 * s, t)
+        elif ic == "raton":
+            d.ellipse([170, y - 40, 300, y + 40], fill=hx("#9a9a9a"), outline=hx("#111111"), width=4)
+            d.ellipse([260, y - 55, 300, y - 15], fill=hx("#c0c0c0"), outline=hx("#111111"), width=3)
+            d.line([(170, y), (120, y + 30)], fill=hx("#9a9a9a"), width=5)
+        else:
+            figura(d, 235, y + 85, 0.55 * s, brazos=1.0)
+        texto_centrado(d, 520, y, txt, 50 * s, "#111111", ancho_max=360)
+        texto_centrado(d, W - 260, y, val, 46 * s, P["rojo"] if i == len(filas) - 1 else "#2a7a3a", ancho_max=320)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: pingüino
+def pinguino(d, cx, base, s, t, inclina=0.0, pies=True):
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    ang = inclina
+    def Q(x, y):
+        return (cx + (x * math.cos(ang) - y * math.sin(ang)) * s, base + (x * math.sin(ang) + y * math.cos(ang)) * s)
+    pts = [Q(x, y) for x, y in ((-110, -40), (-130, -220), (-90, -360), (0, -400), (90, -360), (130, -220), (110, -40), (0, 0))]
+    d.polygon(pts, fill=hx("#1b1f2a"), outline=hx("#111111"))
+    pz = [Q(x, y) for x, y in ((-80, -50), (-95, -220), (-55, -330), (55, -330), (95, -220), (80, -50), (0, -15))]
+    d.polygon(pz, fill=hx("#f4f1ea"))
+    d.polygon([Q(-55, -330), Q(-90, -300), Q(-60, -250)], fill=hx("#ffb02e"))
+    d.polygon([Q(55, -330), Q(90, -300), Q(60, -250)], fill=hx("#ffb02e"))
+    for sg in (-1, 1):
+        e = Q(sg * 32, -350)
+        d.ellipse([e[0] - 10 * s, e[1] - 10 * s, e[0] + 10 * s, e[1] + 10 * s], fill=hx("#111111"))
+    d.polygon([Q(-15, -330), Q(15, -330), Q(0, -290)], fill=hx("#ff8a1a"), outline=hx("#111111"))
+    ala = math.sin(t * 3) * 0.1
+    d.polygon([Q(-120, -260), Q(-170, -110 + ala * 100), Q(-115, -120)], fill=hx("#1b1f2a"), outline=hx("#111111"))
+    d.polygon([Q(120, -260), Q(170, -110 - ala * 100), Q(115, -120)], fill=hx("#1b1f2a"), outline=hx("#111111"))
+    if pies:
+        for sg in (-1, 1):
+            f = Q(sg * 45, 0)
+            d.ellipse([f[0] - 45 * s, f[1] - 14 * s, f[0] + 45 * s, f[1] + 14 * s], fill=hx("#ff8a1a"), outline=hx("#111111"), width=lw)
+
+
+def esc_pinguino_hielo(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#1a2a4a", 150))
+    d.rectangle([0, 1450, W, H], fill=hx("#e8f4ff"))
+    rnd = random.Random(4)
+    for i in range(50):
+        x = rnd.uniform(0, W); y = (rnd.uniform(0, 1450) + t * 90) % 1450
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#ffffff", 200))
+    n = a.get("n", 1)
+    for i in range(n):
+        x = W / 2 if n == 1 else 200 + i * (W - 400) / max(1, n - 1)
+        pinguino(d, x, 1460, a.get("s", 1.2 if n == 1 else 0.6) * pop(t, 0.05 + i * 0.1), t + i, inclina=a.get("inclina", 0.0))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1620), a["grande"], 84 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 650), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_contracorriente(d, t, dur, P, a):
+    """Arteria caliente baja, vena fría sube: el calor pasa de una a otra."""
+    xa, xv, y0, y1 = W / 2 - 70, W / 2 + 70, 700, 1450
+    for yy in range(y0, y1, 10):
+        f = (yy - y0) / (y1 - y0)
+        d.rectangle([xa - 35, yy, xa + 35, yy + 10], fill=hx(lerp_color("#e8322a", "#8a6ad0", f)))
+        d.rectangle([xv - 35, yy, xv + 35, yy + 10], fill=hx(lerp_color("#c07ad0", "#3d6bd8", f)))
+    d.rectangle([xa - 35, y0, xa + 35, y1], outline=hx("#111111"), width=4)
+    d.rectangle([xv - 35, y0, xv + 35, y1], outline=hx("#111111"), width=4)
+    d.ellipse([W / 2 - 160, y1 - 20, W / 2 + 160, y1 + 70], fill=hx("#ff8a1a"), outline=hx("#111111"), width=5)
+    for i in range(5):  # flechas de calor
+        yy = y0 + 80 + i * 140
+        k = (t * 1.5 + i * 0.2) % 1
+        x = lerp(xa + 35, xv - 35, k)
+        d.ellipse([x - 9, yy - 9, x + 9, yy + 9], fill=hx("#ffd23d"))
+    for i in range(4):  # flujo
+        q = ((t * 0.6 + i / 4) % 1)
+        ya = lerp(y0, y1, q); yv = lerp(y1, y0, q)
+        d.polygon([(xa - 14, ya), (xa + 14, ya), (xa, ya + 24)], fill=hx("#ffffff"))
+        d.polygon([(xv - 14, yv), (xv + 14, yv), (xv, yv - 24)], fill=hx("#ffffff"))
+    texto_centrado(d, xa - 210, 820, "CALIENTE", 40, "#ff6a5a", borde=4, color_borde="#111111")
+    texto_centrado(d, xv + 200, 820, "SE CALIENTA", 38, "#c9a2ff", borde=4, color_borde="#111111")
+    texto_centrado(d, xa - 210, 1360, "SE ENFRÍA", 38, "#c9a2ff", borde=4, color_borde="#111111")
+    texto_centrado(d, xv + 200, 1360, "FRÍA", 40, "#7fa8ff", borde=4, color_borde="#111111")
+    texto_centrado(d, W / 2, y1 + 140, "PIE", 46, "#ffffff", borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: ballena gris
+def esc_ballena_gris(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#0a3050", 120))
+    particulas(d, t, 25)
+    ballena_azul(d, W / 2 + math.sin(t * 0.6) * 60, a.get("y", 1150), a.get("s", 0.95) * pop(t, 0.05, 0.6), t, color="#7b8794", manchas=True)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1450), a["grande"], 100 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_mapa_ballena(d, t, dur, P, a):
+    """Mapa del hemisferio norte: Pacífico a la izquierda, Atlántico a la derecha, Ártico arriba."""
+    d.rectangle([0, 0, W, H], fill=hx("#0d3a5c", 150))
+    tierra = "#3f7a4a"
+    d.polygon([(200, 900), (420, 820), (640, 860), (700, 1000), (620, 1150), (520, 1250), (470, 1450), (380, 1380), (300, 1150), (230, 1020)], fill=hx(tierra), outline=hx("#111111"))  # Norteamérica
+    d.polygon([(780, 820), (1000, 800), (1060, 1000), (980, 1250), (860, 1220), (800, 1050)], fill=hx(tierra), outline=hx("#111111"))  # Europa/África
+    d.polygon([(330, 780), (460, 720), (560, 760), (480, 810)], fill=hx("#e8f4ff"), outline=hx("#111111"))  # hielo ártico
+    texto_centrado(d, 120, 1200, "PACÍFICO", 34, "#bfe6ff", borde=4, color_borde="#111111")
+    texto_centrado(d, 740, 1350, "ATLÁNTICO", 34, "#bfe6ff", borde=4, color_borde="#111111")
+    texto_centrado(d, 520, 640, "ÁRTICO", 34, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("ruta"):
+        pts = [(140, 1000), (200, 800), (420, 700), (640, 740), (740, 900), (700, 1150), (660, 1260)]
+        k = ease_out(clamp((t - 0.2) / max(1.0, dur * 0.6)))
+        n = max(2, int(len(pts) * 8 * k))
+        fine = []
+        for i in range(len(pts) - 1):
+            for j in range(8):
+                f = j / 8
+                fine.append((lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)))
+        seg = fine[:n]
+        for i in range(0, len(seg) - 1, 2):
+            d.line([seg[i], seg[i + 1]], fill=hx(P["dato"]), width=10)
+    for i, (txt, x, y) in enumerate(a.get("pins", [])):
+        s = pop(t, 0.3 + i * 0.35)
+        if s <= 0.02:
+            continue
+        d.ellipse([x - 16 * s, y - 16 * s, x + 16 * s, y + 16 * s], fill=hx(P["dato"]), outline=hx("#111111"), width=3)
+        texto_centrado(d, clamp(x, 140, W - 140), y - 44, txt, 32, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1520), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}
