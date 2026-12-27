@@ -1,0 +1,122 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La madera que no se derrite (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué la madera no se derrite). Guion, voz, gráficos y música originales. Fuentes: ScienceABC ('Is it possible to melt wood?'); Servicio Forestal de EE. UU., Forest Products Laboratory (LeVan, 1989, química de la madera al calentarse); revisión sobre pirólisis de biomasa (Molecules, 2025). La madera es una mezcla de celulosa, hemicelulosa y lignina; al calentarse se descompone en gases y carbón antes de volverse líquida.",
+ "paleta": {
+  "fondo": [
+   "#2a1a10",
+   "#0c0705"
+  ],
+  "fondo2": [
+   "#33200f",
+   "#0e0806"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "derriten?": "dato",
+  "carbón.": "dato",
+  "antes.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué la madera no se derrite, si hasta las piedras se derriten?",
+  "Porque la madera es una mezcla de cadenas muy largas de moléculas.",
+  "Para derretirse, esas cadenas tendrían que soltarse y deslizarse, como pasa con el hielo.",
+  "Pero el calor las rompe antes, y salen como gases que arden.",
+  "Lo que queda es carbón.",
+  "Y aunque la calientes sin aire, tampoco se derrite: así se fabrica el carbón vegetal.",
+  "Por eso, la madera no se derrite: se deshace antes.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "madera_fuego",
+   "etiqueta": "¿Y NO SE DERRITE?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cadenas",
+   "etiqueta": "CADENAS LARGAS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "hielo_vs_madera",
+   "etiqueta": "HIELO VS. MADERA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cadenas",
+   "rompe": true,
+   "etiqueta": "SE ROMPEN"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "madera_fuego",
+   "etapa": "carbon",
+   "fuego": false,
+   "etiqueta": "CARBÓN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "madera_fuego",
+   "quema": true,
+   "fuego": false,
+   "etiqueta": "SIN AIRE: CARBÓN VEGETAL"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "madera_fuego",
+   "etapa": "humo",
+   "etiqueta": "SE DESHACE ANTES"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tronco"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué la madera no se derrite? 🪵",
+ "hashtags": "#madera #ciencia #fuego #datoscuriosos #curiosidades",
+ "portada": {
+  "linea1": "¿Y LA MADERA",
+  "linea2": "SE DERRITE?",
+  "escena": "madera_fuego",
+  "args": {},
+  "etiqueta": "NO"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El camarón pistola (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (el camarón pistola). Guion, voz, gráficos y música originales. Fuentes: Versluis et al., Science (2000), 'How snapping shrimp snap: through cavitating bubbles'; Lohse et al., Nature (2001), 'Snapping shrimp make flashing bubbles' (al menos 5.000 K dentro de la burbuja); Woods Hole Oceanographic Institution (interferencia con el sonar en la Segunda Guerra Mundial); Scientific American.",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "balas?": "dato",
+  "burbuja.": "dato",
+  "grados.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Cómo dispara el camarón pistola, si no tiene balas?",
+  "Cierra su pinza gigante tan rápido que lanza un chorro de agua y forma una burbuja.",
+  "La burbuja revienta con un chasquido fortísimo que aturde a peces pequeños.",
+  "Según un estudio, por un instante, adentro llega a miles de grados.",
+  "Y en ese momento, la burbuja hasta suelta un pequeño destello de luz.",
+  "Y son tan ruidosos que en la Segunda Guerra Mundial confundían a los sonares.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "camaron",
+   "etiqueta": "¿SIN BALAS?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 0.6,
+   "etiqueta": "CHORRO + BURBUJA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 0.3,
+   "pez": true,
+   "etiqueta": "ATURDE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "burbuja",
+   "etiqueta": "MILES DE GRADOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "burbuja",
+   "etiqueta": "UN DESTELLO DE LUZ"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "submarino",
+   "ruido": true,
+   "etiqueta": "CONFUNDE AL SONAR"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "camaron"
+  }
+ ],
+ "descripcion_tiktok": "¿Cómo dispara un camarón sin balas? 🦐",
+ "hashtags": "#camaronpistola #oceano #animales #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "EL CAMARÓN",
+  "linea2": "PISTOLA",
+  "escena": "camaron",
+  "args": {},
+  "etiqueta": "¡PUM!"
+ }
+}

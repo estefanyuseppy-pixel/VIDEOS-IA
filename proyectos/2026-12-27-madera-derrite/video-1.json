@@ -1,0 +1,141 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué la madera no se derrite (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué la madera no se derrite). Guion, voz, gráficos y música originales. Fuentes: ScienceABC ('Is it possible to melt wood?'); Servicio Forestal de EE. UU., Forest Products Laboratory (LeVan, 1989, química de la madera al calentarse); revisión sobre pirólisis de biomasa (Molecules, 2025). La madera es una mezcla de celulosa, hemicelulosa y lignina; al calentarse se descompone en gases y carbón antes de volverse líquida.",
+ "gancho": "NO SE DERRITE",
+ "paleta": {
+  "fondo": [
+   "#2a1a10",
+   "#0c0705"
+  ],
+  "fondo2": [
+   "#33200f",
+   "#0e0806"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "no.": "dato",
+  "líquido.": "dato",
+  "pedacitos.": "dato",
+  "carbón.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El hielo se derrite, el metal se derrite, hasta las piedras se derriten. Pero la madera, no.",
+  "Si la calientas, nunca se vuelve un líquido.",
+  "La razón es que la madera no es una sola sustancia. Es una mezcla de cadenas muy largas de moléculas, como la celulosa y la lignina.",
+  "Para derretirse, esas cadenas tendrían que soltarse y deslizarse, como pasa con el hielo.",
+  "Pero antes de que eso ocurra, el calor las rompe en pedacitos.",
+  "Esos pedacitos salen como gases y humo, y lo que se ve arder en una fogata son justamente esos gases.",
+  "Lo que queda es carbón.",
+  "Y aunque la calientes sin aire, tampoco se derrite: así se fabrica el carbón vegetal.",
+  "O sea, la madera no se derrite: se deshace antes de poder hacerlo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "hielo_vs_madera"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "madera_fuego",
+   "etiqueta": "NUNCA SE VUELVE LÍQUIDA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cadenas",
+   "etiqueta": "CADENAS LARGAS",
+   "sub": "celulosa y lignina"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "cadenas",
+   "etiqueta": "TENDRÍAN QUE SOLTARSE"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "cadenas",
+   "rompe": true,
+   "etiqueta": "EL CALOR LAS ROMPE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "madera_fuego",
+   "etapa": "humo",
+   "etiqueta": "LO QUE ARDE SON LOS GASES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "madera_fuego",
+   "etapa": "carbon",
+   "fuego": false,
+   "grande": "CARBÓN",
+   "etiqueta": "LO QUE QUEDA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "madera_fuego",
+   "quema": true,
+   "fuego": false,
+   "etiqueta": "SIN AIRE: CARBÓN VEGETAL"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "hielo_vs_madera",
+   "etiqueta": "SE DESHACE ANTES"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tronco"
+  }
+ ],
+ "descripcion_tiktok": "Las piedras se derriten… ¿y la madera no? 🪵🔥",
+ "hashtags": "#madera #ciencia #quimica #fuego #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "LA MADERA",
+  "linea2": "NO SE DERRITE",
+  "escena": "madera_fuego",
+  "args": {},
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

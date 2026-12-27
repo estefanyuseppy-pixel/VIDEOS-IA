@@ -1,0 +1,126 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Todos venimos de África (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué todos los humanos venimos de África). Guion, voz, gráficos y música originales. Fuentes: Hublin et al., Nature (2017), fósiles de Jebel Irhoud, Marruecos (unos 300.000 años; algunos científicos discuten su clasificación); Instituto Max Planck de Antropología Evolutiva; Natural History Museum de Londres; Science News (salida de África hace unos 70.000-60.000 años).",
+ "paleta": {
+  "fondo": [
+   "#2a1d10",
+   "#0c0805"
+  ],
+  "fondo2": [
+   "#2f2212",
+   "#0e0906"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "África?": "dato",
+  "Marruecos.": "dato",
+  "parientes.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué todos los humanos venimos de África?",
+  "Los fósiles más antiguos de nuestra especie tienen unos trescientos mil años, y se encontraron en Marruecos.",
+  "Durante mucho tiempo, todos vivíamos solo en África.",
+  "Hace unos setenta mil o sesenta mil años, un grupo salió, y sus descendientes llegaron a todo el mundo.",
+  "En el camino se cruzaron con los neandertales, y mucha gente aún lleva un pedacito de su ADN.",
+  "Por eso, en el fondo, todos somos parientes.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "salida_africa",
+   "etiqueta": "¿TODOS?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "fosil",
+   "valor": "300.000 AÑOS",
+   "etiqueta": "MARRUECOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "salida_africa",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ]
+   ],
+   "etiqueta": "SOLO EN ÁFRICA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "salida_africa",
+   "rutas": [
+    "asia",
+    "europa",
+    "oceania"
+   ],
+   "etiqueta": "A TODO EL MUNDO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "UN PEDACITO NEANDERTAL"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "salida_africa",
+   "rutas": [
+    "asia",
+    "europa",
+    "oceania"
+   ],
+   "etiqueta": "TODOS PARIENTES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "persona"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué todos los humanos venimos de África? 🌍",
+ "hashtags": "#historia #humanos #evolucion #africa #datoscuriosos",
+ "portada": {
+  "linea1": "TODOS VENIMOS",
+  "linea2": "DE ÁFRICA",
+  "escena": "salida_africa",
+  "args": {},
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

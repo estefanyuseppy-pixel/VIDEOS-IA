@@ -1,0 +1,172 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué todos venimos de África (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué todos los humanos venimos de África). Guion, voz, gráficos y música originales. Fuentes: Hublin et al., Nature (2017), fósiles de Jebel Irhoud, Marruecos (unos 300.000 años; algunos científicos discuten su clasificación); Instituto Max Planck de Antropología Evolutiva; Natural History Museum de Londres; Science News (salida de África hace unos 70.000-60.000 años).",
+ "gancho": "TODOS VENIMOS DE AQUÍ",
+ "paleta": {
+  "fondo": [
+   "#2a1d10",
+   "#0c0805"
+  ],
+  "fondo2": [
+   "#2f2212",
+   "#0e0906"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "África.": "dato",
+  "años.": "dato",
+  "continente.": "dato",
+  "parientes.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Seas de donde seas, tus antepasados más lejanos vivieron en África.",
+  "Los fósiles más antiguos de nuestra especie se encontraron en Marruecos, y tienen unos trescientos mil años.",
+  "Durante muchísimo tiempo, todos los humanos como nosotros vivían solo en África.",
+  "Hasta que, hace unos setenta mil o sesenta mil años, un grupo salió del continente.",
+  "Sus descendientes llegaron a Asia, a Europa, a Australia, y mucho después a América.",
+  "En el camino se encontraron con otros humanos, como los neandertales, y hasta tuvieron hijos con ellos.",
+  "Por eso, mucha gente fuera de África lleva un pedacito de ADN neandertal.",
+  "Pero casi todo nuestro ADN viene de aquel grupo africano.",
+  "O sea, en el fondo, todos somos parientes.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "salida_africa"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "fosil",
+   "valor": "300.000 AÑOS",
+   "etiqueta": "MARRUECOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "salida_africa",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ]
+   ],
+   "etiqueta": "SOLO EN ÁFRICA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "salida_africa",
+   "rutas": [
+    "asia"
+   ],
+   "etiqueta": "HACE 70.000-60.000 AÑOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "salida_africa",
+   "rutas": [
+    "asia",
+    "europa",
+    "oceania"
+   ],
+   "etiqueta": "A TODO EL MUNDO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "mapa_humanos",
+   "pins": [
+    [
+     "SAPIENS",
+     480,
+     1150
+    ],
+    [
+     "NEANDERTALES",
+     420,
+     700
+    ]
+   ],
+   "etiqueta": "OTROS HUMANOS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "UN PEDACITO NEANDERTAL"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "CASI TODO: ÁFRICA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "salida_africa",
+   "rutas": [
+    "asia",
+    "europa",
+    "oceania"
+   ],
+   "etiqueta": "TODOS PARIENTES"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "persona"
+  }
+ ],
+ "descripcion_tiktok": "Seas de donde seas, tus antepasados vivieron en África 🌍",
+ "hashtags": "#historia #humanos #evolucion #africa #datoscuriosos #sabiasque #ciencia",
+ "portada": {
+  "linea1": "TODOS VENIMOS",
+  "linea2": "DE ÁFRICA",
+  "escena": "salida_africa",
+  "args": {
+   "rutas": [
+    "asia",
+    "europa",
+    "oceania"
+   ]
+  },
+  "etiqueta": "¿SABÍAS?"
+ }
+}

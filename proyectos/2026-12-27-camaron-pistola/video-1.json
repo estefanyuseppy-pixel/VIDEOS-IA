@@ -1,0 +1,146 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El camarón pistola (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (el camarón pistola). Guion, voz, gráficos y música originales. Fuentes: Versluis et al., Science (2000), 'How snapping shrimp snap: through cavitating bubbles'; Lohse et al., Nature (2001), 'Snapping shrimp make flashing bubbles' (al menos 5.000 K dentro de la burbuja); Woods Hole Oceanographic Institution (interferencia con el sonar en la Segunda Guerra Mundial); Scientific American.",
+ "gancho": "DISPARA SIN BALAS",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "balas.": "dato",
+  "burbuja.": "dato",
+  "grados,": "dato",
+  "submarinos.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Este camarón es más pequeño que tu dedo, y caza con un disparo, pero sin balas.",
+  "Se llama camarón pistola, y tiene una pinza gigante.",
+  "Cuando la cierra de golpe, lanza un chorro de agua tan rápido que se forma una burbuja.",
+  "La burbuja revienta en un instante, y suena un chasquido fortísimo.",
+  "Ese golpe de agua puede aturdir a un pez pequeño, y el camarón se lo come.",
+  "Y aquí viene lo increíble: según un estudio, por un instante el interior de la burbuja llega a miles de grados, y hasta suelta un destello de luz.",
+  "Juntos hacen tanto ruido que en la Segunda Guerra Mundial confundían a los sonares que buscaban submarinos.",
+  "Y algunos submarinos se escondían detrás de ese ruido.",
+  "Un camarón diminuto con un arma de agua.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 1.2
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "camaron",
+   "etiqueta": "CAMARÓN PISTOLA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 0.8,
+   "etiqueta": "CHORRO + BURBUJA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "burbuja",
+   "etiqueta": "¡REVIENTA!"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 0.5,
+   "pez": true,
+   "etiqueta": "ATURDE A SU PRESA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "burbuja",
+   "valor": "MILES DE GRADOS",
+   "etiqueta": "POR UN INSTANTE",
+   "sub": "según un estudio"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "submarino",
+   "ruido": true,
+   "etiqueta": "SEGUNDA GUERRA MUNDIAL"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "submarino",
+   "ruido": true,
+   "etiqueta": "ESCONDIDOS EN EL RUIDO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "camaron",
+   "dispara": true,
+   "t_disparo": 0.6,
+   "etiqueta": "ARMA DE AGUA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "camaron"
+  }
+ ],
+ "descripcion_tiktok": "Este camarón caza con un disparo… de agua 🦐💥",
+ "hashtags": "#camaronpistola #oceano #animales #ciencia #datoscuriosos #sabiasque #mar",
+ "portada": {
+  "linea1": "DISPARA",
+  "linea2": "SIN BALAS",
+  "escena": "camaron",
+  "args": {},
+  "etiqueta": "CAMARÓN PISTOLA"
+ }
+}

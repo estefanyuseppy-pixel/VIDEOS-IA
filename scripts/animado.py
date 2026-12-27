@@ -455,6 +455,10 @@ def esc_cta(d, t, dur, P, a):
         pinguino(d, W / 2 + 220, 1560, 0.6 * pop(t, 0.4), t)
     elif a.get("personaje") == "ballena_gris":
         ballena_azul(d, W / 2 + 60, 1450, 0.45 * pop(t, 0.4), t, mira=-1, color="#7b8794", manchas=True)
+    elif a.get("personaje") == "tronco":
+        tronco(d, W / 2 + 120, 1460, 0.5 * pop(t, 0.4))
+    elif a.get("personaje") == "camaron":
+        camaron(d, W / 2 + 60, 1460, 0.45 * pop(t, 0.4), t)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -5115,6 +5119,275 @@ def esc_mapa_ballena(d, t, dur, P, a):
         texto_centrado(d, W / 2, a.get("y_grande", 1520), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: madera que no se derrite
+def tronco(d, cx, cy, s, quemado=0.0, color="#9a6234"):
+    if s <= 0.02:
+        return
+    c = lerp_color(color, "#1e1a18", quemado)
+    w, h = 300 * s, 110 * s
+    d.rounded_rectangle([cx - w, cy - h, cx + w, cy + h], int(h), fill=hx(c), outline=hx("#111111"), width=max(2, int(5 * s)))
+    d.ellipse([cx + w - h * 0.9, cy - h, cx + w + h * 0.9, cy + h], fill=hx(lerp_color("#e0b57a", "#2a2420", quemado)), outline=hx("#111111"), width=max(2, int(5 * s)))
+    for r in (0.6, 0.35):
+        d.ellipse([cx + w - h * 0.9 * r, cy - h * r, cx + w + h * 0.9 * r, cy + h * r], outline=hx(lerp_color("#8a5a2a", "#111111", quemado)), width=max(2, int(4 * s)))
+    if quemado > 0.3:
+        rnd = random.Random(5)
+        for i in range(int(14 * quemado)):
+            x = cx + rnd.uniform(-w * 0.9, w * 0.6); y = cy + rnd.uniform(-h * 0.7, h * 0.7)
+            d.line([(x, y), (x + 40 * s, y + rnd.uniform(-10, 10) * s)], fill=hx("#ff6a2a", 200), width=max(2, int(4 * s)))
+
+
+def llama(d, cx, base, s, t, k=1.0):
+    if s * k <= 0.02:
+        return
+    for i, (c, f) in enumerate((("#ff4d1a", 1.0), ("#ff9a1a", 0.7), ("#ffe14d", 0.4))):
+        hh = 260 * s * k * f * (1 + 0.08 * math.sin(t * 9 + i))
+        ww = 130 * s * f
+        pts = [(cx - ww, base), (cx - ww * 0.6, base - hh * 0.5), (cx + math.sin(t * 6 + i) * 20 * s, base - hh), (cx + ww * 0.6, base - hh * 0.5), (cx + ww, base)]
+        d.polygon(pts, fill=hx(c))
+
+
+def humo(d, cx, cy, t, n=8, color="#b8b8b8"):
+    for i in range(n):
+        q = (t * 0.5 + i / n) % 1
+        x = cx + math.sin(q * 6 + i) * 60
+        y = cy - q * 420
+        r = 30 + q * 60
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx(color, int(170 * (1 - q))))
+
+
+def esc_madera_fuego(d, t, dur, P, a):
+    """Tronco sobre el fuego: 'etapa' madera / humo / carbon."""
+    etapa = a.get("etapa", "madera")
+    q = {"madera": 0.0, "humo": 0.4, "carbon": 1.0}[etapa]
+    if a.get("quema"):
+        q = ease_out(clamp(t / max(1.0, dur * 0.8)))
+    cy = a.get("y", 1130)
+    if a.get("fuego", True):
+        llama(d, W / 2, cy + 230, 1.0, t, pop(t, 0.1))
+    if q > 0.15:
+        humo(d, W / 2, cy - 120, t, color="#9a9a9a")
+    tronco(d, W / 2 - 40, cy, pop(t, 0.05, 0.4), quemado=q)
+    if a.get("temp"):
+        texto_centrado(d, W / 2, cy - 330, a["temp"], 90 * max(pop(t, 0.3), 0.01), P["rojo"], borde=9, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1560), a["grande"], 84 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_hielo_vs_madera(d, t, dur, P, a):
+    """Izquierda: hielo -> agua. Derecha: madera -> humo + carbón."""
+    k = ease_out(clamp((t - 0.3) / max(1.0, dur * 0.6)))
+    xl, xr, y = W / 4 + 10, 3 * W / 4 - 10, 1080
+    # hielo
+    lado = 140 * (1 - 0.7 * k)
+    d.rounded_rectangle([xl - lado, y + 140 - 2 * lado, xl + lado, y + 140], 20, fill=hx("#bfe6ff"), outline=hx("#111111"), width=5)
+    d.ellipse([xl - 60 - 120 * k, y + 120, xl + 60 + 120 * k, y + 170], fill=hx("#3fa9ff", 220))
+    # madera
+    tronco(d, xr, y + 60, 0.5, quemado=k)
+    if k > 0.1:
+        humo(d, xr, y - 40, t, n=6)
+    d.line([(W / 2, 760), (W / 2, 1420)], fill=hx("#ffffff", 120), width=4)
+    texto_centrado(d, xl, 800, "HIELO", 56, "#bfe6ff", borde=6, color_borde="#111111")
+    texto_centrado(d, xr, 800, "MADERA", 56, "#e0b57a", borde=6, color_borde="#111111")
+    if k > 0.5:
+        texto_centrado(d, xl, 1320, "LÍQUIDO", 48, "#3fa9ff", borde=5, color_borde="#111111")
+        texto_centrado(d, xr, 1320, "GAS + CARBÓN", 46, P["rojo"], borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_cadenas(d, t, dur, P, a):
+    """Cadenas largas de moléculas que el calor rompe en pedacitos que se escapan."""
+    rompe = a.get("rompe", False)
+    k = ease_out(clamp((t - 0.4) / max(1.0, dur * 0.6))) if rompe else 0.0
+    cols = ["#e0b57a", "#c98a4a", "#f2d29a"]
+    rnd = random.Random(2)
+    for fila in range(5):
+        y0 = 820 + fila * 130
+        for j in range(9):
+            x = 170 + j * 95
+            y = y0 + math.sin(j * 0.9 + t * 2) * 14
+            dx = dy = 0
+            if rompe and (j + fila) % 3 == 0:
+                dx = rnd.uniform(-80, 80) * k; dy = -rnd.uniform(200, 500) * k
+            if j < 8 and not (rompe and k > 0.3 and (j + fila) % 3 in (0, 2)):
+                d.line([(x, y), (x + 95, y0 + math.sin((j + 1) * 0.9 + t * 2) * 14)], fill=hx("#ffffff", 180), width=6)
+            d.ellipse([x + dx - 24, y + dy - 24, x + dx + 24, y + dy + 24], fill=hx(cols[(j + fila) % 3]), outline=hx("#111111"), width=3)
+    if rompe:
+        llama(d, W / 2, 1560, 0.8, t, pop(t, 0.1))
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: camarón pistola
+def camaron(d, cx, cy, s, t, abre=0.6, mira=1, color="#e8643a"):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    # cuerpo segmentado
+    for i in range(6):
+        x = cx - m * (i * 55) * s
+        r = (70 - i * 8) * s
+        d.ellipse([x - r, cy - r * 0.8 + i * 6 * s, x + r, cy + r * 0.8 + i * 6 * s], fill=hx(lerp_color(color, "#b84a2a", i / 6)), outline=hx("#111111"), width=lw)
+    xc = cx - m * 330 * s
+    d.polygon([(xc, cy + 30 * s), (xc - m * 70 * s, cy - 20 * s), (xc - m * 70 * s, cy + 90 * s)], fill=hx("#b84a2a"), outline=hx("#111111"))
+    # ojo y antenas
+    d.ellipse([cx + m * 40 * s - 10 * s, cy - 50 * s, cx + m * 40 * s + 10 * s, cy - 30 * s], fill=hx("#111111"))
+    for k in (0, 1):
+        d.line([(cx + m * 60 * s, cy - 40 * s), (cx + m * (260 + k * 60) * s, cy - (180 - k * 60) * s + math.sin(t * 3 + k) * 15 * s)], fill=hx(color), width=max(1, int(3 * s)))
+    # patitas
+    for i in range(5):
+        x = cx - m * (i * 50 + 20) * s
+        d.line([(x, cy + 45 * s), (x + m * 10 * s, cy + 100 * s + math.sin(t * 8 + i) * 6 * s)], fill=hx("#b84a2a"), width=lw)
+    # pinza gigante
+    bx, by = cx + m * 120 * s, cy + 30 * s
+    d.ellipse([bx - 20 * s, by - 60 * s, bx + m * 210 * s if m > 0 else bx + 20 * s, by + 50 * s] if m > 0 else [bx + m * 210 * s, by - 60 * s, bx + 20 * s, by + 50 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    px = bx + m * 200 * s
+    ang = abre * 0.9
+    d.polygon([(px, by - 20 * s), (px + m * 120 * s, by - 20 * s - math.sin(ang) * 110 * s), (px + m * 140 * s, by - 40 * s - math.sin(ang) * 90 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(px, by + 10 * s), (px + m * 130 * s, by + 20 * s), (px + m * 110 * s, by + 50 * s)], fill=hx(color), outline=hx("#111111"))
+
+
+def esc_camaron(d, t, dur, P, a):
+    """Camarón pistola. dispara=True: cierra la pinza, chorro, burbuja que crece y revienta."""
+    fondo_mar(d, t)
+    cx, cy, s = a.get("x", 330), a.get("y", 1150), a.get("s", 0.85)
+    tc = a.get("t_disparo", 1.0)
+    abre = 0.8
+    if a.get("dispara"):
+        abre = 0.8 if t < tc else 0.0
+    camaron(d, cx, cy, s * pop(t, 0.05, 0.5), t, abre=abre)
+    if a.get("dispara") and t >= tc:
+        q = t - tc
+        px = cx + (120 + 200 + 130) * s
+        largo = min(1.0, q / 0.25) * 170
+        d.line([(px, cy + 30 * s), (px + largo, cy + 30 * s)], fill=hx("#dff3ff", 200), width=10)
+        bx = px + 200
+        if q < 0.6:
+            r = 90 * math.sin(q / 0.6 * math.pi) + 10
+            d.ellipse([bx - r, cy + 30 * s - r, bx + r, cy + 30 * s + r], outline=hx("#ffffff"), width=6, fill=hx("#bfe6ff", 90))
+        elif q < 0.9:
+            f = (q - 0.6) / 0.3
+            d.ellipse([bx - 40, cy + 30 * s - 40, bx + 40, cy + 30 * s + 40], fill=hx("#fff6b0", int(255 * (1 - f))))
+            for rr in (80, 160, 240):
+                R = rr + f * 200
+                d.ellipse([bx - R, cy + 30 * s - R, bx + R, cy + 30 * s + R], outline=hx("#ffffff", int(200 * (1 - f))), width=6)
+        else:
+            f = ((q - 0.9) % 1.2) / 1.2
+            for rr in (60, 160):
+                R = rr + f * 300
+                d.ellipse([bx - R, cy + 30 * s - R, bx + R, cy + 30 * s + R], outline=hx("#ffffff", int(120 * (1 - f))), width=5)
+        if a.get("pez") and q > 0.7:
+            fx, fy = bx - 20, cy - 200
+            d.ellipse([fx - 60, fy - 30, fx + 60, fy + 30], fill=hx("#8fd16a"), outline=hx("#111111"), width=3)
+            d.polygon([(fx + 60, fy), (fx + 110, fy - 35), (fx + 110, fy + 35)], fill=hx("#8fd16a"), outline=hx("#111111"))
+            d.line([(fx - 40, fy - 12), (fx - 24, fy + 4)], fill=hx("#111111"), width=4)
+            d.line([(fx - 24, fy - 12), (fx - 40, fy + 4)], fill=hx("#111111"), width=4)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1500), a["grande"], 96 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_burbuja(d, t, dur, P, a):
+    """Zoom a la burbuja: crece, colapsa en un destello. modo: crece / colapsa."""
+    fondo_mar(d, t)
+    cx, cy = W / 2, 1120
+    ciclo = 2.4
+    q = (t % ciclo) / ciclo
+    if q < 0.6:
+        r = 260 * math.sin(q / 0.6 * math.pi * 0.5) if a.get("modo") == "crece" else 260 * math.cos((q / 0.6) * math.pi * 0.5)
+        r = max(r, 12)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx("#bfe6ff", 80), outline=hx("#ffffff"), width=8)
+        d.ellipse([cx - r * 0.5, cy - r * 0.6, cx - r * 0.2, cy - r * 0.3], fill=hx("#ffffff", 160))
+    else:
+        f = (q - 0.6) / 0.4
+        g = int(255 * (1 - f))
+        d.ellipse([cx - 70, cy - 70, cx + 70, cy + 70], fill=hx("#fff6b0", g))
+        for rr in (120, 240, 360):
+            R = rr + f * 260
+            d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=hx("#ffffff", int(200 * (1 - f))), width=7)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1500), a["valor"], 96 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_submarino(d, t, dur, P, a):
+    """Submarino escuchando; si 'ruido', el fondo marino se llena de chasquidos."""
+    fondo_mar(d, t)
+    d.rectangle([0, 1480, W, H], fill=hx("#2a3a40"))
+    sx, sy = W / 2 + 60 + math.sin(t * 0.5) * 30, 980
+    d.rounded_rectangle([sx - 300, sy - 70, sx + 300, sy + 70], 70, fill=hx("#4a5560"), outline=hx("#111111"), width=6)
+    d.rounded_rectangle([sx - 60, sy - 150, sx + 80, sy - 60], 20, fill=hx("#4a5560"), outline=hx("#111111"), width=6)
+    for i in range(4):
+        d.ellipse([sx - 200 + i * 110, sy - 20, sx - 170 + i * 110, sy + 10], fill=hx("#ffd36b"))
+    if a.get("ruido"):
+        rnd = random.Random(int(t * 6))
+        for i in range(6):
+            x = 120 + i * 168 + rnd.uniform(-30, 30); y = 1440
+            r = rnd.uniform(20, 60)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=hx("#ffffff", 170), width=4)
+            if i % 2 == int(t * 6) % 2:
+                texto_centrado(d, x, 1300, "¡CLIC!", 40, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: todos venimos de África
+def esc_salida_africa(d, t, dur, P, a):
+    """Mapa del Viejo Mundo con flechas que salen de África."""
+    esc_mapa_humanos(d, t, dur, P, {"pins": a.get("pins", [])})
+    rutas = a.get("rutas", [])
+    k = ease_out(clamp((t - 0.3) / max(1.0, dur * 0.6)))
+    destinos = {"europa": [(500, 1000), (600, 880), (460, 720)], "asia": [(500, 1000), (640, 880), (820, 720)], "oceania": [(500, 1000), (660, 920), (900, 1060), (990, 1150)]}
+    for nombre in rutas:
+        pts = destinos[nombre]
+        fine = []
+        for i in range(len(pts) - 1):
+            for j in range(10):
+                f = j / 10
+                fine.append((lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)))
+        fine.append(pts[-1])
+        n = max(2, int(len(fine) * k))
+        seg = fine[:n]
+        d.line(seg, fill=hx(P["dato"]), width=12)
+        x1, y1 = seg[-1]; x0, y0 = seg[-2]
+        ang = math.atan2(y1 - y0, x1 - x0)
+        d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 22 * math.cos(ang + 2.3), y1 + 22 * math.sin(ang + 2.3)), (x1 + 22 * math.cos(ang - 2.3), y1 + 22 * math.sin(ang - 2.3))], fill=hx(P["dato"]))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 640), a["grande"], 96 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 1500), a["etiqueta"], pop(t, 0.4), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_fosil(d, t, dur, P, a):
+    """Cráneo genérico (dibujo simple) excavado en la tierra, con año."""
+    d.rectangle([0, 0, W, H], fill=hx("#6b4a2a", 120))
+    rnd = random.Random(8)
+    for i in range(40):
+        x, y = rnd.uniform(0, W), rnd.uniform(700, 1500)
+        r = rnd.uniform(6, 18)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#5a3c20"))
+    s = pop(t, 0.1, 0.6)
+    cx, cy = W / 2, 1100
+    if s > 0.02:
+        d.ellipse([cx - 220 * s, cy - 230 * s, cx + 220 * s, cy + 140 * s], fill=hx("#eadfc4"), outline=hx("#111111"), width=6)
+        d.rounded_rectangle([cx - 120 * s, cy + 60 * s, cx + 120 * s, cy + 210 * s], int(30 * s), fill=hx("#eadfc4"), outline=hx("#111111"), width=6)
+        for sg in (-1, 1):
+            d.ellipse([cx + sg * 95 * s - 60 * s, cy - 40 * s, cx + sg * 95 * s + 60 * s, cy + 60 * s], fill=hx("#2a1e14"))
+        d.polygon([(cx, cy + 50 * s), (cx - 25 * s, cy + 110 * s), (cx + 25 * s, cy + 110 * s)], fill=hx("#2a1e14"))
+        for i in range(6):
+            x = cx - 90 * s + i * 36 * s
+            d.line([(x, cy + 150 * s), (x, cy + 205 * s)], fill=hx("#111111"), width=3)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 100 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}
