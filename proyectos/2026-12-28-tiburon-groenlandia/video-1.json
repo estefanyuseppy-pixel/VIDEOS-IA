@@ -1,0 +1,149 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "El tiburón que vive siglos (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (el tiburón de Groenlandia y sus siglos de vida). Guion, voz, gráficos y música originales. Fuentes: Nielsen et al., Science (2016), 'Eye lens radiocarbon reveals centuries of longevity in the Greenland shark' (28 hembras; al menos 272 años; el más grande, 5,02 m, unos 392 ± 120 años; madurez sexual a los 156 ± 22 años); Universidad de Oxford; Nature News; Scientific American (crecimiento de menos de 1 cm por año, estudio de 1963).",
+ "gancho": "PODRÍA TENER 400 AÑOS",
+ "paleta": {
+  "fondo": [
+   "#08182a",
+   "#020610"
+  ],
+  "fondo2": [
+   "#0a1c30",
+   "#030812"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "tatarabuelos.": "dato",
+  "ojos.": "dato",
+  "años,": "dato",
+  "setenta": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Hay un tiburón que podría estar vivo desde antes de que existieran tus tatarabuelos.",
+  "Es el tiburón de Groenlandia, y vive en las aguas heladas del Atlántico Norte y el Ártico.",
+  "Por mucho tiempo nadie sabía su edad, porque no tiene huesos duros donde contar años.",
+  "Hasta que en 2016, unos científicos encontraron la respuesta en sus ojos.",
+  "El centro de su cristalino se forma antes de nacer y no cambia nunca. Midiendo el carbono que guarda, calcularon cuándo nació cada tiburón.",
+  "El más grande, de unos cinco metros, tendría alrededor de cuatrocientos años, aunque con un margen de error de más de un siglo.",
+  "Lo seguro es que viven al menos doscientos setenta años. Es el vertebrado que más vive que se conoce.",
+  "Su secreto parece ser el frío y la calma: crece menos de un centímetro por año, y las hembras tardarían unos ciento cincuenta años en poder tener crías.",
+  "Un tiburón que va con mucha calma, por siglos.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tiburon_hielo"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tiburon_hielo",
+   "etiqueta": "TIBURÓN DE GROENLANDIA",
+   "sub": "Atlántico Norte y Ártico"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "tiburon_hielo",
+   "etiqueta": "¿QUÉ EDAD TIENE?"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ojo_lente",
+   "etiqueta": "LA RESPUESTA: SUS OJOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ojo_lente",
+   "c14": true,
+   "etiqueta": "SE FORMA ANTES DE NACER"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "linea_tiempo",
+   "rango": [
+    1500,
+    1740
+   ],
+   "rango_txt": "PUDO NACER AQUÍ",
+   "eventos": [
+    [
+     "ESTUDIADO",
+     2010
+    ]
+   ],
+   "etiqueta": "CERCA DE 400 AÑOS",
+   "sub": "± 120 años"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "tiburon_hielo",
+   "grande": "+270 AÑOS",
+   "etiqueta": "COMO MÍNIMO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "tiburon_hielo",
+   "avanza": true,
+   "etiqueta": "MENOS DE 1 cm POR AÑO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "tiburon_hielo",
+   "etiqueta": "SIGLOS CON CALMA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tiburon_g"
+  }
+ ],
+ "descripcion_tiktok": "Este tiburón podría tener 400 años 🦈 Su edad estaba escondida en sus ojos",
+ "hashtags": "#tiburon #oceano #animales #ciencia #datoscuriosos #sabiasque #artico",
+ "portada": {
+  "linea1": "PODRÍA TENER",
+  "linea2": "400 AÑOS",
+  "escena": "tiburon_hielo",
+  "args": {},
+  "etiqueta": "TIBURÓN DE GROENLANDIA"
+ }
+}

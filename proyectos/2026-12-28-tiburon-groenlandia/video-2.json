@@ -1,0 +1,113 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El tiburón de 400 años (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (el tiburón de Groenlandia y sus siglos de vida). Guion, voz, gráficos y música originales. Fuentes: Nielsen et al., Science (2016), 'Eye lens radiocarbon reveals centuries of longevity in the Greenland shark' (28 hembras; al menos 272 años; el más grande, 5,02 m, unos 392 ± 120 años; madurez sexual a los 156 ± 22 años); Universidad de Oxford; Nature News; Scientific American (crecimiento de menos de 1 cm por año, estudio de 1963).",
+ "paleta": {
+  "fondo": [
+   "#08182a",
+   "#020610"
+  ],
+  "fondo2": [
+   "#0a1c30",
+   "#030812"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "años?": "dato",
+  "ojos:": "dato",
+  "setenta": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Cómo supieron que el tiburón de Groenlandia puede vivir cientos de años?",
+  "Lo descubrieron en sus ojos: el centro del cristalino se forma antes de nacer y no cambia nunca.",
+  "Midiendo el carbono que guarda, calcularon que viven al menos doscientos setenta años.",
+  "Y el más grande tendría unos cuatrocientos, aunque con un margen de error de más de un siglo.",
+  "Vive en aguas heladas y crece menos de un centímetro por año.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tiburon_hielo",
+   "etiqueta": "¿CIENTOS DE AÑOS?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "ojo_lente",
+   "etiqueta": "SUS OJOS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "ojo_lente",
+   "c14": true,
+   "etiqueta": "+270 AÑOS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "linea_tiempo",
+   "rango": [
+    1500,
+    1740
+   ],
+   "rango_txt": "PUDO NACER AQUÍ",
+   "eventos": [
+    [
+     "ESTUDIADO",
+     2010
+    ]
+   ],
+   "etiqueta": "CERCA DE 400"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "tiburon_hielo",
+   "avanza": true,
+   "etiqueta": "CRECE MUY LENTO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tiburon_g"
+  }
+ ],
+ "descripcion_tiktok": "¿Cómo saben que este tiburón vive siglos? 🦈",
+ "hashtags": "#tiburon #oceano #animales #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "EL TIBURÓN",
+  "linea2": "DE 400 AÑOS",
+  "escena": "tiburon_hielo",
+  "args": {},
+  "etiqueta": "¿CÓMO LO SABEN?"
+ }
+}

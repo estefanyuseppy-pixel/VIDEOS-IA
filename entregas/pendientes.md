@@ -23,6 +23,7 @@ Ahora se envían los videos SUELTOS (.mp4, display render), por tandas de un dí
 - 2026-12-25 · entregas/2026-12-25/videos-2026-12-25-lote1.zip · `empaquetar.py 2026-12-25 lote1 calamar-volador rana-congelada amazonas-puentes` (calamar volador, rana congelada, Amazonas sin puentes) — en la página de descargas (copias aligeradas)
 - 2026-12-26 · entregas/2026-12-26/videos-2026-12-26-lote1.zip · `empaquetar.py 2026-12-26 lote1 hormiga-caida pinguino-pies ballena-gris` (hormiga que cae, pies del pingüino, ballena gris) — en la página de descargas (copias aligeradas)
 - 2026-12-27 · entregas/2026-12-27/videos-2026-12-27-lote1.zip · `empaquetar.py 2026-12-27 lote1 madera-derrite camaron-pistola salida-africa` (madera que no se derrite, camarón pistola, todos venimos de África) — en la página de descargas (copias aligeradas)
+- 2026-12-28 · entregas/2026-12-28/videos-2026-12-28-lote1.zip · `empaquetar.py 2026-12-28 lote1 pez-profundo tiburon-groenlandia cola-humana` (pez más profundo, tiburón de Groenlandia, la cola perdida) — en la página de descargas (copias aligeradas)
 ## Confirmados
 - 2026-12-15 · entregas/2026-12-15/videos-2026-12-15-lote1.zip · `empaquetar.py 2026-12-15 lote1 trex-escapar titan-vivir hacerse-muerto` (T. rex, Titán, hacerse el muerto) — descargado 21 dic (página de descargas)
 - 2026-12-19 · entregas/2026-12-19/videos-2026-12-19-lote1.zip · `empaquetar.py 2026-12-19 lote1 aguacate-hueso delfines-duermen pez-remo` (aguacate, delfines, pez remo) — descargado 21 dic (página de descargas)

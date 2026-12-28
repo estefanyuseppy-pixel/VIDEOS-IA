@@ -459,6 +459,12 @@ def esc_cta(d, t, dur, P, a):
         tronco(d, W / 2 + 120, 1460, 0.5 * pop(t, 0.4))
     elif a.get("personaje") == "camaron":
         camaron(d, W / 2 + 60, 1460, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "pez_caracol":
+        pez_caracol(d, W / 2 + 120, 1450, 0.6 * pop(t, 0.4), t)
+    elif a.get("personaje") == "tiburon_g":
+        tiburon(d, W / 2 + 80, 1460, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "mono":
+        mono(d, W / 2 + 200, 1600, 0.55 * pop(t, 0.4), t)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -5388,6 +5394,242 @@ def esc_fosil(d, t, dur, P, a):
         texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 100 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111", ancho_max=980)
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: pez de las profundidades
+def pez_caracol(d, cx, cy, s, t, mira=1, color="#f2c6c0"):
+    """Pez caracol (snailfish): cabeza grande, cuerpo que se adelgaza como renacuajo, translúcido."""
+    if s <= 0.02:
+        return
+    m = mira
+    ond = math.sin(t * 3)
+    pts = [(cx + m * 120 * s, cy - 70 * s), (cx + m * 170 * s, cy), (cx + m * 120 * s, cy + 70 * s)]
+    for i in range(8):
+        x = cx - m * (i * 45) * s
+        w = (70 - i * 8) * s
+        y = cy + math.sin(t * 3 - i * 0.6) * i * 4 * s
+        pts.append((x, y + w))
+    for i in reversed(range(8)):
+        x = cx - m * (i * 45) * s
+        w = (70 - i * 8) * s
+        y = cy + math.sin(t * 3 - i * 0.6) * i * 4 * s
+        pts.append((x, y - w))
+    d.polygon(pts, fill=hx(color, 220), outline=hx("#111111"))
+    d.ellipse([cx + m * 95 * s - 14 * s, cy - 30 * s, cx + m * 95 * s + 14 * s, cy - 2 * s], fill=hx("#111111"))
+    d.polygon([(cx + m * 20 * s, cy + 50 * s), (cx - m * 20 * s, cy + 110 * s + ond * 8 * s), (cx + m * 50 * s, cy + 70 * s)], fill=hx(color, 200), outline=hx("#111111"))
+
+
+def esc_profundidad(d, t, dur, P, a):
+    """Regla de profundidad a la izquierda; el pez baja hasta 'hasta' metros."""
+    top, bot, maxm = 600, 1500, 11000
+    for i in range(30):
+        y = top + i * (bot - top) / 30
+        d.rectangle([0, y, W, y + (bot - top) / 30 + 1], fill=hx(lerp_color("#0d3a5c", "#01040a", i / 30)))
+    d.line([(150, top), (150, bot)], fill=hx("#ffffff"), width=5)
+    for mtr in (0, 2000, 4000, 6000, 8000, 10000):
+        y = lerp(top, bot, mtr / maxm)
+        d.line([(130, y), (170, y)], fill=hx("#ffffff"), width=4)
+        texto_centrado(d, 100, y, f"{mtr // 1000}", 30, "#ffffff", borde=3, color_borde="#111111")
+    texto_centrado(d, 110, top - 40, "KM", 30, "#ffffff", borde=3, color_borde="#111111")
+    hasta = a.get("hasta", 8336)
+    k = ease_out(clamp((t - 0.2) / max(1.0, dur * 0.6))) if a.get("baja", True) else 1.0
+    y = lerp(top + 60, lerp(top, bot, hasta / maxm), k)
+    if a.get("limite"):
+        yl = lerp(top, bot, 8300 / maxm)
+        for x in range(180, W - 40, 40):
+            d.line([(x, yl), (x + 22, yl)], fill=hx(P["rojo"]), width=6)
+        texto_centrado(d, W - 230, yl + 40, "LÍMITE", 40, P["rojo"], borde=5, color_borde="#111111")
+    pez_caracol(d, 560, y, a.get("s", 0.8) * pop(t, 0.05), t)
+    if a.get("valor"):
+        texto_centrado(d, 760, y - 120, a["valor"], 64 * max(pop(t, 0.4), 0.01), P["dato"], borde=7, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 540), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_proteina(d, t, dur, P, a):
+    """Proteína como cadena plegada; 'presion' la deforma; 'tmao' añade moléculas que la sostienen."""
+    d.rectangle([0, 0, W, H], fill=hx("#020a16", 120))
+    presion = a.get("presion", 0.0)
+    if a.get("aplasta"):
+        presion = ease_out(clamp(t / max(1.0, dur * 0.7)))
+    tmao = a.get("tmao", False)
+    if tmao:
+        presion *= 0.25
+    cx, cy = W / 2, 1100
+    pts = []
+    for i in range(40):
+        ang = i * 0.55
+        r = 200 * (1 - presion * 0.6) + 40 * math.sin(i * 1.3)
+        pts.append((cx + math.cos(ang) * r * (1 + presion * 0.5), cy + math.sin(ang) * r * (1 - presion * 0.6) + (i - 20) * 6 * (1 - presion)))
+    d.line(pts, fill=hx("#ffb02e"), width=16, joint="curve")
+    for p in pts[::4]:
+        d.ellipse([p[0] - 14, p[1] - 14, p[0] + 14, p[1] + 14], fill=hx("#ff7a2e"), outline=hx("#111111"), width=3)
+    if presion > 0.05:
+        for sg in (-1, 1):
+            y = cy + sg * 360
+            for x in (W / 2 - 200, W / 2, W / 2 + 200):
+                d.line([(x, y), (x, y - sg * 80)], fill=hx("#ffffff"), width=10)
+                d.polygon([(x - 24, y - sg * 70), (x + 24, y - sg * 70), (x, y - sg * 110)], fill=hx("#ffffff"))
+    if tmao:
+        rnd = random.Random(6)
+        for i in range(14):
+            ang = rnd.uniform(0, 6.28); r = rnd.uniform(240, 330)
+            x = cx + math.cos(ang + t * 0.3) * r; y = cy + math.sin(ang + t * 0.3) * r * 0.8
+            d.ellipse([x - 22, y - 22, x + 22, y + 22], fill=hx("#7fd3ff"), outline=hx("#111111"), width=3)
+        texto_centrado(d, W / 2, cy + 440, "TMAO", 56, "#7fd3ff", borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_osmosis(d, t, dur, P, a):
+    """El pez con demasiado TMAO: el agua de afuera entra a su cuerpo."""
+    d.rectangle([0, 0, W, H], fill=hx("#01040a", 150))
+    hincha = 1.0 + 0.25 * ease_out(clamp(t / max(1.0, dur * 0.8))) if a.get("hincha") else 1.0
+    pez_caracol(d, W / 2 + 40, 1100, 1.3 * hincha * pop(t, 0.05), t)
+    for i in range(8):
+        ang = i / 8 * 6.28
+        q = (t * 0.8 + i / 8) % 1
+        r = lerp(460, 260, q)
+        x = W / 2 + math.cos(ang) * r; y = 1100 + math.sin(ang) * r * 0.7
+        d.ellipse([x - 16, y - 16, x + 16, y + 16], fill=hx("#3fa9ff"))
+    texto_centrado(d, W / 2, 1450, "EL AGUA ENTRA", 52, "#7fd3ff", borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: tiburón de Groenlandia
+def esc_tiburon_hielo(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#06121e", 150))
+    d.rectangle([0, 0, W, 560], fill=hx("#dfeef8", 60))
+    for x in range(0, W, 180):
+        d.polygon([(x, 560), (x + 90, 640 + (x % 360) / 6), (x + 180, 560)], fill=hx("#e8f4ff", 180))
+    particulas(d, t, 30, color="#cfe6ff")
+    x = W / 2 + math.sin(t * 0.25) * 80 + (t * 12 if a.get("avanza") else 0)
+    tiburon(d, x, a.get("y", 1150), a.get("s", 1.3) * pop(t, 0.05, 0.8), t * 0.3)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1450), a["grande"], 110 * max(pop(t, 0.4), 0.01), P["dato"], borde=10, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 760), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ojo_lente(d, t, dur, P, a):
+    """Ojo con el cristalino; el centro brilla: se formó antes de nacer."""
+    cx, cy = W / 2, 1100
+    d.ellipse([cx - 360, cy - 230, cx + 360, cy + 230], fill=hx("#e8eef2"), outline=hx("#111111"), width=8)
+    d.ellipse([cx - 200, cy - 200, cx + 200, cy + 200], fill=hx("#2a5a6a"), outline=hx("#111111"), width=6)
+    d.ellipse([cx - 120, cy - 120, cx + 120, cy + 120], fill=hx("#8fc8d8", 200), outline=hx("#111111"), width=5)
+    s = pop(t, 0.5)
+    pulso = 1 + 0.1 * math.sin(t * 4)
+    r = 45 * s * pulso
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx(P["dato"]))
+    if a.get("c14"):
+        texto_centrado(d, cx + 280, cy - 300, "CARBONO 14", 50, P["dato"], borde=6, color_borde="#111111")
+    if s > 0.5:
+        d.line([(cx + 40, cy - 30), (cx + 220, cy - 260)], fill=hx(P["dato"]), width=5)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_linea_tiempo(d, t, dur, P, a):
+    """Línea de tiempo con una barra de rango (de..a) y marcas."""
+    x0, x1, y = 120, W - 120, 1150
+    desde, hasta = a.get("desde", 1500), a.get("hasta", 2025)
+    def X(an):
+        return lerp(x0, x1, (an - desde) / (hasta - desde))
+    d.line([(x0, y), (x1, y)], fill=hx("#ffffff"), width=8)
+    for an in a.get("marcas", [1500, 1600, 1700, 1800, 1900, 2000]):
+        d.line([(X(an), y - 20), (X(an), y + 20)], fill=hx("#ffffff"), width=5)
+        texto_centrado(d, X(an), y + 60, str(an), 34, "#ffffff", borde=4, color_borde="#111111")
+    k = ease_out(clamp((t - 0.2) / 1.2))
+    for i, (txt, an) in enumerate(a.get("eventos", [])):
+        s = pop(t, 0.4 + i * 0.4)
+        if s <= 0.02:
+            continue
+        yy = y - 120 - (i % 2) * 110
+        d.line([(X(an), y), (X(an), yy + 30)], fill=hx(P["dato"]), width=4)
+        texto_centrado(d, clamp(X(an), 170, W - 170), yy, txt, 36 * s, P["dato"], borde=4, color_borde="#111111", ancho_max=320)
+    if a.get("rango"):
+        r0, r1 = a["rango"]
+        d.rounded_rectangle([X(r0), y + 120, lerp(X(r0), X(r1), k), y + 170], 20, fill=hx(P["rojo"], 200))
+        texto_centrado(d, (X(r0) + X(r1)) / 2, y + 220, a.get("rango_txt", ""), 40, P["rojo"], borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: la cola perdida
+def mono(d, cx, base, s, t, cola=True, color="#8a5a34"):
+    """Primate genérico dibujado; con o sin cola."""
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    if cola:
+        pts = [(cx - 60 * s + math.sin(k / 6 + t * 2) * 10 * s - k * 12 * s, base - 120 * s - math.sin(k / 3) * 80 * s - k * 6 * s) for k in range(16)]
+        d.line(pts, fill=hx(color), width=int(18 * s), joint="curve")
+    d.ellipse([cx - 90 * s, base - 260 * s, cx + 90 * s, base - 60 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    for sg in (-1, 1):
+        d.line([(cx + sg * 50 * s, base - 80 * s), (cx + sg * 60 * s, base)], fill=hx(color), width=int(26 * s))
+        d.line([(cx + sg * 80 * s, base - 210 * s), (cx + sg * 120 * s, base - 110 * s)], fill=hx(color), width=int(22 * s))
+    d.ellipse([cx - 75 * s, base - 390 * s, cx + 75 * s, base - 240 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    d.ellipse([cx - 50 * s, base - 350 * s, cx + 50 * s, base - 265 * s], fill=hx("#e0b58a"))
+    for ex in (-20, 20):
+        d.ellipse([cx + (ex - 7) * s, base - 335 * s, cx + (ex + 7) * s, base - 321 * s], fill=hx("#111111"))
+    for sg in (-1, 1):
+        d.ellipse([cx + sg * 80 * s - 22 * s, base - 345 * s, cx + sg * 80 * s + 22 * s, base - 300 * s], fill=hx("#e0b58a"), outline=hx("#111111"), width=lw)
+
+
+def esc_monos(d, t, dur, P, a):
+    """Mono con cola (izq) y simio sin cola (der)."""
+    mono(d, W / 4 + 20, 1400, 1.1 * pop(t, 0.1), t, cola=True)
+    mono(d, 3 * W / 4 - 20, 1400, 1.3 * pop(t, 0.4), t, cola=False, color="#4a3a30")
+    texto_centrado(d, W / 4 + 20, 900, a.get("izq", "MONO"), 50, "#ffffff", borde=6, color_borde="#111111")
+    texto_centrado(d, 3 * W / 4 - 20, 900, a.get("der", "SIMIO"), 50, "#ffffff", borde=6, color_borde="#111111")
+    texto_centrado(d, W / 4 + 20, 1470, "CON COLA", 40, P["dato"], borde=5, color_borde="#111111")
+    texto_centrado(d, 3 * W / 4 - 20, 1470, "SIN COLA", 40, P["rojo"], borde=5, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 780), a["grande"], 80 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_embrion(d, t, dur, P, a):
+    """Embrión simplificado en forma de C con colita que se encoge ('encoge')."""
+    cx, cy = W / 2, 1100
+    d.ellipse([cx - 380, cy - 380, cx + 380, cy + 380], fill=hx("#3a1a2a", 160), outline=hx("#ffb0c8", 120), width=6)
+    k = ease_out(clamp((t - 0.4) / max(1.0, dur * 0.6))) if a.get("encoge") else 0.0
+    col = "#f5c0b0"
+    d.ellipse([cx - 60, cy - 260, cx + 180, cy - 30], fill=hx(col), outline=hx("#111111"), width=5)  # cabeza
+    pts = [(cx + 60 + math.cos(ang) * 150, cy + 20 + math.sin(ang) * 170) for ang in [i * 0.15 - 1.4 for i in range(26)]]
+    d.line(pts, fill=hx(col), width=120, joint="curve")
+    largo = 1 - k * 0.9
+    tail = [(pts[-1][0] - i * 12 * largo, pts[-1][1] - i * 9 * largo) for i in range(12)]
+    d.line(tail, fill=hx(col), width=int(48 * (1 - k * 0.4)), joint="curve")
+    d.ellipse([cx + 90, cy - 170, cx + 120, cy - 140], fill=hx("#3a1a1a"))
+    if k < 0.5:
+        x, y = tail[-1]
+        d.line([(x - 10, y), (x - 150, y - 100)], fill=hx(P["dato"]), width=5)
+        texto_centrado(d, x - 220, y - 140, "COLITA", 44, P["dato"], borde=5, color_borde="#111111")
+    if a.get("semanas"):
+        texto_centrado(d, W / 2, 1560 if a.get("abajo", True) else 700, a["semanas"], 70 * max(pop(t, 0.4), 0.01), P["dato"], borde=7, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_coxis(d, t, dur, P, a):
+    """Columna vertebral; la última parte (coxis) se ilumina."""
+    cx = W / 2
+    n = 20
+    for i in range(n):
+        y = 640 + i * 42
+        w = 90 - abs(i - 8) * 2 if i < 16 else 60 - (i - 16) * 12
+        es_cox = i >= 16
+        c = P["dato"] if es_cox and pop(t, 0.6) > 0.5 else "#eadfc4"
+        d.rounded_rectangle([cx - w / 2 + math.sin(i / 3) * 20, y, cx + w / 2 + math.sin(i / 3) * 20, y + 32], 10, fill=hx(c), outline=hx("#111111"), width=4)
+    d.ellipse([cx - 250, 1240, cx + 250, 1420], outline=hx("#eadfc4"), width=18)
+    if pop(t, 0.6) > 0.5:
+        d.line([(cx + 80, 1370), (cx + 260, 1480)], fill=hx(P["dato"]), width=5)
+        texto_centrado(d, cx + 300, 1520, "CÓCCIX", 52, P["dato"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

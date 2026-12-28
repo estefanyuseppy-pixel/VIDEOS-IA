@@ -1,0 +1,151 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué ningún pez vive más abajo de 8.400 metros (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué ningún pez vive a más de unos 8.400 m). Guion, voz, gráficos y música originales. Fuentes: Natural History Museum de Londres y Universidad de Australia Occidental (pez caracol filmado a 8.336 m en la fosa de Izu-Ogasawara, 2022, anunciado en 2023); NPR y Smithsonian; Yancey et al., PNAS (2014), sobre el TMAO y el límite de profundidad de los peces.",
+ "gancho": "EL LÍMITE DE LOS PECES",
+ "paleta": {
+  "fondo": [
+   "#0b2a48",
+   "#01040a"
+  ],
+  "fondo2": [
+   "#0d3050",
+   "#02060c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "medio.": "dato",
+  "metros,": "dato",
+  "proteínas,": "dato",
+  "TMAO,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El océano tiene casi once kilómetros de profundidad, pero ningún pez ha sido visto por debajo de unos ocho kilómetros y medio.",
+  "El récord es de un pequeño pez caracol, filmado en 2022 a 8.336 metros, cerca de Japón.",
+  "Y no es que la presión lo aplaste: su cuerpo es casi todo agua, y el agua casi no se comprime.",
+  "El problema está más adentro: la presión deforma sus proteínas, que son las piezas que hacen funcionar su cuerpo.",
+  "Para protegerlas, estos peces fabrican una sustancia llamada TMAO, que las mantiene en forma.",
+  "Mientras más profundo viven, más TMAO necesitan.",
+  "Pero hay un límite: con tanto TMAO adentro, el agua del mar empezaría a entrar a su cuerpo sin control.",
+  "Por eso los científicos calculan que, más o menos a esa profundidad, ningún pez puede sobrevivir.",
+  "Más abajo, el fondo es de otros animales, como pequeños crustáceos.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "profundidad",
+   "limite": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "profundidad",
+   "valor": "8.336 m",
+   "etiqueta": "EL RÉCORD",
+   "sub": "pez caracol, 2022"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "proteina",
+   "etiqueta": "NO LO APLASTA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "proteina",
+   "aplasta": true,
+   "etiqueta": "DEFORMA SUS PROTEÍNAS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "proteina",
+   "presion": 0.9,
+   "tmao": true,
+   "etiqueta": "EL TMAO LAS PROTEGE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "profundidad",
+   "baja": false,
+   "hasta": 7000,
+   "etiqueta": "MÁS HONDO = MÁS TMAO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "osmosis",
+   "hincha": true,
+   "etiqueta": "EL LÍMITE"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "profundidad",
+   "limite": true,
+   "baja": false,
+   "etiqueta": "CERCA DE 8.400 m",
+   "sub": "según los cálculos"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "profundidad",
+   "limite": true,
+   "baja": false,
+   "hasta": 8200,
+   "etiqueta": "MÁS ABAJO: OTROS ANIMALES"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "pez_caracol"
+  }
+ ],
+ "descripcion_tiktok": "Hay una profundidad donde ya no hay peces 🐟 ¿Por qué?",
+ "hashtags": "#oceano #peces #ciencia #marprofundo #datoscuriosos #sabiasque #animales",
+ "portada": {
+  "linea1": "AQUÍ YA NO",
+  "linea2": "HAY PECES",
+  "escena": "profundidad",
+  "args": {
+   "limite": true,
+   "baja": false
+  },
+  "etiqueta": "8.400 m"
+ }
+}

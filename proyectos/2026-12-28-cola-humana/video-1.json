@@ -1,0 +1,136 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué los humanos perdimos la cola (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué los humanos perdimos la cola). Guion, voz, gráficos y música originales. Fuentes: Xia et al., Nature (2024), 'On the genetic basis of tail-loss evolution in humans and apes' (inserción Alu en el gen TBXT, hace unos 25 millones de años; probado en ratones); Nature News & Views (no está claro si es la única causa); eLife (2023), desarrollo y regresión de la cola en embriones humanos; Scientific American.",
+ "gancho": "TÚ TUVISTE COLA",
+ "paleta": {
+  "fondo": [
+   "#1c1428",
+   "#07050c"
+  ],
+  "fondo2": [
+   "#221830",
+   "#08060e"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "cola.": "dato",
+  "cóccix,": "dato",
+  "años.": "dato",
+  "ratones,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Antes de nacer, tú tuviste cola.",
+  "Alrededor de la quinta semana de embarazo, el embrión humano tiene una colita.",
+  "Pero en pocas semanas desaparece, y lo único que queda es el cóccix, el huesito al final de tu columna.",
+  "Los monos tienen cola. Pero nosotros, igual que los chimpancés y los gorilas, no.",
+  "Nuestros antepasados la perdieron hace unos veinticinco millones de años.",
+  "En 2024, unos científicos encontraron una pista: un pedacito de ADN que se metió dentro de un gen que ayuda a formar la cola.",
+  "Cuando pusieron ese mismo cambio en ratones, nacieron con la cola corta o sin cola.",
+  "Todavía no saben si es la única causa, pero es la mejor pista hasta ahora.",
+  "Así que tu cóccix es el recuerdo de una cola que tuvieron tus antepasados.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "embrion"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "embrion",
+   "semanas": "SEMANA 5",
+   "etiqueta": "EL EMBRIÓN"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "coxis",
+   "etiqueta": "LO QUE QUEDA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "monos",
+   "etiqueta": "MONOS VS. SIMIOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "monos",
+   "grande": "25 MILLONES DE AÑOS",
+   "etiqueta": "LA PERDIMOS HACE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "UN CAMBIO EN EL ADN",
+   "sub": "estudio de 2024"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "PROBADO EN RATONES"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "monos",
+   "etiqueta": "LA MEJOR PISTA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "coxis",
+   "etiqueta": "EL RECUERDO DE UNA COLA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "mono"
+  }
+ ],
+ "descripcion_tiktok": "Antes de nacer, tú tuviste cola 🐒 ¿Por qué la perdimos?",
+ "hashtags": "#evolucion #historia #humanos #ciencia #datoscuriosos #sabiasque #cuerpohumano",
+ "portada": {
+  "linea1": "TÚ TUVISTE",
+  "linea2": "COLA",
+  "escena": "embrion",
+  "args": {},
+  "etiqueta": "ANTES DE NACER"
+ }
+}

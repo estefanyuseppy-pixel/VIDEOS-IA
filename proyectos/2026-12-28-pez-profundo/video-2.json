@@ -1,0 +1,117 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El límite de los peces (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué ningún pez vive a más de unos 8.400 m). Guion, voz, gráficos y música originales. Fuentes: Natural History Museum de Londres y Universidad de Australia Occidental (pez caracol filmado a 8.336 m en la fosa de Izu-Ogasawara, 2022, anunciado en 2023); NPR y Smithsonian; Yancey et al., PNAS (2014), sobre el TMAO y el límite de profundidad de los peces.",
+ "paleta": {
+  "fondo": [
+   "#0b2a48",
+   "#01040a"
+  ],
+  "fondo2": [
+   "#0d3050",
+   "#02060c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "metros?": "dato",
+  "proteínas.": "dato",
+  "8.336": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué ningún pez puede vivir más abajo de unos ocho mil cuatrocientos metros?",
+  "No es que la presión lo aplaste: su cuerpo es casi todo agua.",
+  "El problema es que la presión deforma sus proteínas.",
+  "Para protegerlas, fabrican una sustancia llamada TMAO, y mientras más hondo, más necesitan.",
+  "Pero con demasiado TMAO, el agua del mar entraría a su cuerpo sin control.",
+  "El récord es un pez caracol, filmado a 8.336 metros.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "profundidad",
+   "limite": true,
+   "etiqueta": "¿POR QUÉ?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "proteina",
+   "etiqueta": "NO LO APLASTA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "proteina",
+   "aplasta": true,
+   "etiqueta": "DEFORMA PROTEÍNAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "proteina",
+   "presion": 0.9,
+   "tmao": true,
+   "etiqueta": "TMAO"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "osmosis",
+   "hincha": true,
+   "etiqueta": "EL LÍMITE"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "profundidad",
+   "valor": "8.336 m",
+   "etiqueta": "EL RÉCORD"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "pez_caracol"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué no hay peces más abajo de 8.400 metros? 🐟",
+ "hashtags": "#oceano #peces #ciencia #datoscuriosos #marprofundo",
+ "portada": {
+  "linea1": "EL LÍMITE DE",
+  "linea2": "LOS PECES",
+  "escena": "profundidad",
+  "args": {
+   "limite": true,
+   "baja": false
+  },
+  "etiqueta": "8.400 m"
+ }
+}

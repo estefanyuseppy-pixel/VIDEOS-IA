@@ -1,0 +1,102 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La cola que perdimos (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué los humanos perdimos la cola). Guion, voz, gráficos y música originales. Fuentes: Xia et al., Nature (2024), 'On the genetic basis of tail-loss evolution in humans and apes' (inserción Alu en el gen TBXT, hace unos 25 millones de años; probado en ratones); Nature News & Views (no está claro si es la única causa); eLife (2023), desarrollo y regresión de la cola en embriones humanos; Scientific American.",
+ "paleta": {
+  "fondo": [
+   "#1c1428",
+   "#07050c"
+  ],
+  "fondo2": [
+   "#221830",
+   "#08060e"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "una?": "dato",
+  "cóccix,": "dato",
+  "años.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué los humanos perdimos la cola, si antes de nacer todavía tenemos una?",
+  "Alrededor de la quinta semana, el embrión humano tiene una colita, que luego desaparece.",
+  "Lo que queda es el cóccix, al final de tu columna.",
+  "Nuestros antepasados la perdieron hace unos veinticinco millones de años.",
+  "Y en 2024 encontraron una pista: un pequeño cambio en un gen que ayuda a formar la cola.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "embrion",
+   "etiqueta": "¿Y LA COLA?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "embrion",
+   "encoge": true,
+   "etiqueta": "SEMANA 5"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "coxis",
+   "etiqueta": "EL CÓCCIX"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "monos",
+   "grande": "25 MILLONES DE AÑOS",
+   "etiqueta": "LA PERDIMOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "adn_mezcla",
+   "etiqueta": "UN CAMBIO EN UN GEN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "¿Y TÚ?",
+   "personaje": "mono"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué los humanos no tenemos cola? 🐒",
+ "hashtags": "#evolucion #humanos #historia #datoscuriosos #ciencia",
+ "portada": {
+  "linea1": "¿Y NUESTRA",
+  "linea2": "COLA?",
+  "escena": "embrion",
+  "args": {},
+  "etiqueta": "LA PERDIMOS"
+ }
+}
