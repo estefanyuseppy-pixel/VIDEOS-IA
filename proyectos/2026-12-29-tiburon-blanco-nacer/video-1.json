@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Nadie ha visto nacer a un tiburón blanco (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (nadie ha visto nacer a un tiburón blanco). Guion, voz, gráficos y música originales. Fuentes: Sternes y Gauna, Environmental Biology of Fishes (2024), posible recién nacido filmado con dron cerca de Carpinteria, California, el 9 de julio de 2023; National Geographic; Universidad de California, Riverside; Science News ('Experts aren't sure': la capa blanca también podría ser una enfermedad de la piel). Las crías nacen ya formadas, tras desarrollarse dentro de la madre.",
+ "gancho": "NADIE LO HA VISTO NACER",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "nacer.": "dato",
+  "madre,": "dato",
+  "misterio.": "dato",
+  "muestras.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Es uno de los animales más famosos del mundo, y nadie lo ha visto nacer.",
+  "Hablamos del tiburón blanco. No hay ni un solo video de una hembra dando a luz.",
+  "Se sabe que las crías crecen dentro de la madre, y que ahí se alimentan de huevos que ella produce.",
+  "Cuando nacen, ya son tiburones completos, de más o menos un metro y medio.",
+  "Pero dónde y cuándo nacen sigue siendo un misterio.",
+  "En 2023, un cineasta y un estudiante grabaron con un dron, en California, un tiburón blanco pequeño que parecía soltar una capa blanca.",
+  "Ellos creen que podría ser un recién nacido, y que la capa sería un resto de lo que lo alimentaba dentro de su madre.",
+  "Otros científicos no están seguros: podría ser una enfermedad de la piel. Para confirmarlo, habría que volver a verlo y tomar muestras.",
+  "Así que, por ahora, el nacimiento del tiburón blanco sigue sin ser visto.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tiburon_blanco",
+   "pregunta": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "tiburon_blanco",
+   "etiqueta": "NINGÚN VIDEO DE UN PARTO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "dentro_madre",
+   "huevos": true,
+   "etiqueta": "CRECEN DENTRO DE LA MADRE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tiburon_blanco",
+   "cria": true,
+   "etiqueta": "NACEN DE UNOS 1,5 m"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "tiburon_blanco",
+   "cria": true,
+   "pregunta": true,
+   "etiqueta": "¿DÓNDE? ¿CUÁNDO?"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "vista_dron",
+   "etiqueta": "CALIFORNIA, 2023"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "vista_dron",
+   "valor": "¿RECIÉN NACIDO?",
+   "etiqueta": "LO QUE ELLOS CREEN"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "vista_dron",
+   "valor": "SIN CONFIRMAR",
+   "etiqueta": "OTROS NO ESTÁN SEGUROS"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "tiburon_blanco",
+   "pregunta": true,
+   "etiqueta": "SIGUE SIN VERSE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tiburon_b"
+  }
+ ],
+ "descripcion_tiktok": "Nadie ha visto nacer a un tiburón blanco 🦈 ¿Lo grabaron por fin?",
+ "hashtags": "#tiburonblanco #tiburon #oceano #misterio #animales #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "NADIE LO HA",
+  "linea2": "VISTO NACER",
+  "escena": "tiburon_blanco",
+  "args": {
+   "pregunta": true
+  },
+  "etiqueta": "TIBURÓN BLANCO"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué los pájaros no se electrocutan en los cables (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué los pájaros no se electrocutan en los cables). Guion, voz, gráficos y música originales. Fuentes: MIT School of Engineering ('Ask an Engineer'); Universidad de Illinois (Physics Van); Washington State University (Ask Dr. Universe); Southern California Edison (programa de protección de aves); Servicio de Pesca y Vida Silvestre de EE. UU. (aves rapaces electrocutadas).",
+ "gancho": "¿POR QUÉ NO SE ELECTROCUTAN?",
+ "paleta": {
+  "fondo": [
+   "#2a5a8a",
+   "#0a1a2e"
+  ],
+  "fondo2": [
+   "#2f6496",
+   "#0b1c32"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "voltios,": "dato",
+  "diferencia,": "dato",
+  "poste.": "dato",
+  "suelo.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Esos cables llevan miles de voltios, y aun así los pájaros se paran encima como si nada.",
+  "El truco no está en sus patas. Está en cómo se mueve la electricidad.",
+  "La corriente solo pasa de un lugar a otro cuando hay una diferencia, como el agua, que solo corre si hay bajada.",
+  "Cuando un pájaro se para en un solo cable, sus dos patas están en el mismo nivel eléctrico.",
+  "No hay diferencia, así que la corriente sigue por el cable y no pasa por su cuerpo.",
+  "El peligro aparece si toca dos cables a la vez, o un cable y el poste.",
+  "Ahí su cuerpo une los dos puntos, y la corriente lo atraviesa.",
+  "Por eso las aves más grandes, como las águilas, son las que más corren peligro, y algunas empresas separan los cables o los cubren para protegerlas.",
+  "Y por eso tú nunca debes tocar un cable: tú sí estás conectado al suelo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cable"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cable",
+   "etiqueta": "EL TRUCO: LA ELECTRICIDAD"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "tobogan",
+   "desnivel": true,
+   "etiqueta": "SOLO CORRE SI HAY DIFERENCIA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "tobogan",
+   "etiqueta": "UN SOLO CABLE: MISMO NIVEL"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "cable",
+   "n": 1,
+   "etiqueta": "LA CORRIENTE SIGUE DE LARGO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cable",
+   "dos": true,
+   "n": 0,
+   "etiqueta": "DOS CABLES"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cable",
+   "dos": true,
+   "n": 0,
+   "chispa": true,
+   "etiqueta": "¡PELIGRO!"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "cable",
+   "dos": true,
+   "n": 0,
+   "chispa": true,
+   "etiqueta": "AVES GRANDES EN RIESGO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "cable",
+   "etiqueta": "NUNCA TOQUES UN CABLE"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "pajaro"
+  }
+ ],
+ "descripcion_tiktok": "Miles de voltios… y el pájaro ni se inmuta ⚡🐦 ¿Cuál es el truco?",
+ "hashtags": "#pajaros #electricidad #ciencia #fisica #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "MILES DE",
+  "linea2": "VOLTIOS",
+  "escena": "cable",
+  "args": {},
+  "etiqueta": "¿Y NADA?"
+ }
+}

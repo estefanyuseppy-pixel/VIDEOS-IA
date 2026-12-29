@@ -465,6 +465,12 @@ def esc_cta(d, t, dur, P, a):
         tiburon(d, W / 2 + 80, 1460, 0.45 * pop(t, 0.4), t)
     elif a.get("personaje") == "mono":
         mono(d, W / 2 + 200, 1600, 0.55 * pop(t, 0.4), t)
+    elif a.get("personaje") == "ballena_az":
+        ballena_azul(d, W / 2 + 60, 1450, 0.45 * pop(t, 0.4), t, mira=-1)
+    elif a.get("personaje") == "pajaro":
+        pajaro(d, W / 2 + 160, 1450, 0.7 * pop(t, 0.4), t)
+    elif a.get("personaje") == "tiburon_b":
+        tiburon_blanco(d, W / 2 + 120, 1460, 0.45 * pop(t, 0.4), t)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -5630,6 +5636,213 @@ def esc_coxis(d, t, dur, P, a):
         texto_centrado(d, cx + 300, 1520, "CÓCCIX", 52, P["dato"], borde=6, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: ballena azul, la más grande
+def dino_cuello(d, cx, base, s, color="#7a8a5a"):
+    """Dinosaurio genérico de cuello largo (silueta simple)."""
+    if s <= 0.02:
+        return
+    d.ellipse([cx - 160 * s, base - 200 * s, cx + 160 * s, base - 60 * s], fill=hx(color), outline=hx("#111111"), width=4)
+    d.line([(cx + 120 * s, base - 150 * s), (cx + 220 * s, base - 380 * s)], fill=hx(color), width=int(40 * s))
+    d.ellipse([cx + 195 * s, base - 410 * s, cx + 265 * s, base - 365 * s], fill=hx(color), outline=hx("#111111"), width=3)
+    d.line([(cx - 140 * s, base - 130 * s), (cx - 330 * s, base - 90 * s)], fill=hx(color), width=int(30 * s))
+    for x in (-100, -40, 60, 120):
+        d.rectangle([cx + (x - 18) * s, base - 90 * s, cx + (x + 18) * s, base], fill=hx(color), outline=hx("#111111"), width=3)
+
+
+def esc_comparar_tamano(d, t, dur, P, a):
+    """Filas: animal + barra de largo."""
+    filas = a.get("filas", [["BALLENA AZUL", 30, "ballena"], ["DINOSAURIO GRANDE", 25, "dino"], ["BUS", 12, "bus"], ["PERSONA", 1.7, "persona"]])
+    maxv = max(f[1] for f in filas)
+    for i, fila in enumerate(filas):
+        txt, val = fila[0], fila[1]
+        lbl = fila[3] if len(fila) > 3 else f"{val:g} m".replace(".", ",")
+        s = pop(t, 0.2 + i * 0.35)
+        if s <= 0.02:
+            continue
+        y = 760 + i * 190
+        largo = (W - 260) * val / maxv * ease_out(clamp((t - 0.2 - i * 0.35) / 0.8))
+        d.rounded_rectangle([130, y, 130 + max(largo, 20), y + 50], 18, fill=hx(P["dato"] if i == 0 else "#7fd3ff"), outline=hx("#111111"), width=4)
+        texto_centrado(d, 130 + 200, y - 40, txt, 40 * s, "#ffffff", borde=5, color_borde="#111111", ancho_max=500)
+        if a.get("valores", True):
+            texto_centrado(d, W - 170, y - 40, lbl, 42 * s, P["dato"] if i == 0 else "#ffffff", borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_bocado(d, t, dur, P, a):
+    """La ballena abre la boca y traga una nube de krill."""
+    d.rectangle([0, 0, W, H], fill=hx("#0a3a5a", 120))
+    particulas(d, t, 20)
+    k = ease_out(clamp((t - 0.3) / max(1.0, dur * 0.7)))
+    rnd = random.Random(3)
+    nube_x = lerp(W - 200, W / 2 + 150, k)
+    ballena_azul(d, W / 2 - 200, 1150, 0.75 * pop(t, 0.05, 0.5), t)
+    for i in range(80):
+        x = nube_x + rnd.uniform(-170, 170) * (1 - 0.6 * k)
+        y = 1120 + rnd.uniform(-200, 200) * (1 - 0.6 * k)
+        d.ellipse([x - 13, y - 8, x + 13, y + 8], fill=hx("#ff7a5a"), outline=hx("#111111"), width=2)
+    boca = 0.5 * math.sin(clamp(k * 1.2) * math.pi)
+    if boca > 0.05:
+        x0 = W / 2 - 160 + 0.75 * 300
+        d.polygon([(x0, 1140), (x0 + 200, 1140 - 140 * boca), (x0 + 200, 1140 + 160 * boca)], fill=hx("#2a1a24"), outline=hx("#111111"))
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1480), a["valor"], 80 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_energia(d, t, dur, P, a):
+    """Dos barras: energía que gana comiendo vs. la que gasta. 'gana' y 'gasta' de 0 a 1."""
+    gana, gasta = a.get("gana", 0.9), a.get("gasta", 0.4)
+    base, alto = 1450, 650
+    for i, (txt, v, c) in enumerate((("COME", gana, "#7be07b"), ("GASTA", gasta, P["rojo"]))):
+        x = W / 2 - 220 + i * 440
+        k = ease_out(clamp((t - 0.2 - i * 0.3) / 1.0))
+        h = alto * v * k
+        d.rounded_rectangle([x - 110, base - max(h, 10), x + 110, base], 20, fill=hx(c), outline=hx("#111111"), width=5)
+        texto_centrado(d, x, base + 60, txt, 50, c, borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: pájaros en los cables
+def poste(d, x, y_top, y_bot):
+    d.rectangle([x - 22, y_top, x + 22, y_bot], fill=hx("#7a5a3a"), outline=hx("#111111"), width=4)
+    d.rectangle([x - 260, y_top + 40, x + 260, y_top + 70], fill=hx("#7a5a3a"), outline=hx("#111111"), width=4)
+
+
+def esc_cable(d, t, dur, P, a):
+    """Un cable (o dos) con pájaros; electrones que corren por el cable. 'chispa': ave grande toca dos cables."""
+    d.rectangle([0, 0, W, H], fill=hx("#8fc4ea", 90))
+    dos = a.get("dos", False)
+    ys = [1000, 1180] if dos else [1050]
+    for y in ys:
+        pts = [(x, y + 40 * math.sin(x / W * math.pi)) for x in range(-20, W + 40, 40)]
+        d.line(pts, fill=hx("#222222"), width=10)
+        if a.get("flujo", True):
+            for i in range(12):
+                x = ((t * 260 + i * W / 12) % (W + 40)) - 20
+                yy = y + 40 * math.sin(x / W * math.pi)
+                d.ellipse([x - 9, yy - 9, x + 9, yy + 9], fill=hx("#ffe14d"))
+    n = a.get("n", 3)
+    for i in range(n):
+        x = 240 + i * 300
+        y = ys[0] + 40 * math.sin(x / W * math.pi)
+        pajaro(d, x, y - 75, 0.55 * pop(t, 0.1 + i * 0.2), t, aleteo=False)
+    if a.get("chispa"):
+        cx = W / 2
+        y0 = ys[0] + 40 * math.sin(cx / W * math.pi); y1 = ys[1] + 40 * math.sin(cx / W * math.pi)
+        d.ellipse([cx - 90, (y0 + y1) / 2 - 70, cx + 90, (y0 + y1) / 2 + 70], fill=hx("#6a4a2a"), outline=hx("#111111"), width=4)
+        d.polygon([(cx - 80, (y0 + y1) / 2 - 20), (cx - 330, y0 - 30), (cx - 300, y0 + 10)], fill=hx("#5a3a20"), outline=hx("#111111"))
+        d.polygon([(cx + 80, (y0 + y1) / 2 + 20), (cx + 330, y1 + 10), (cx + 300, y1 - 30)], fill=hx("#5a3a20"), outline=hx("#111111"))
+        if int(t * 8) % 2 == 0 and t > 0.6:
+            for (sx, sy) in ((cx - 315, y0), (cx + 315, y1)):
+                for k in range(6):
+                    ang = k * 1.05
+                    d.line([(sx, sy), (sx + math.cos(ang) * 50, sy + math.sin(ang) * 50)], fill=hx("#fff27a"), width=6)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1450), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_tobogan(d, t, dur, P, a):
+    """Analogía: el agua (corriente) solo baja si hay desnivel. Igual altura = no fluye."""
+    desnivel = a.get("desnivel", False)
+    y0, y1 = 1000, (1300 if desnivel else 1000)
+    d.rectangle([140, y0 - 120, 360, y0 + 60], fill=hx("#5a6a7a"), outline=hx("#111111"), width=5)
+    d.rectangle([W - 360, y1 - 120, W - 140, y1 + 60], fill=hx("#5a6a7a"), outline=hx("#111111"), width=5)
+    d.line([(360, y0), (W - 360, y1)], fill=hx("#8a8a8a"), width=30)
+    if desnivel:
+        for i in range(8):
+            q = (t * 0.8 + i / 8) % 1
+            x = lerp(360, W - 360, q); y = lerp(y0, y1, q)
+            d.ellipse([x - 14, y - 30, x + 14, y - 2], fill=hx("#ffe14d"))
+        texto_centrado(d, W / 2, 1450, "HAY DESNIVEL: FLUYE", 50, P["dato"], borde=6, color_borde="#111111")
+    else:
+        for i in range(5):
+            x = lerp(400, W - 400, i / 4)
+            d.ellipse([x - 14, y0 - 30, x + 14, y0 - 2], fill=hx("#ffe14d"))
+        texto_centrado(d, W / 2, 1300, "MISMO NIVEL: NO FLUYE", 50, P["rojo"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: el nacimiento del tiburón blanco
+def tiburon_blanco(d, cx, cy, s, t, mira=1, color="#6f7f8f", panza="#f2f2f2"):
+    if s <= 0.02:
+        return
+    m = mira
+    def R(x, y):
+        return (cx + m * x * s, cy + y * s + math.sin(t * 2 + x / 200) * 6 * s)
+    d.polygon([R(-300, 0), R(-150, -80), R(140, -90), R(300, -20), R(320, 20), R(140, 80), R(-150, 50)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([R(-300, 0), R(-150, 50), R(140, 80), R(320, 20), R(260, 30), R(0, 30)], fill=hx(panza), outline=hx("#111111"))
+    d.polygon([R(-40, -85), R(30, -210), R(80, -88)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([R(-290, 0), R(-400, -130), R(-360, 0), R(-400, 110)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([R(60, 60), R(-10, 170), R(140, 70)], fill=hx(color), outline=hx("#111111"))
+    e = R(230, -25)
+    d.ellipse([e[0] - 11 * s, e[1] - 11 * s, e[0] + 11 * s, e[1] + 11 * s], fill=hx("#111111"))
+    for i in range(4):
+        g = R(150 - i * 22, -10)
+        d.line([g, (g[0], g[1] + 45 * s)], fill=hx("#3a4a5a"), width=max(1, int(3 * s)))
+
+
+def esc_tiburon_blanco(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#0a3a5a", 120))
+    particulas(d, t, 25)
+    if a.get("cria"):
+        tiburon_blanco(d, W / 2 - 120, 980, 0.9 * pop(t, 0.05, 0.6), t)
+        tiburon_blanco(d, W / 2 + 200, 1330, 0.32 * pop(t, 0.5), t * 1.4, color="#c9d3dc", panza="#ffffff")
+    else:
+        tiburon_blanco(d, W / 2 + math.sin(t * 0.4) * 60, a.get("y", 1150), a.get("s", 1.1) * pop(t, 0.05, 0.6), t)
+    if a.get("pregunta"):
+        texto_centrado(d, W / 2 + 230, 1180, "?", 220 * max(pop(t, 0.6), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1480), a["grande"], 90 * max(pop(t, 0.4), 0.01), P["dato"], borde=9, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_vista_dron(d, t, dur, P, a):
+    """Vista desde arriba: mar azul, orilla con arena, una pequeña silueta blanca."""
+    d.rectangle([0, 0, W, H], fill=hx("#1f6f9a"))
+    for i in range(10):
+        y = 560 + i * 120 + (t * 30) % 120
+        d.line([(0, y), (W, y + 30)], fill=hx("#3a8ab2", 140), width=6)
+    d.polygon([(0, 560), (W, 560), (W, 700), (0, 820)], fill=hx("#e8d49a"))
+    x = W / 2 + math.sin(t * 0.8) * 120; y = 1150 + math.cos(t * 0.6) * 60
+    ang = math.cos(t * 0.8) * 0.6
+    pts = []
+    for k in range(9):
+        f = k / 8
+        px = x + math.cos(ang) * lerp(-110, 110, f) + math.sin(t * 5 + f * 4) * 8
+        py = y + math.sin(ang) * lerp(-110, 110, f)
+        pts.append((px, py))
+    d.line(pts, fill=hx("#f2f6f8"), width=34, joint="curve")
+    k = pop(t, 0.6)
+    if k > 0.02:
+        d.rectangle([x - 190, y - 140, x + 190, y + 140], outline=hx(P["dato"]), width=6)
+    texto_centrado(d, W - 220, 640, "VISTA DE DRON", 34, "#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 900), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_dentro_madre(d, t, dur, P, a):
+    """Esquema: dentro de la madre las crías crecen y comen huevitos."""
+    cx, cy = W / 2, 1100
+    d.ellipse([cx - 400, cy - 260, cx + 400, cy + 260], fill=hx("#5a3a4a", 160), outline=hx("#ffb0c8"), width=8)
+    for i, (dx, dy) in enumerate(((-150, -70), (150, 80))):
+        tiburon_blanco(d, cx + dx, cy + dy, 0.3 * pop(t, 0.2 + i * 0.2), t, mira=1 if i == 0 else -1, color="#c9d3dc", panza="#ffffff")
+    if a.get("huevos"):
+        huevos(d, cx + 40, cy - 10, 1.6 * pop(t, 0.5), t, n=12)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1480), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

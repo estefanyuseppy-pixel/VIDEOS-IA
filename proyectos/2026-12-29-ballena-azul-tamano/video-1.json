@@ -1,0 +1,158 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué ningún animal ha sido más grande que la ballena azul (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué ningún animal ha sido más grande que la ballena azul). Guion, voz, gráficos y música originales. Fuentes: Goldbogen et al., Science (2019), 'Why whales are big but not bigger' (el tamaño máximo de los filtradores está limitado por la disponibilidad de presas); Smithsonian (nota de prensa del estudio); NOAA Fisheries (ballena azul: hasta unos 30 m y más de 100 toneladas). Pesos del T. rex y del elefante son estimaciones redondeadas.",
+ "gancho": "EL ANIMAL MÁS GRANDE",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "azul.": "dato",
+  "toneladas.": "dato",
+  "comida.": "dato",
+  "krill,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Ningún dinosaurio, ningún animal que conozcamos, ha sido tan pesado como la ballena azul.",
+  "Puede medir unos treinta metros y pesar más de cien toneladas.",
+  "Eso es más que diez tiranosaurios juntos.",
+  "Vivir en el mar ayuda, porque el agua sostiene su peso.",
+  "Pero entonces, ¿por qué no es todavía más grande?",
+  "Un estudio de 2019 encontró la respuesta en la comida.",
+  "La ballena azul abre su boca enorme y traga de un solo bocado una nube de krill, unos animalitos parecidos a camarones.",
+  "Cada bocado le da mucha más energía de la que gasta, y por eso pudo crecer tanto.",
+  "Pero el krill no está en todas partes ni todo el año. Para un cuerpo todavía más grande, simplemente no habría suficiente comida.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "ballena_nada"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "ballena_nada",
+   "grande": "30 m",
+   "etiqueta": "MÁS DE 100 TONELADAS"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "comparar_tamano",
+   "filas": [
+    [
+     "BALLENA AZUL",
+     100,
+     "",
+     "MÁS DE 100 t"
+    ],
+    [
+     "T. REX",
+     8,
+     "",
+     "UNAS 8 t"
+    ],
+    [
+     "ELEFANTE AFRICANO",
+     6,
+     "",
+     "UNAS 6 t"
+    ]
+   ],
+   "etiqueta": "COMPARACIÓN DE PESO",
+   "sub": "estimaciones"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ballena_nada",
+   "etiqueta": "EL AGUA LA SOSTIENE"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "ballena_nada",
+   "grande": "¿MÁS?",
+   "etiqueta": "¿POR QUÉ NO MÁS GRANDE?"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "energia",
+   "etiqueta": "ESTUDIO DE 2019"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "bocado",
+   "etiqueta": "UN BOCADO DE KRILL"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "energia",
+   "etiqueta": "GANA MÁS DE LO QUE GASTA"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "energia",
+   "gana": 0.45,
+   "gasta": 0.6,
+   "etiqueta": "NO ALCANZARÍA LA COMIDA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "ballena_az"
+  }
+ ],
+ "descripcion_tiktok": "Ni los dinosaurios fueron tan pesados como la ballena azul 🐋 ¿Por qué no es más grande?",
+ "hashtags": "#ballenaazul #oceano #animales #ciencia #datoscuriosos #sabiasque #naturaleza",
+ "portada": {
+  "linea1": "EL ANIMAL",
+  "linea2": "MÁS GRANDE",
+  "escena": "ballena_nada",
+  "args": {},
+  "etiqueta": "BALLENA AZUL"
+ }
+}

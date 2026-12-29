@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El nacimiento del tiburón blanco (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (nadie ha visto nacer a un tiburón blanco). Guion, voz, gráficos y música originales. Fuentes: Sternes y Gauna, Environmental Biology of Fishes (2024), posible recién nacido filmado con dron cerca de Carpinteria, California, el 9 de julio de 2023; National Geographic; Universidad de California, Riverside; Science News ('Experts aren't sure': la capa blanca también podría ser una enfermedad de la piel). Las crías nacen ya formadas, tras desarrollarse dentro de la madre.",
+ "paleta": {
+  "fondo": [
+   "#0b3050",
+   "#020c18"
+  ],
+  "fondo2": [
+   "#0d3a60",
+   "#030e1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "blanco?": "dato",
+  "misterio.": "dato",
+  "confirmarlo.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Sabías que nadie ha visto nacer a un tiburón blanco?",
+  "Las crías crecen dentro de la madre, y nacen ya formadas, de más o menos un metro y medio.",
+  "Pero dónde y cuándo nacen sigue siendo un misterio.",
+  "En 2023 grabaron con un dron, en California, un tiburón blanco pequeño que podría ser un recién nacido.",
+  "Esa capa blanca podría ser un resto de lo que lo alimentaba dentro de su madre.",
+  "Pero otros científicos no están seguros: podría ser una enfermedad de la piel, y hace falta confirmarlo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "tiburon_blanco",
+   "pregunta": true,
+   "etiqueta": "¿NADIE?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "dentro_madre",
+   "huevos": true,
+   "etiqueta": "DENTRO DE LA MADRE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "tiburon_blanco",
+   "cria": true,
+   "pregunta": true,
+   "etiqueta": "UN MISTERIO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "vista_dron",
+   "etiqueta": "CALIFORNIA, 2023"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "vista_dron",
+   "etiqueta": "¿UNA CAPA BLANCA?"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "vista_dron",
+   "etiqueta": "SIN CONFIRMAR"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tiburon_b"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué nadie ha visto nacer a un tiburón blanco? 🦈",
+ "hashtags": "#tiburonblanco #misterio #oceano #datoscuriosos #animales",
+ "portada": {
+  "linea1": "NADIE LO HA",
+  "linea2": "VISTO NACER",
+  "escena": "tiburon_blanco",
+  "args": {
+   "pregunta": true
+  },
+  "etiqueta": "¿POR QUÉ?"
+ }
+}
