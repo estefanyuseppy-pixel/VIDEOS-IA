@@ -1,0 +1,137 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el maíz no se parece a su antepasado (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el maíz no se parece a la planta de la que salió). Guion, voz, gráficos y música originales. Fuentes: Matsuoka et al., PNAS (2002), 'A single domestication for maize shown by multilocus microsatellite genotyping' (un solo origen, sur de México, hace unos 9.000 años); Piperno et al., PNAS (2009), refugio de Xihuatoxtla, valle del río Balsas (maíz hace unos 8.700 años); eLife, revisión sobre la domesticación del maíz (grano cubierto por una cáscara dura en el teocintle).",
+ "gancho": "EL MAÍZ NO EXISTÍA",
+ "paleta": {
+  "fondo": [
+   "#2a2010",
+   "#0c0905"
+  ],
+  "fondo2": [
+   "#332612",
+   "#0e0a06"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "México.": "dato",
+  "teocintle,": "dato",
+  "años,": "dato",
+  "hoy.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El maíz que comes todos los días no existía en la naturaleza. Lo inventaron, poco a poco, los pueblos de México.",
+  "Su antepasado es una planta silvestre llamada teocintle, que todavía crece en México.",
+  "Y no se parece en nada: en vez de una mazorca grande, tiene una espiguita con pocos granos, cada uno dentro de una cáscara durísima.",
+  "Hace unos nueve mil años, en el valle del río Balsas, en el sur de México, la gente empezó a cultivarlo.",
+  "Cada año guardaban las semillas de las plantas que mejor les servían: las de granos más grandes y más fáciles de comer.",
+  "Generación tras generación, la planta fue cambiando.",
+  "Hasta convertirse en las mazorcas enormes que conocemos hoy.",
+  "Después, el maíz viajó por toda América, hasta llegar a los Andes, y hoy es uno de los cultivos más importantes del mundo.",
+  "Así que cada choclo es un regalo de miles de años de trabajo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "maiz_vs_teocintle"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "ambos": false,
+   "etiqueta": "SU ANTEPASADO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "NO SE PARECEN EN NADA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "mapa_mexico",
+   "valor": "9.000 AÑOS",
+   "etiqueta": "AQUÍ EMPEZÓ"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "seleccion",
+   "etiqueta": "GUARDABAN LAS MEJORES"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "seleccion",
+   "txt": "GENERACIÓN TRAS GENERACIÓN",
+   "etiqueta": "LA PLANTA CAMBIÓ"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "grande": "¡LA MAZORCA!",
+   "etiqueta": "EL MAÍZ DE HOY"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "DE MÉXICO AL MUNDO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "MILES DE AÑOS DE TRABAJO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "mazorca"
+  }
+ ],
+ "descripcion_tiktok": "El maíz no existía en la naturaleza 🌽 Lo crearon los pueblos de México",
+ "hashtags": "#maiz #historia #mexico #latinoamerica #datoscuriosos #sabiasque #comida",
+ "portada": {
+  "linea1": "EL MAÍZ",
+  "linea2": "NO EXISTÍA",
+  "escena": "maiz_vs_teocintle",
+  "args": {},
+  "etiqueta": "¿DE DÓNDE SALIÓ?"
+ }
+}

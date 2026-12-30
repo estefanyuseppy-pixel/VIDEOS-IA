@@ -1,0 +1,140 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el agua apaga el fuego (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué el agua apaga el fuego si está hecha de hidrógeno, un gas que arde). Guion, voz, gráficos y música originales. Fuentes: Live Science ('How does water put out fire?'); ScienceABC; química básica: el agua es el producto de quemar hidrógeno (2H₂ + O₂ → 2H₂O), absorbe mucho calor al evaporarse (unas 540 calorías por gramo) y el vapor desplaza el oxígeno. Advertencia de seguridad general: no se apaga con agua el aceite en llamas.",
+ "gancho": "HIDRÓGENO QUE YA SE QUEMÓ",
+ "paleta": {
+  "fondo": [
+   "#2a1208",
+   "#0c0503"
+  ],
+  "fondo2": [
+   "#33160a",
+   "#0e0604"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "fuego?": "dato",
+  "quemó.": "dato",
+  "oxígeno.": "dato",
+  "llamas.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El agua está hecha de hidrógeno, un gas que arde muy fácil. Entonces, ¿por qué apaga el fuego?",
+  "Porque el agua es hidrógeno que ya se quemó.",
+  "Cuando el hidrógeno arde, se une con el oxígeno, y lo que sale es justamente agua.",
+  "O sea, ya no le queda nada por quemar.",
+  "Para que haya fuego se necesitan tres cosas: calor, algo que se queme y oxígeno.",
+  "Y el agua le quita dos. Primero, el calor: al volverse vapor, se lleva muchísimo calor del fuego.",
+  "Y segundo, ese vapor empuja el aire y no deja que el oxígeno llegue a la llama.",
+  "Pero cuidado: nunca le eches agua a una sartén con aceite en llamas. El agua se hunde, hierve de golpe y lanza el aceite encendido.",
+  "Para eso, apaga la cocina y tapa la sartén.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "agua_fuego"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "molecula_agua",
+   "une": false,
+   "etiqueta": "HIDRÓGENO + OXÍGENO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "molecula_agua",
+   "etiqueta": "AL QUEMARSE: AGUA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "molecula_agua",
+   "chispa": false,
+   "unido": true,
+   "valor": "YA ESTÁ QUEMADO",
+   "etiqueta": "H₂O"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "triangulo_fuego",
+   "etiqueta": "EL TRIÁNGULO DEL FUEGO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "triangulo_fuego",
+   "quita": "CALOR",
+   "etiqueta": "LE QUITA EL CALOR"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "triangulo_fuego",
+   "quita": "OXÍGENO",
+   "etiqueta": "LE QUITA EL OXÍGENO"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "sarten",
+   "etiqueta": "¡CUIDADO CON EL ACEITE!"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "sarten",
+   "tapa": true,
+   "etiqueta": "APAGA Y TAPA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tronco"
+  }
+ ],
+ "descripcion_tiktok": "El agua está hecha de un gas que arde… ¿y apaga el fuego? 💧🔥",
+ "hashtags": "#ciencia #quimica #fuego #agua #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "¿POR QUÉ EL AGUA",
+  "linea2": "APAGA EL FUEGO?",
+  "escena": "agua_fuego",
+  "args": {},
+  "etiqueta": "SI ES HIDRÓGENO"
+ }
+}

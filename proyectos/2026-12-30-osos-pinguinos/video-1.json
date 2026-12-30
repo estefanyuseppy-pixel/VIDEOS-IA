@@ -1,0 +1,139 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué los osos polares no comen pingüinos (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué los osos polares no comen pingüinos). Guion, voz, gráficos y música originales. Datos generales verificables: los osos polares viven solo en el Ártico (hemisferio norte); los pingüinos silvestres viven en el hemisferio sur (Antártida, Sudamérica, sur de África, Australia y Nueva Zelanda) y el pingüino de Galápagos vive en la línea equinoccial. Fuentes: Polar Bears International; Galápagos Conservancy; National Geographic. Distancia de polo a polo por la superficie: unos 20.000 km.",
+ "gancho": "NUNCA SE HAN VISTO",
+ "paleta": {
+  "fondo": [
+   "#14284a",
+   "#050b18"
+  ],
+  "fondo2": [
+   "#183056",
+   "#060d1c"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "naturaleza.": "dato",
+  "Ártico,": "dato",
+  "kilómetros.": "dato",
+  "Galápagos,": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Un oso polar nunca se ha comido a un pingüino en la naturaleza. Y no es porque no tenga hambre.",
+  "Es porque nunca se encuentran.",
+  "Los osos polares viven solo en el Ártico, arriba del todo del planeta.",
+  "Y los pingüinos viven en la otra punta: en la Antártida y en el sur del mundo.",
+  "Entre unos y otros hay unos veinte mil kilómetros.",
+  "Los pingüinos viven en la Antártida, Sudamérica, el sur de África, Australia y Nueva Zelanda.",
+  "Y el que llega más al norte es nuestro pingüino de Galápagos, que vive justo en la línea equinoccial.",
+  "Pero ni así se acerca al Ártico. Así que, en libertad, osos polares y pingüinos solo podrían verse en un zoológico.",
+  "Cada uno es el rey de su polo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "oso_hielo",
+   "pregunta": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "globo_polos",
+   "etiqueta": "NUNCA SE ENCUENTRAN"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "oso_hielo",
+   "etiqueta": "SOLO EN EL ÁRTICO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "pinguino_hielo",
+   "n": 4,
+   "etiqueta": "EN LA OTRA PUNTA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "globo_polos",
+   "distancia": "UNOS 20.000 km",
+   "etiqueta": "DE POLO A POLO"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "pinguinos_lugares",
+   "etiqueta": "DONDE VIVEN LOS PINGÜINOS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "globo_polos",
+   "ecuador": true,
+   "etiqueta": "EL PINGÜINO DE GALÁPAGOS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "globo_polos",
+   "etiqueta": "NUNCA SE CRUZAN"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "oso_hielo",
+   "etiqueta": "CADA UNO EN SU POLO"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "oso_polar"
+  }
+ ],
+ "descripcion_tiktok": "Un oso polar jamás se ha comido un pingüino 🐻‍❄️🐧 ¿Por qué?",
+ "hashtags": "#osopolar #pinguinos #galapagos #ecuador #animales #datoscuriosos #sabiasque",
+ "portada": {
+  "linea1": "NUNCA SE",
+  "linea2": "HAN VISTO",
+  "escena": "oso_hielo",
+  "args": {
+   "pregunta": true
+  },
+  "etiqueta": "OSO VS. PINGÜINO"
+ }
+}

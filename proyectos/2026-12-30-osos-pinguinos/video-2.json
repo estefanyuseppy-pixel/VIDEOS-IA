@@ -1,0 +1,114 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "Osos y pingüinos (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué los osos polares no comen pingüinos). Guion, voz, gráficos y música originales. Datos generales verificables: los osos polares viven solo en el Ártico (hemisferio norte); los pingüinos silvestres viven en el hemisferio sur (Antártida, Sudamérica, sur de África, Australia y Nueva Zelanda) y el pingüino de Galápagos vive en la línea equinoccial. Fuentes: Polar Bears International; Galápagos Conservancy; National Geographic. Distancia de polo a polo por la superficie: unos 20.000 km.",
+ "paleta": {
+  "fondo": [
+   "#14284a",
+   "#050b18"
+  ],
+  "fondo2": [
+   "#183056",
+   "#060d1c"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "pingüinos?": "dato",
+  "kilómetros.": "dato",
+  "Galápagos,": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué los osos polares no comen pingüinos?",
+  "Porque nunca se encuentran: los osos polares viven solo en el Ártico, en el norte del planeta.",
+  "Y los pingüinos viven en el sur, a unos veinte mil kilómetros.",
+  "El que llega más al norte es el pingüino de Galápagos, en la línea equinoccial, pero ni así se acerca.",
+  "Así que, en libertad, nunca se han cruzado. Solo podrían verse en un zoológico.",
+  "Cada uno es el rey de su propio polo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "oso_hielo",
+   "pregunta": true,
+   "etiqueta": "¿Y LOS PINGÜINOS?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "globo_polos",
+   "etiqueta": "SOLO EN EL ÁRTICO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "globo_polos",
+   "distancia": "UNOS 20.000 km",
+   "etiqueta": "EN EL SUR"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "globo_polos",
+   "ecuador": true,
+   "etiqueta": "GALÁPAGOS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "oso_hielo",
+   "etiqueta": "NUNCA SE CRUZAN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "pinguino_hielo",
+   "n": 4,
+   "etiqueta": "CADA UNO EN SU POLO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "oso_polar"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué los osos polares no comen pingüinos? 🐻‍❄️🐧",
+ "hashtags": "#osopolar #pinguinos #galapagos #datoscuriosos #animales",
+ "portada": {
+  "linea1": "OSOS Y",
+  "linea2": "PINGÜINOS",
+  "escena": "oso_hielo",
+  "args": {
+   "pregunta": true
+  },
+  "etiqueta": "¿POR QUÉ NO?"
+ }
+}

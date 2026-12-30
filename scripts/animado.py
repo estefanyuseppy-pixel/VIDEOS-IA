@@ -471,6 +471,13 @@ def esc_cta(d, t, dur, P, a):
         pajaro(d, W / 2 + 160, 1450, 0.7 * pop(t, 0.4), t)
     elif a.get("personaje") == "tiburon_b":
         tiburon_blanco(d, W / 2 + 120, 1460, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "oso_polar":
+        oso_polar(d, W / 2 + 120, 1600, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "gota":
+        d.polygon([(W / 2 + 200, 1300), (W / 2 + 130, 1450), (W / 2 + 270, 1450)], fill=hx("#3fa9ff"))
+        d.ellipse([W / 2 + 125, 1380, W / 2 + 275, 1530], fill=hx("#3fa9ff"), outline=hx("#111111"), width=4)
+    elif a.get("personaje") == "mazorca":
+        mazorca(d, W / 2 + 200, 1430, 0.5 * pop(t, 0.4))
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -5843,6 +5850,259 @@ def esc_dentro_madre(d, t, dur, P, a):
         texto_centrado(d, W / 2, a.get("y_valor", 1480), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 700), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: osos polares y pingüinos
+def oso_polar(d, cx, base, s, t, mira=1):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(5 * s))
+    c = "#f4f1ea"
+    paso = math.sin(t * 3) * 12 * s
+    for i, dx in enumerate((-150, -80, 90, 160)):
+        d.rounded_rectangle([cx + m * dx * s - 28 * s, base - 120 * s + (paso if i % 2 else -paso) * 0.3, cx + m * dx * s + 28 * s, base], int(14 * s), fill=hx(c), outline=hx("#111111"), width=lw)
+    d.ellipse([cx - 230 * s, base - 300 * s, cx + 200 * s, base - 90 * s], fill=hx(c), outline=hx("#111111"), width=lw)
+    hx1 = cx + m * 230 * s
+    d.ellipse([hx1 - 90 * s, base - 300 * s, hx1 + 90 * s, base - 160 * s], fill=hx(c), outline=hx("#111111"), width=lw)
+    d.ellipse([hx1 + m * 60 * s - 35 * s, base - 255 * s, hx1 + m * 60 * s + 35 * s, base - 195 * s], fill=hx("#ebe6da"), outline=hx("#111111"), width=lw)
+    d.ellipse([hx1 + m * 85 * s - 12 * s, base - 240 * s, hx1 + m * 85 * s + 12 * s, base - 220 * s], fill=hx("#111111"))
+    d.ellipse([hx1 + m * 20 * s - 9 * s, base - 270 * s, hx1 + m * 20 * s + 9 * s, base - 252 * s], fill=hx("#111111"))
+    for sg in (-30, 20):
+        x = hx1 + m * sg * s
+        d.ellipse([x - 25 * s, base - 320 * s, x + 25 * s, base - 275 * s], fill=hx(c), outline=hx("#111111"), width=lw)
+
+
+def esc_oso_hielo(d, t, dur, P, a):
+    d.rectangle([0, 0, W, H], fill=hx("#1a2a4a", 130))
+    d.rectangle([0, 1450, W, H], fill=hx("#e8f4ff"))
+    rnd = random.Random(7)
+    for i in range(40):
+        x = rnd.uniform(0, W); y = (rnd.uniform(0, 1450) + t * 80) % 1450
+        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#ffffff", 200))
+    oso_polar(d, W / 2 - 30, 1460, a.get("s", 1.15) * pop(t, 0.05, 0.6), t)
+    if a.get("pregunta"):
+        texto_centrado(d, W / 2 + 300, 960, "?", 200 * max(pop(t, 0.6), 0.01), P["dato"], borde=12, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1600), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 680), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_globo_polos(d, t, dur, P, a):
+    """Planeta con el Ártico arriba (oso) y la Antártida abajo (pingüino). 'ecuador': línea y Galápagos."""
+    cx, cy, R = W / 2, 1120, 400
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=hx("#1f5f8a"), outline=hx("#111111"), width=6)
+    d.polygon([(cx - 260, cy - 120), (cx - 120, cy - 260), (cx + 20, cy - 200), (cx - 40, cy - 40), (cx - 200, cy + 40)], fill=hx("#3f7a4a"), outline=hx("#111111"))
+    d.polygon([(cx - 60, cy + 40), (cx + 60, cy + 20), (cx + 40, cy + 200), (cx - 20, cy + 300), (cx - 60, cy + 180)], fill=hx("#3f7a4a"), outline=hx("#111111"))
+    d.polygon([(cx + 120, cy - 260), (cx + 330, cy - 200), (cx + 300, cy + 60), (cx + 160, cy + 120), (cx + 120, cy - 60)], fill=hx("#3f7a4a"), outline=hx("#111111"))
+    d.chord([cx - R, cy - R, cx + R, cy + R], 235, 305, fill=hx("#eef6ff"), outline=hx("#111111"))
+    d.chord([cx - R, cy - R, cx + R, cy + R], 55, 125, fill=hx("#eef6ff"), outline=hx("#111111"))
+    oso_polar(d, cx - 30, cy - R + 70, 0.32 * pop(t, 0.3), t)
+    pinguino(d, cx, cy + R - 25, 0.3 * pop(t, 0.6), t)
+    texto_centrado(d, cx + R - 40, cy - R + 20, "ÁRTICO", 40, "#ffffff", borde=5, color_borde="#111111")
+    texto_centrado(d, cx + R - 60, cy + R - 20, "ANTÁRTIDA", 40, "#ffffff", borde=5, color_borde="#111111")
+    if a.get("distancia"):
+        k = ease_out(clamp((t - 0.5) / 1.0))
+        d.line([(cx + R + 30, cy - R + 60), (cx + R + 30, lerp(cy - R + 60, cy + R - 60, k))], fill=hx(P["dato"]), width=8)
+        texto_centrado(d, W / 2, cy + R + 90, a["distancia"], 56 * max(pop(t, 0.6), 0.01), P["dato"], borde=6, color_borde="#111111")
+    if a.get("ecuador"):
+        d.line([(cx - R, cy), (cx + R, cy)], fill=hx("#ffd23d"), width=5)
+        texto_centrado(d, cx - R + 130, cy - 30, "LÍNEA EQUINOCCIAL", 30, "#ffd23d", borde=4, color_borde="#111111")
+        gx, gy = cx - 250, cy + 5
+        s = pop(t, 0.5)
+        d.ellipse([gx - 14 * s, gy - 14 * s, gx + 14 * s, gy + 14 * s], fill=hx(P["dato"]), outline=hx("#111111"), width=3)
+        texto_centrado(d, gx, gy + 50, "GALÁPAGOS", 36 * s + 1, P["dato"], borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_pinguinos_lugares(d, t, dur, P, a):
+    """Lista de lugares con pingüinos (todos al sur)."""
+    filas = a.get("filas", ["ANTÁRTIDA", "SUDAMÉRICA", "SUDÁFRICA", "AUSTRALIA Y N. ZELANDA", "GALÁPAGOS (ECUADOR)"])
+    for i, txt in enumerate(filas):
+        s = pop(t, 0.2 + i * 0.3)
+        if s <= 0.02:
+            continue
+        y = 760 + i * 150
+        d.rounded_rectangle([140, y - 55, W - 140, y + 55], 20, fill=hx("#f2efe6"), outline=hx("#111111"), width=5)
+        pinguino(d, 220, y + 45, 0.2 * s, t + i)
+        texto_centrado(d, W / 2 + 60, y, txt, 46 * s, "#111111", ancho_max=700)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.2), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: el agua y el fuego
+def esc_triangulo_fuego(d, t, dur, P, a):
+    """Triángulo: CALOR, COMBUSTIBLE, OXÍGENO; 'quita' tacha uno."""
+    cx, cy = W / 2, 1120
+    pts = [(cx, cy - 330), (cx - 360, cy + 260), (cx + 360, cy + 260)]
+    d.polygon(pts, outline=hx("#ffffff"), width=10)
+    llama(d, cx, cy + 140, 0.9, t, 0.0 if a.get("quita") and pop(t, 0.8) > 0.5 else 1.0)
+    nombres = [("CALOR", pts[0], (0, -60)), ("COMBUSTIBLE", pts[1], (40, 80)), ("OXÍGENO", pts[2], (-40, 80))]
+    for nom, p, (dx, dy) in nombres:
+        tachado = a.get("quita") == nom and pop(t, 0.8) > 0.5
+        c = "#777777" if tachado else P["dato"]
+        texto_centrado(d, p[0] + dx, p[1] + dy, nom, 50, c, borde=6, color_borde="#111111")
+        if tachado:
+            d.line([(p[0] + dx - 170, p[1] + dy), (p[0] + dx + 170, p[1] + dy)], fill=hx(P["rojo"]), width=10)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_molecula_agua(d, t, dur, P, a):
+    """H2 + O2 -> H2O (ya 'quemado'). 'paso' 0: separados, 1: unidos."""
+    une = a.get("une", True)
+    k = ease_out(clamp((t - 0.4) / 1.0)) if une else 0.0
+    if a.get("unido"):
+        k = 1.0
+    cx, cy = W / 2, 1100
+    def atomo(x, y, r, c, txt):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx(c), outline=hx("#111111"), width=5)
+        texto_centrado(d, x, y, txt, int(r * 0.9), "#111111")
+    ox, oy = cx, cy
+    h1 = (lerp(cx - 360, cx - 120, k), lerp(cy - 200, cy + 90, k))
+    h2 = (lerp(cx + 360, cx + 120, k), lerp(cy - 200, cy + 90, k))
+    if k > 0.6:
+        d.line([(ox, oy), h1], fill=hx("#ffffff"), width=14)
+        d.line([(ox, oy), h2], fill=hx("#ffffff"), width=14)
+    atomo(ox, oy, 120, "#ff5a4a", "O")
+    atomo(h1[0], h1[1], 75, "#f2f2f2", "H")
+    atomo(h2[0], h2[1], 75, "#f2f2f2", "H")
+    if k > 0.6 and a.get("chispa", True):
+        for i in range(10):
+            ang = i * 0.63 + t
+            r = 200 + 40 * math.sin(t * 8 + i)
+            d.line([(cx + math.cos(ang) * r, cy + math.sin(ang) * r), (cx + math.cos(ang) * (r + 50), cy + math.sin(ang) * (r + 50))], fill=hx("#ffd23d", int(200 * (1 - k * 0.5))), width=6)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1460), a["valor"], 80 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_agua_fuego(d, t, dur, P, a):
+    """Chorro de agua sobre una fogata; vapor; el fuego se achica."""
+    k = ease_out(clamp((t - 0.3) / max(1.0, dur * 0.8))) if a.get("apaga", True) else 0.0
+    tronco(d, W / 2, 1360, 0.6, quemado=0.4)
+    llama(d, W / 2, 1300, 1.3, t, 1 - 0.85 * k)
+    if a.get("apaga", True):
+        for i in range(30):
+            q = (t * 1.5 + i / 30) % 1
+            x = lerp(80, W / 2 + rnd_offset(i) * 80, q)
+            y = lerp(650, 1180, q) - math.sin(q * math.pi) * 120
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=hx("#3fa9ff"))
+        humo(d, W / 2, 1100, t, n=8, color="#e0e8ee")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1560), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def rnd_offset(i):
+    return ((i * 37) % 11 - 5) / 5
+
+
+def esc_sarten(d, t, dur, P, a):
+    """Sartén con aceite en llamas y una señal de NO al agua."""
+    cx, cy = W / 2, 1200
+    d.ellipse([cx - 300, cy - 60, cx + 300, cy + 80], fill=hx("#333333"), outline=hx("#111111"), width=6)
+    d.rectangle([cx + 280, cy - 10, cx + 520, cy + 30], fill=hx("#333333"), outline=hx("#111111"), width=5)
+    if a.get("tapa"):
+        k = ease_out(clamp((t - 0.3) / 0.8))
+        y = lerp(cy - 400, cy - 70, k)
+        llama(d, cx, cy - 20, 1.1, t, 1.0 - k)
+        d.chord([cx - 310, y - 90, cx + 310, y + 60], 180, 360, fill=hx("#9aa4ae"), outline=hx("#111111"), width=6)
+        d.ellipse([cx - 40, y - 120, cx + 40, y - 70], fill=hx("#555555"), outline=hx("#111111"), width=4)
+        texto_centrado(d, W / 2, cy - 520, a.get("txt", "TAPA LA SARTÉN"), 54, P["dato"], borde=6, color_borde="#111111")
+        if a.get("etiqueta"):
+            etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+        return
+    llama(d, cx, cy - 20, 1.1, t, 1.0)
+    s = pop(t, 0.5)
+    if s > 0.02:
+        r = 120 * s
+        x, y = cx - 300, cy - 420
+        d.ellipse([x - r, y - r, x + r, y + r], fill=hx("#3fa9ff"), outline=hx(P["rojo"]), width=16)
+        d.line([(x - r * 0.7, y - r * 0.7), (x + r * 0.7, y + r * 0.7)], fill=hx(P["rojo"]), width=16)
+    texto_centrado(d, W / 2 + 140, cy - 420, a.get("txt", "NUNCA AGUA"), 54, P["rojo"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: el maíz y el teocintle
+def mazorca(d, cx, cy, s, granos=True):
+    if s <= 0.02:
+        return
+    d.ellipse([cx - 70 * s, cy - 230 * s, cx + 70 * s, cy + 230 * s], fill=hx("#f5c542"), outline=hx("#111111"), width=max(2, int(5 * s)))
+    if granos:
+        for row in range(14):
+            for col in range(-2, 3):
+                y = cy - 200 * s + row * 30 * s
+                w = 70 * s * math.sqrt(max(0, 1 - ((y - cy) / (230 * s)) ** 2))
+                x = cx + col * w * 0.38
+                d.ellipse([x - 11 * s, y - 11 * s, x + 11 * s, y + 11 * s], fill=hx("#ffd84a"), outline=hx("#b88a1a"), width=max(1, int(2 * s)))
+    for sg in (-1, 1):
+        d.polygon([(cx, cy + 230 * s), (cx + sg * 120 * s, cy - 60 * s), (cx + sg * 40 * s, cy + 120 * s)], fill=hx("#7bbf4a"), outline=hx("#111111"))
+
+
+def teocintle(d, cx, cy, s):
+    """Espiga de teocintle: una fila de pocos granos duros, en zigzag."""
+    if s <= 0.02:
+        return
+    for i in range(8):
+        x = cx + (12 if i % 2 else -12) * s
+        y = cy - 140 * s + i * 38 * s
+        d.polygon([(x, y - 22 * s), (x + 18 * s, y), (x, y + 22 * s), (x - 18 * s, y)], fill=hx("#8a6a3a"), outline=hx("#111111"))
+    d.line([(cx, cy + 170 * s), (cx, cy + 300 * s)], fill=hx("#7bbf4a"), width=max(2, int(8 * s)))
+
+
+def esc_maiz_vs_teocintle(d, t, dur, P, a):
+    """Izquierda: teocintle chiquito. Derecha: mazorca de hoy."""
+    d.rectangle([0, 1500, W, H], fill=hx("#6b4a2a", 200))
+    teocintle(d, W / 4 + 20, 1150, 1.0 * pop(t, 0.1))
+    if a.get("ambos", True):
+        mazorca(d, 3 * W / 4 - 20, 1150, 1.1 * pop(t, 0.5))
+        texto_centrado(d, 3 * W / 4 - 20, 820, "MAÍZ", 56, P["dato"], borde=6, color_borde="#111111")
+    texto_centrado(d, W / 4 + 20, 900, "TEOCINTLE", 50, "#e0b57a", borde=6, color_borde="#111111")
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1600), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 660), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_seleccion(d, t, dur, P, a):
+    """Generaciones: el teocintle se convierte poco a poco en mazorca (5 pasos)."""
+    for i in range(5):
+        x = 150 + i * 195
+        s = pop(t, 0.2 + i * 0.35)
+        if s <= 0.02:
+            continue
+        f = i / 4
+        if i == 0:
+            teocintle(d, x, 1150, 0.7 * s)
+        else:
+            mazorca(d, x, 1150, (0.35 + 0.45 * f) * s, granos=i >= 2)
+        if i < 4 and s > 0.5:
+            d.polygon([(x + 70, 1150), (x + 110, 1130), (x + 110, 1170)], fill=hx(P["dato"]))
+    texto_centrado(d, W / 2, 1520, a.get("txt", "MILES DE AÑOS ESCOGIENDO LAS MEJORES"), 44, P["dato"], borde=5, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 660), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_mapa_mexico(d, t, dur, P, a):
+    """Silueta simple de México con un pin en el valle del río Balsas."""
+    d.polygon([(140, 760), (520, 720), (720, 860), (820, 1000), (900, 1080), (980, 1060), (1000, 1160), (880, 1240), (760, 1260), (640, 1200), (520, 1120), (400, 980), (260, 900)], fill=hx("#3f7a4a"), outline=hx("#111111"))
+    d.polygon([(160, 800), (220, 820), (300, 1000), (260, 1020), (200, 900)], fill=hx("#3f7a4a"), outline=hx("#111111"))
+    s = pop(t, 0.5)
+    x, y = 600, 1130
+    if s > 0.02:
+        d.ellipse([x - 20 * s, y - 20 * s, x + 20 * s, y + 20 * s], fill=hx(P["dato"]), outline=hx("#111111"), width=4)
+        texto_centrado(d, x, y + 60, "RÍO BALSAS", 40 * s + 1, P["dato"], borde=5, color_borde="#111111")
+    texto_centrado(d, 480, 680, "MÉXICO", 56, "#ffffff", borde=6, color_borde="#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 84 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 
 
 ESCENAS = {k[4:]: v for k, v in globals().items() if k.startswith("esc_")}

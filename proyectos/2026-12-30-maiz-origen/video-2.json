@@ -1,0 +1,110 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "El origen del maíz (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué el maíz no se parece a la planta de la que salió). Guion, voz, gráficos y música originales. Fuentes: Matsuoka et al., PNAS (2002), 'A single domestication for maize shown by multilocus microsatellite genotyping' (un solo origen, sur de México, hace unos 9.000 años); Piperno et al., PNAS (2009), refugio de Xihuatoxtla, valle del río Balsas (maíz hace unos 8.700 años); eLife, revisión sobre la domesticación del maíz (grano cubierto por una cáscara dura en el teocintle).",
+ "paleta": {
+  "fondo": [
+   "#2a2010",
+   "#0c0905"
+  ],
+  "fondo2": [
+   "#332612",
+   "#0e0a06"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "salió?": "dato",
+  "años,": "dato",
+  "mazorca.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué el maíz no se parece en nada a la planta de la que salió?",
+  "Su antepasado es el teocintle, una planta silvestre de México con pocos granos duros.",
+  "Hace unos nueve mil años, en el sur de México, la gente empezó a cultivarlo.",
+  "Cada año guardaban las semillas de las mejores plantas, y así, poco a poco, nació la mazorca.",
+  "Después viajó por toda América, hasta los Andes.",
+  "Hoy es uno de los cultivos más importantes del mundo.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "¿DE DÓNDE SALIÓ?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "ambos": false,
+   "etiqueta": "EL TEOCINTLE"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "mapa_mexico",
+   "valor": "9.000 AÑOS",
+   "etiqueta": "SUR DE MÉXICO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "seleccion",
+   "etiqueta": "LAS MEJORES SEMILLAS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "POR TODA AMÉRICA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "maiz_vs_teocintle",
+   "etiqueta": "DE MÉXICO AL MUNDO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "mazorca"
+  }
+ ],
+ "descripcion_tiktok": "¿De dónde salió el maíz? 🌽",
+ "hashtags": "#maiz #historia #mexico #datoscuriosos #latinoamerica",
+ "portada": {
+  "linea1": "EL ORIGEN",
+  "linea2": "DEL MAÍZ",
+  "escena": "maiz_vs_teocintle",
+  "args": {},
+  "etiqueta": "9.000 AÑOS"
+ }
+}
