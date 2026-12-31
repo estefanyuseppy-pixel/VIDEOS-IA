@@ -42,3 +42,10 @@ app, anotar seguidores y vistas de sus 3 videos más vistos y quedarse con las q
 
 Pendiente: lista de sus videos más virales (tiktok.com bloqueado en la sesión; Giuseppe enviará capturas o enlaces).
 Tema ya adaptado con guion propio: `proyectos/2026-12-14-envejecer/guion.json`.
+
+## Referencia de ESTILO visual (agregada 31 dic por Giuseppe)
+- https://www.tiktok.com/@dtxrp1 (Nyrox Roblox, ~310 mil seguidores). Lo más visto: "frutinovelas"
+  (frutas con cara contando dramas, estilo 3D hiperrealista, 2-9 M de vistas) e historias tipo Roblox
+  en escenarios oscuros y cinematográficos. Sirve SOLO como referencia de estilo (más realista, 3D,
+  iluminación de cine). No copiar sus personajes, historias ni el estilo Roblox (marca ajena).
+  Su biografía tiene un enlace externo: no se abrió ni se usó.

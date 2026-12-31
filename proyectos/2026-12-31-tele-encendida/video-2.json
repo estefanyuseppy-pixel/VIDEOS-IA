@@ -1,0 +1,102 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La tele encendida (versión alternativa)",
+ "referencia": "Tema visto como viral en la competencia ('dejó de existir frente a su televisor y nadie se dio cuenta'). Caso real: Joyce Vincent, Londres. Guion, voz, gráficos y música originales; sin dibujar a la persona real ni detalles gráficos (solo sala vacía, tele y cartas). Fuentes: Wikipedia, 'Joyce Vincent'; Vice; documental 'Dreams of a Life' (Carol Morley, 2011). Datos: encontrada en enero de 2006 en su departamento del norte de Londres por funcionarios que iban por alquiler atrasado; la televisión y la calefacción estaban prendidas; se cree que murió hacia diciembre de 2003; la causa no se conoce con certeza; había cartas acumuladas; el edificio era ruidoso; parte del alquiler se pagaba automáticamente.",
+ "paleta": {
+  "fondo": [
+   "#141826",
+   "#05060b"
+  ],
+  "fondo2": [
+   "#181d2e",
+   "#06070d"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "prendido.": "dato",
+  "años,": "dato",
+  "quieres?": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "En dos mil seis, en Londres, encontraron a una mujer frente a su televisor, todavía prendido.",
+  "Había muerto hacía más de dos años, y nadie lo había notado. La causa nunca se supo con certeza.",
+  "Las cartas se amontonaban, el edificio era ruidoso, y cada amigo pensó que otro hablaba con ella.",
+  "Su historia nos deja una pregunta: ¿hace cuánto no le escribes a alguien que quieres?",
+  "Hazlo hoy. Un mensaje puede cambiarlo todo.",
+  "Comparte esto con alguien a quien quieras."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "sala_tele",
+   "etiqueta": "HISTORIA REAL"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "sala_tele",
+   "grande": "MÁS DE 2 AÑOS",
+   "y_grande": 1380,
+   "etiqueta": "NADIE LO NOTÓ"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "amigos",
+   "etiqueta": "CADA UNO PENSÓ…"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "telefono",
+   "etiqueta": "¿HACE CUÁNTO?"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "telefono",
+   "etiqueta": "ESCRÍBELE HOY"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cta",
+   "texto": "COMPARTE",
+   "personaje": "tele"
+  }
+ ],
+ "descripcion_tiktok": "Nadie lo notó en más de 2 años 📺 Historia real",
+ "hashtags": "#historiareal #reflexion #soledad #historias #londres",
+ "portada": {
+  "linea1": "NADIE",
+  "linea2": "LO NOTÓ",
+  "escena": "sala_tele",
+  "args": {},
+  "etiqueta": "HISTORIA REAL"
+ }
+}

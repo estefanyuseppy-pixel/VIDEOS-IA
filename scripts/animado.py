@@ -482,6 +482,12 @@ def esc_cta(d, t, dur, P, a):
         cachalote_vertical(d, W / 2 + 220, 1430, 0.35 * pop(t, 0.4), t)
     elif a.get("personaje") == "libelula":
         libelula(d, W / 2 + 200, 1450, 0.45 * pop(t, 0.4), t)
+    elif a.get("personaje") == "hormiga_sola":
+        hormiga(d, W / 2 + 200, 1450, 0.7 * pop(t, 0.4), t, ang=0.0)
+    elif a.get("personaje") == "diamante":
+        diamante(d, W / 2 + 200, 1420, 0.6 * pop(t, 0.4))
+    elif a.get("personaje") == "tele":
+        televisor(d, W / 2 + 200, 1420, 0.5 * pop(t, 0.4), t)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -6366,6 +6372,279 @@ def esc_calculos(d, t, dur, P, a):
         texto_centrado(d, x2, y2 + 60, "SE PIERDE", 40, "#5aa9ff", borde=4, color_borde="#111111")
     if a.get("valor"):
         texto_centrado(d, W / 2, a.get("y_valor", 1620), a["valor"], 70 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: la hormiga que se va sola
+def hormiguero(d, cx, base, s=1.0):
+    d.chord([cx - 330 * s, base - 260 * s, cx + 330 * s, base + 260 * s], 180, 360, fill=hx("#9a6a3a"), outline=hx("#111111"), width=5)
+    d.ellipse([cx - 45 * s, base - 70 * s, cx + 45 * s, base - 10 * s], fill=hx("#2a1a0a"))
+    rnd = random.Random(3)
+    for i in range(40):
+        x = cx + rnd.uniform(-280, 280) * s
+        y = base - rnd.uniform(5, 200) * s
+        if ((x - cx) / (330 * s)) ** 2 + ((base - y) / (260 * s)) ** 2 < 0.9:
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#7a4f28"))
+
+
+def esc_hormiga_sola(d, t, dur, P, a):
+    """Hormiguero; varias hormigas cerca; una (gris/débil) se aleja sola."""
+    d.rectangle([0, 1350, W, H], fill=hx("#5b3d22"))
+    hormiguero(d, W / 2 - 150, 1360)
+    for i in range(5):
+        ang = t * 0.8 + i * 1.25
+        x = W / 2 - 150 + math.cos(ang) * 230
+        y = 1420 + math.sin(ang) * 40
+        hormiga(d, x, y, 1.0, t + i, ang=ang + math.pi / 2)
+    if a.get("sale", True):
+        k = ease_out(clamp((t - 0.4) / max(1.0, dur * 0.8)))
+        x = lerp(W / 2 + 80, W - 260, k)
+        hormiga(d, x, 1560 + math.sin(t * 6) * 4, 2.2, t * 0.5, ang=0.0, color=a.get("color", "#8a7a6a"))
+        if a.get("contagio"):
+            for j in range(6):
+                q = (t * 0.7 + j / 6) % 1
+                d.ellipse([x - 30 + j * 10, 1460 - q * 60, x - 20 + j * 10, 1470 - q * 60], fill=hx("#9be34a", int(220 * (1 - q))))
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1700), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_hormigas_estudio(d, t, dur, P, a):
+    """Cajitas de laboratorio con colonias y contador."""
+    for i in range(6):
+        x = 220 + (i % 3) * 320
+        y = 900 + (i // 3) * 330
+        s = pop(t, 0.1 + i * 0.12)
+        if s <= 0.02:
+            continue
+        d.rounded_rectangle([x - 130 * s, y - 110 * s, x + 130 * s, y + 110 * s], int(18 * s), fill=hx("#f0ead8", 230), outline=hx("#111111"), width=4)
+        for j in range(4):
+            hormiga(d, x - 70 * s + j * 45 * s, y + math.sin(t * 2 + j + i) * 20 * s, 0.28 * s, t + j, ang=j)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1560), a["valor"], 80 * max(pop(t, 0.6), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 620), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_porcentaje(d, t, dur, P, a):
+    """Número grande de porcentaje con 10 iconitos de hormiga (9 se van)."""
+    texto_centrado(d, W / 2, 900, a.get("valor", "92%"), 300 * max(pop(t, 0.1), 0.01), P["dato"], borde=14, color_borde="#111111")
+    for i in range(10):
+        s = pop(t, 0.5 + i * 0.07)
+        x = 150 + i * 87
+        hormiga(d, x, 1260, 0.9 * s, t + i, ang=0.0, color="#8a7a6a" if i < a.get("n", 9) else "#d9822b")
+    texto_centrado(d, W / 2, 1400, a.get("txt", "SE FUERON ANTES DE MORIR"), 48, "#ffffff", borde=6, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: el diamante y el martillo
+def diamante(d, cx, cy, s, rotura=0.0):
+    if s <= 0.02:
+        return
+    top = [(cx - 150 * s, cy - 60 * s), (cx - 80 * s, cy - 130 * s), (cx + 80 * s, cy - 130 * s), (cx + 150 * s, cy - 60 * s)]
+    tip = (cx, cy + 170 * s)
+    if rotura <= 0:
+        d.polygon(top + [tip], fill=hx("#bfe9ff"), outline=hx("#111111"), width=max(2, int(5 * s)))
+        d.polygon([(cx - 150 * s, cy - 60 * s), (cx + 150 * s, cy - 60 * s), tip], fill=hx("#9fd8f5"), outline=hx("#111111"))
+        for x in (-80, 0, 80):
+            d.line([(cx + x * s, cy - 60 * s), tip], fill=hx("#ffffff", 160), width=max(1, int(3 * s)))
+        d.polygon([(cx - 60 * s, cy - 120 * s), (cx - 20 * s, cy - 120 * s), (cx - 40 * s, cy - 70 * s)], fill=hx("#ffffff", 200))
+    else:
+        rnd = random.Random(9)
+        for i in range(14):
+            ang = rnd.uniform(0, math.tau)
+            r = rotura * rnd.uniform(80, 360) * s
+            x, y = cx + math.cos(ang) * r, cy + math.sin(ang) * r * 0.6
+            q = rnd.uniform(18, 45) * s
+            d.polygon([(x, y - q), (x + q * 0.8, y), (x, y + q * 0.7), (x - q * 0.9, y + q * 0.1)], fill=hx("#bfe9ff"), outline=hx("#111111"), width=3)
+
+
+def esc_diamante(d, t, dur, P, a):
+    """Diamante brillando; 'raya': una punta de acero no lo raya; 'martillo': golpe y se rompe."""
+    cx, cy = W / 2, 1100
+    modo = a.get("modo", "brilla")
+    rot = 0.0
+    if modo == "martillo":
+        kh = clamp((t - 0.3) / 0.6)
+        ang = lerp(-1.2, 0.0, ease_out(kh))
+        hx0, hy0 = cx + 260, cy - 430
+        L = 380
+        ex, ey = hx0 - math.sin(ang + 0.9) * L * 0.0, hy0
+        # mango
+        tipx = cx + 40 * (1 - kh) + 0
+        tipy = lerp(cy - 520, cy - 150, ease_out(kh))
+        d.line([(tipx + 40, tipy - 20), (tipx + 340, tipy - 260)], fill=hx("#8a5a2a"), width=26)
+        d.rounded_rectangle([tipx - 110, tipy - 80, tipx + 110, tipy + 10], 14, fill=hx("#777777"), outline=hx("#111111"), width=5)
+        if kh >= 1:
+            rot = ease_out(clamp((t - 0.9) / 0.6))
+            if rot < 0.5:
+                estallido(d, cx, cy, 200 * rot * 2, "#ffffff", rot * 2)
+    diamante(d, cx, cy, 1.4 * pop(t, 0.05), rotura=rot)
+    if modo == "brilla":
+        for i in range(4):
+            q = (t * 0.8 + i / 4) % 1
+            r = 20 * math.sin(q * math.pi)
+            x, y = cx + (-1) ** i * (120 + 40 * i), cy - 200 + i * 60
+            d.line([(x - r, y), (x + r, y)], fill=hx("#ffffff"), width=4)
+            d.line([(x, y - r), (x, y + r)], fill=hx("#ffffff"), width=4)
+    if modo == "raya":
+        k = ease_out(clamp((t - 0.3) / 1.2))
+        x = lerp(cx - 300, cx + 60, k)
+        d.polygon([(x - 200, cy - 300), (x - 180, cy - 320), (x + 10, cy - 110), (x - 5, cy - 100)], fill=hx("#b0b0b0"), outline=hx("#111111"))
+        if k > 0.8:
+            texto_centrado(d, cx + 260, cy - 260, "NI UN RASGUÑO", 44, P["dato"], borde=5, color_borde="#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1560), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_dureza_tenacidad(d, t, dur, P, a):
+    """Dos barras: DUREZA (diamante gana) y TENACIDAD (acero gana)."""
+    filas = [("DUREZA", "no se raya", [("DIAMANTE", 1.0, "#bfe9ff"), ("ACERO", 0.45, "#9a9a9a")]),
+             ("TENACIDAD", "aguanta golpes", [("DIAMANTE", 0.3, "#bfe9ff"), ("ACERO", 0.9, "#9a9a9a")])]
+    hasta = a.get("hasta", 2)
+    for j, (tit, sub, barras) in enumerate(filas[:hasta]):
+        y0 = 820 + j * 430
+        s = pop(t, 0.2 + j * 0.9)
+        if s <= 0.02:
+            continue
+        texto_centrado(d, W / 2, y0, tit, 62 * s, P["dato"], borde=6, color_borde="#111111")
+        texto_centrado(d, W / 2, y0 + 60, f"({sub})", 36 * s, "#ffffff", borde=4, color_borde="#111111")
+        for i, (nom, v, c) in enumerate(barras):
+            k = ease_out(clamp((t - 0.4 - j * 0.9) / 0.9))
+            y = y0 + 140 + i * 110
+            texto_centrado(d, 230, y, nom, 40, "#ffffff", borde=4, color_borde="#111111")
+            d.rounded_rectangle([380, y - 32, 380 + 560 * v * k + 4, y + 32], 14, fill=hx(c), outline=hx("#111111"), width=4)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_red_cristal(d, t, dur, P, a):
+    """Red de átomos de carbono; 'plano': línea de corte por donde se parte."""
+    cx, cy = W / 2, 1100
+    pts = []
+    for i in range(-4, 5):
+        for j in range(-4, 5):
+            x = cx + i * 100 + (j % 2) * 50
+            y = cy + j * 90
+            pts.append((x, y))
+    for (x, y) in pts:
+        for (x2, y2) in pts:
+            if 0 < (x - x2) ** 2 + (y - y2) ** 2 <= 110 ** 2 and x < x2 + 0.1:
+                d.line([(x, y), (x2, y2)], fill=hx("#7fb7d9"), width=4)
+    for (x, y) in pts:
+        d.ellipse([x - 18, y - 18, x + 18, y + 18], fill=hx("#2b2b2b"), outline=hx("#9fd8f5"), width=3)
+    if a.get("plano"):
+        k = ease_out(clamp((t - 0.5) / 1.0))
+        d.line([(cx - 470, cy + 430), (lerp(cx - 470, cx + 470, k), lerp(cy + 430, cy - 430, k))], fill=hx(P["rojo"]), width=12)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1620), a["valor"], 70 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: el televisor encendido
+def televisor(d, cx, cy, s, t, encendida=True):
+    d.rounded_rectangle([cx - 210 * s, cy - 150 * s, cx + 210 * s, cy + 150 * s], int(20 * s), fill=hx("#222222"), outline=hx("#111111"), width=6)
+    if encendida:
+        g = 150 + int(60 * math.sin(t * 7))
+        d.rectangle([cx - 180 * s, cy - 120 * s, cx + 180 * s, cy + 120 * s], fill=hx("#3a6aa0"))
+        rnd = random.Random(int(t * 12))
+        for i in range(40):
+            y = cy - 120 * s + rnd.uniform(0, 240 * s)
+            d.line([(cx - 180 * s, y), (cx + 180 * s, y)], fill=hx("#ffffff", rnd.randint(10, 70)), width=2)
+    else:
+        d.rectangle([cx - 180 * s, cy - 120 * s, cx + 180 * s, cy + 120 * s], fill=hx("#111111"))
+    d.line([(cx - 60 * s, cy + 150 * s), (cx - 100 * s, cy + 220 * s)], fill=hx("#111111"), width=8)
+    d.line([(cx + 60 * s, cy + 150 * s), (cx + 100 * s, cy + 220 * s)], fill=hx("#111111"), width=8)
+
+
+def esc_sala_tele(d, t, dur, P, a):
+    """Sala a oscuras con la tele prendida y un sillón vacío (sin personas)."""
+    d.rectangle([0, 0, W, H], fill=hx("#0c0e16", 180))
+    d.rectangle([0, 1450, W, H], fill=hx("#2a2422"))
+    tx, ty = W / 2 + 180, 1120
+    # brillo
+    for r in range(5):
+        d.ellipse([tx - 400 - r * 60, ty - 300 - r * 40, tx + 300 + r * 60, ty + 400 + r * 40], fill=hx("#3a6aa0", 12))
+    televisor(d, tx, ty, 1.0, t, a.get("prendida", True))
+    sx, sy = W / 2 - 250, 1450
+    d.rounded_rectangle([sx - 170, sy - 330, sx + 170, sy - 120], 40, fill=hx("#5a3a3a"), outline=hx("#111111"), width=5)
+    d.rounded_rectangle([sx - 200, sy - 170, sx + 200, sy - 40], 30, fill=hx("#6a4646"), outline=hx("#111111"), width=5)
+    if a.get("cartas"):
+        rnd = random.Random(4)
+        n = int(lerp(3, 26, ease_out(clamp(t / 2.5))))
+        for i in range(n):
+            x = 120 + rnd.uniform(0, 360)
+            y = 1690 - i * 9
+            d.rectangle([x - 60, y - 30, x + 60, y + 30], fill=hx("#efe9da"), outline=hx("#111111"), width=2)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1600), a["grande"], 76 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_calendario(d, t, dur, P, a):
+    """Calendario que pasa de 'desde' a 'hasta'."""
+    desde, hasta = a.get("desde", 2003), a.get("hasta", 2006)
+    k = ease_out(clamp((t - 0.3) / max(1.0, dur * 0.7)))
+    anio = int(round(lerp(desde, hasta, k)))
+    cx, cy = W / 2, 1080
+    d.rounded_rectangle([cx - 260, cy - 260, cx + 260, cy + 240], 24, fill=hx("#f5f2ea"), outline=hx("#111111"), width=6)
+    d.rectangle([cx - 260, cy - 260, cx + 260, cy - 140], fill=hx(P["rojo"]), outline=hx("#111111"), width=6)
+    for x in (cx - 140, cx + 140):
+        d.rounded_rectangle([x - 14, cy - 300, x + 14, cy - 220], 8, fill=hx("#555555"))
+    texto_centrado(d, cx, cy + 40, str(anio), 170, "#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1520), a["valor"], 70 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 600), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_edificio_ruido(d, t, dur, P, a):
+    """Edificio con muchas ventanas; ruido de todos lados; una ventana azul (la tele)."""
+    d.rectangle([180, 640, W - 180, 1700], fill=hx("#3a3a48"), outline=hx("#111111"), width=6)
+    for r in range(8):
+        for c in range(5):
+            x = 260 + c * 140
+            y = 700 + r * 120
+            col = "#3a6aa0" if (r, c) == (4, 2) else ("#f2d27a" if (r * 5 + c) % 3 else "#1a1a22")
+            d.rectangle([x, y, x + 90, y + 80], fill=hx(col), outline=hx("#111111"), width=3)
+    for i in range(6):
+        q = (t * 0.8 + i / 6) % 1
+        x = 140 if i % 2 else W - 140
+        texto_centrado(d, x, 1500 - q * 700, "♪" if i % 3 else "!", 60, "#ffffff", borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_amigos(d, t, dur, P, a):
+    """Varias figuras genéricas, cada una con un globo '¿la habrá llamado alguien?'."""
+    for i in range(3):
+        x = 220 + i * 320
+        figura(d, x, 1500, 1.0 * pop(t, 0.1 + i * 0.25), color=("#3f6bff", "#e0603a", "#3aa86b")[i])
+        s = pop(t, 0.6 + i * 0.25)
+        if s > 0.1:
+            d.rounded_rectangle([x - 120 * s, 900 - 70 * s, x + 120 * s, 900 + 70 * s], int(30 * s), fill=hx("#ffffff"), outline=hx("#111111"), width=4)
+            for k2, linea in enumerate(a.get("dice", ["SEGURO OTRO", "LA LLAMÓ"])):
+                texto_centrado(d, x, 880 + k2 * 40, linea, int(30 * s) + 1, "#111111", ancho_max=220 * s + 10)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 640), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_telefono(d, t, dur, P, a):
+    """Celular con un mensaje: 'Escríbele hoy a alguien'."""
+    cx, cy = W / 2, 1100
+    s = pop(t, 0.1)
+    d.rounded_rectangle([cx - 230 * s, cy - 420 * s, cx + 230 * s, cy + 420 * s], int(50 * s), fill=hx("#1a1a1a"), outline=hx("#111111"), width=6)
+    d.rounded_rectangle([cx - 200 * s, cy - 370 * s, cx + 200 * s, cy + 370 * s], int(30 * s), fill=hx("#eef3f8"))
+    if pop(t, 0.6) > 0.3:
+        d.rounded_rectangle([cx - 170, cy - 60, cx + 150, cy + 60], 30, fill=hx(P["dato"]), outline=hx("#111111"), width=3)
+        texto_centrado(d, cx - 10, cy, a.get("txt", "¿CÓMO ESTÁS?"), 40, "#111111")
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 

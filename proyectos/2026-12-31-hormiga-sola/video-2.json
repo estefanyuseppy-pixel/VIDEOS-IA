@@ -1,0 +1,109 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La hormiga que se va sola (versión alternativa)",
+ "referencia": "Tema visto como viral en la competencia (por qué una hormiga que va a morir se va sola del hormiguero). Guion, voz, gráficos y música originales. Fuente: Heinze y Walter (2010), Current Biology 20: 249-252, 'Moribund Ants Leave Their Nests to Die in Social Isolation' (hormigas Temnothorax unifasciatus; más de 1.600 obreras de 28 colonias; el 92% de las que murieron espontáneamente salió del nido antes; se van solas, no las echan; posible ventaja: evitar contagiar a la colonia). Phys.org, National Geographic, Discover (2010).",
+ "paleta": {
+  "fondo": [
+   "#2a1d10",
+   "#0b0805"
+  ],
+  "fondo2": [
+   "#33230f",
+   "#0e0906"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "hormiguero?": "dato",
+  "noventa": "dato",
+  "colonia.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Por qué una hormiga que va a morir se va sola del hormiguero?",
+  "Un estudio con más de mil seiscientas hormigas vio que el noventa y dos por ciento de las que murieron de forma natural salió del nido antes.",
+  "Nadie las echa: se van por su cuenta.",
+  "Los científicos creen que es para no contagiar a la colonia, donde miles de hormigas viven muy juntas.",
+  "Al irse lejos, no pone en peligro a sus hermanas.",
+  "Su último trabajo es cuidar a las demás.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "¿POR QUÉ SE VA?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "porcentaje",
+   "etiqueta": "UN ESTUDIO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "NADIE LA ECHA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "hormiga_sola",
+   "contagio": true,
+   "etiqueta": "PARA NO CONTAGIAR"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "SE ALEJA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "CUIDA A LAS DEMÁS"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "hormiga_sola"
+  }
+ ],
+ "descripcion_tiktok": "¿Por qué la hormiga se va sola antes de morir? 🐜",
+ "hashtags": "#hormigas #animales #insectos #datoscuriosos #naturaleza",
+ "portada": {
+  "linea1": "SE VA",
+  "linea2": "SOLA",
+  "escena": "hormiga_sola",
+  "args": {},
+  "etiqueta": "HORMIGAS"
+ }
+}

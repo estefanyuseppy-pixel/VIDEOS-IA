@@ -1,0 +1,139 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué el diamante se rompe con un martillo (réplica mejorada)",
+ "referencia": "Tema visto como viral en la competencia (por qué el diamante se rompe con un martillo). Guion, voz, gráficos y música originales. Fuentes: GIA (Gemological Institute of America), 'How to protect a diamond from chipping' (dureza = resistencia al rayado; tenacidad = resistencia a golpes; el diamante tiene exfoliación octaédrica, planos por donde se parte); Wikipedia, 'Material properties of diamond'; Sciencing, 'Diamonds aren't as tough as you think'. No probar en casa.",
+ "gancho": "¿SE ROMPE?",
+ "paleta": {
+  "fondo": [
+   "#0f2a3f",
+   "#040e16"
+  ],
+  "fondo2": [
+   "#12344a",
+   "#05111b"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "naturaleza.": "dato",
+  "resistente.": "dato",
+  "tenacidad.": "dato",
+  "carbono": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El diamante es lo más duro de la naturaleza. Pero si le das un buen martillazo… se rompe.",
+  "¿Cómo puede ser?",
+  "Porque duro no es lo mismo que resistente.",
+  "Duro significa que casi nada lo puede rayar. Ni el acero le hace un rasguño.",
+  "Pero aguantar un golpe es otra cosa, y eso se llama tenacidad. Y ahí el acero le gana.",
+  "Por dentro, el diamante es una red de átomos de carbono perfectamente ordenados.",
+  "Esa red tiene direcciones débiles, como líneas invisibles por donde se puede partir.",
+  "Si el golpe cae justo ahí, el diamante se quiebra. De hecho, los talladores aprovechan eso para cortarlo.",
+  "Así que el diamante es durísimo, pero no indestructible. No lo pruebes en casa.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "diamante",
+   "modo": "martillo"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "diamante",
+   "etiqueta": "¿CÓMO PUEDE SER?"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "dureza_tenacidad",
+   "hasta": 1,
+   "etiqueta": "DURO ≠ RESISTENTE"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "diamante",
+   "modo": "raya",
+   "etiqueta": "NADA LO RAYA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "dureza_tenacidad",
+   "etiqueta": "AGUANTAR GOLPES"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "red_cristal",
+   "etiqueta": "ÁTOMOS DE CARBONO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "red_cristal",
+   "plano": true,
+   "etiqueta": "LÍNEAS DÉBILES"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "diamante",
+   "modo": "martillo",
+   "etiqueta": "SE PARTE AHÍ"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "diamante",
+   "valor": "DURO, PERO NO INDESTRUCTIBLE",
+   "etiqueta": "NO LO PRUEBES EN CASA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "diamante"
+  }
+ ],
+ "descripcion_tiktok": "Lo más duro del mundo… y se rompe con un martillo 💎🔨",
+ "hashtags": "#diamante #ciencia #fisica #datoscuriosos #sabiasque #curiosidades #quimica",
+ "portada": {
+  "linea1": "LO MÁS DURO",
+  "linea2": "¿SE ROMPE?",
+  "escena": "diamante",
+  "args": {},
+  "etiqueta": "DIAMANTE"
+ }
+}

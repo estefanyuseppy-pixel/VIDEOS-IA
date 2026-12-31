@@ -1,0 +1,141 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "La tele que nadie apagó (réplica mejorada)",
+ "referencia": "Tema visto como viral en la competencia ('dejó de existir frente a su televisor y nadie se dio cuenta'). Caso real: Joyce Vincent, Londres. Guion, voz, gráficos y música originales; sin dibujar a la persona real ni detalles gráficos (solo sala vacía, tele y cartas). Fuentes: Wikipedia, 'Joyce Vincent'; Vice; documental 'Dreams of a Life' (Carol Morley, 2011). Datos: encontrada en enero de 2006 en su departamento del norte de Londres por funcionarios que iban por alquiler atrasado; la televisión y la calefacción estaban prendidas; se cree que murió hacia diciembre de 2003; la causa no se conoce con certeza; había cartas acumuladas; el edificio era ruidoso; parte del alquiler se pagaba automáticamente.",
+ "gancho": "LA TELE SEGUÍA PRENDIDA",
+ "paleta": {
+  "fondo": [
+   "#141826",
+   "#05060b"
+  ],
+  "fondo2": [
+   "#181d2e",
+   "#06070d"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "prendida.": "dato",
+  "años.": "dato",
+  "puerta.": "dato",
+  "quieres?": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "En el año dos mil seis, en Londres, unos funcionarios abrieron un departamento porque el alquiler no se pagaba. La televisión estaba prendida.",
+  "Adentro encontraron a una mujer de treinta y ocho años, Joyce Vincent. Había muerto hacía más de dos años.",
+  "Se cree que murió a finales de dos mil tres, y la causa nunca se supo con certeza.",
+  "Durante todo ese tiempo, la tele siguió encendida y las cartas se fueron amontonando en la puerta.",
+  "Nadie notó nada. El edificio era ruidoso, y parte del alquiler se pagaba solo, automáticamente.",
+  "Tenía familia y amigos, pero cada uno pensó que otro seguía en contacto con ella.",
+  "Años después, una cineasta hizo un documental sobre su vida para que no fuera olvidada.",
+  "Su historia nos deja una pregunta: ¿hace cuánto no le escribes a alguien que quieres?",
+  "Hazlo hoy. Un mensaje puede cambiarlo todo.",
+  "Comparte esto con alguien a quien quieras."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "sala_tele"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "sala_tele",
+   "grande": "MÁS DE 2 AÑOS",
+   "etiqueta": "NADIE LO SUPO"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "calendario",
+   "desde": 2003,
+   "hasta": 2003,
+   "etiqueta": "FINALES DE 2003"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "sala_tele",
+   "cartas": true,
+   "etiqueta": "LA TELE SEGUÍA PRENDIDA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "edificio_ruido",
+   "etiqueta": "NADIE NOTÓ NADA"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "amigos",
+   "etiqueta": "CADA UNO PENSÓ…"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "calendario",
+   "desde": 2006,
+   "hasta": 2011,
+   "valor": "UN DOCUMENTAL",
+   "etiqueta": "PARA NO OLVIDARLA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "telefono",
+   "etiqueta": "¿HACE CUÁNTO?"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "telefono",
+   "txt": "¿CÓMO ESTÁS?",
+   "etiqueta": "ESCRÍBELE HOY"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "COMPARTE",
+   "personaje": "tele"
+  }
+ ],
+ "descripcion_tiktok": "Su tele siguió prendida más de 2 años… y nadie lo notó 📺 Historia real",
+ "hashtags": "#historiareal #londres #reflexion #soledad #historias #sabiasque #misterio",
+ "portada": {
+  "linea1": "NADIE",
+  "linea2": "LO NOTÓ",
+  "escena": "sala_tele",
+  "args": {},
+  "etiqueta": "HISTORIA REAL"
+ }
+}

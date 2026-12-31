@@ -1,0 +1,137 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué la hormiga se va sola antes de morir (réplica mejorada)",
+ "referencia": "Tema visto como viral en la competencia (por qué una hormiga que va a morir se va sola del hormiguero). Guion, voz, gráficos y música originales. Fuente: Heinze y Walter (2010), Current Biology 20: 249-252, 'Moribund Ants Leave Their Nests to Die in Social Isolation' (hormigas Temnothorax unifasciatus; más de 1.600 obreras de 28 colonias; el 92% de las que murieron espontáneamente salió del nido antes; se van solas, no las echan; posible ventaja: evitar contagiar a la colonia). Phys.org, National Geographic, Discover (2010).",
+ "gancho": "SE VA SOLA",
+ "paleta": {
+  "fondo": [
+   "#2a1d10",
+   "#0b0805"
+  ],
+  "fondo2": [
+   "#33230f",
+   "#0e0906"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "hormiguero.": "dato",
+  "cuenta.": "dato",
+  "noventa": "dato",
+  "colonia.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Cuando esta hormiga siente que va a morir, hace algo increíble: se va sola del hormiguero.",
+  "Y nadie la echa. Se va por su cuenta.",
+  "Unos científicos en Alemania observaron a más de mil seiscientas hormigas de veintiocho colonias.",
+  "Y descubrieron que, de las que murieron de forma natural, el noventa y dos por ciento salió del nido antes de morir.",
+  "Horas o días antes, dejaban de juntarse con las demás y se alejaban.",
+  "¿Por qué? Los investigadores creen que es para proteger a la colonia.",
+  "En un hormiguero viven miles de hormigas muy juntas, y una enfermedad podría contagiarlas a todas.",
+  "Al irse lejos, la hormiga enferma no pone en peligro a sus hermanas.",
+  "Su último trabajo es cuidar a las demás.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "hormiga_sola"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "NADIE LA ECHA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "hormigas_estudio",
+   "valor": "MÁS DE 1.600 HORMIGAS",
+   "etiqueta": "UN ESTUDIO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "porcentaje",
+   "etiqueta": "DE LAS QUE MURIERON"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "SE ALEJABAN"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "hormiga_sola",
+   "sale": false,
+   "etiqueta": "¿POR QUÉ?"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "hormiga_sola",
+   "contagio": true,
+   "etiqueta": "EL PELIGRO: CONTAGIAR"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "hormiga_sola",
+   "etiqueta": "PROTEGE A LAS DEMÁS"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "hormiga_sola",
+   "grande": "SU ÚLTIMO TRABAJO",
+   "etiqueta": "CUIDAR A SU FAMILIA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "hormiga_sola"
+  }
+ ],
+ "descripcion_tiktok": "Cuando una hormiga va a morir, se va sola del hormiguero 🐜💔",
+ "hashtags": "#hormigas #insectos #animales #naturaleza #datoscuriosos #sabiasque #ciencia",
+ "portada": {
+  "linea1": "SE VA",
+  "linea2": "SOLA",
+  "escena": "hormiga_sola",
+  "args": {},
+  "etiqueta": "¿POR QUÉ?"
+ }
+}

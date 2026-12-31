@@ -63,3 +63,33 @@ Al publicar: activar "Contenido generado por IA".
 - descripcion_tiktok: ¿Quién caza mejor: un león o una libélula? 🦁🪰
 - hashtags: #libelula #animales #insectos #datoscuriosos #naturaleza
 - URL: (pendiente Netlify)
+
+## 2026-12-31 · diamante-martillo-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: Lo más duro del mundo… y se rompe con un martillo 💎🔨
+- hashtags: #diamante #ciencia #fisica #datoscuriosos #sabiasque #curiosidades #quimica
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · diamante-martillo-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: ¿Por qué el diamante se rompe con un martillo? 💎🔨
+- hashtags: #diamante #ciencia #datoscuriosos #fisica #curiosidades
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · hormiga-sola-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: Cuando una hormiga va a morir, se va sola del hormiguero 🐜💔
+- hashtags: #hormigas #insectos #animales #naturaleza #datoscuriosos #sabiasque #ciencia
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · hormiga-sola-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: ¿Por qué la hormiga se va sola antes de morir? 🐜
+- hashtags: #hormigas #animales #insectos #datoscuriosos #naturaleza
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · tele-encendida-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: Su tele siguió prendida más de 2 años… y nadie lo notó 📺 Historia real
+- hashtags: #historiareal #londres #reflexion #soledad #historias #sabiasque #misterio
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · tele-encendida-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: Nadie lo notó en más de 2 años 📺 Historia real
+- hashtags: #historiareal #reflexion #soledad #historias #londres
+- URL: (pendiente Netlify)
