@@ -39,6 +39,13 @@ button:disabled{opacity:.6}
 <script>
 {
 const DIAS=[
+ {dia:"31 dic",videos:[
+  ["cachalotes-parados-video-1.mp4","Los cachalotes duermen parados · versión 1"],
+  ["cachalotes-parados-video-2.mp4","Los cachalotes duermen parados · versión 2"],
+  ["libelula-cazadora-video-1.mp4","La libélula caza mejor que un león · versión 1"],
+  ["libelula-cazadora-video-2.mp4","La libélula caza mejor que un león · versión 2"],
+  ["bomba-aire-video-1.mp4","¿Una bomba puede incendiar el aire? · versión 1"],
+  ["bomba-aire-video-2.mp4","¿Una bomba puede incendiar el aire? · versión 2"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("lista").innerHTML=DIAS.length?"":"<p>Ya descargaste todo. Los videos nuevos aparecerán aquí cada mañana.</p>";if(DIAS.length)document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");
