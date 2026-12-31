@@ -54,3 +54,8 @@ Objetivo: cuando Giuseppe despierte, tener en el chat un ZIP con 3 temas nuevos 
 ## Si algo falla
 Entregar lo que esté listo (aunque sean menos videos) y explicar qué faltó y por qué.
 Nunca inventar datos ni dar un video por listo si no se exportó.
+
+## Paso extra: cola para publicar en TikTok (desde 31 dic)
+- Agrega los 6 videos del día a `entregas/cola-publicar.md` (descripción TikTok, hashtags, estado "esperando sí").
+- Cuando exista el sitio de Netlify (clave guardada en Network secrets para api.netlify.com), sube los mp4 y anota la URL pública de cada uno.
+- En el resumen del día, pídele a Giuseppe un solo "sí" por video. NO publiques nada en TikTok sin ese sí.
