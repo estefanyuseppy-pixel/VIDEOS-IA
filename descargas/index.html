@@ -39,7 +39,14 @@ button:disabled{opacity:.6}
 <script>
 {
 const DIAS=[
- {dia:"30 dic (nuevos de hoy)",videos:[
+ {dia:"31 dic (nuevos de hoy)",videos:[
+  ["cachalotes-parados-video-1.mp4","Los cachalotes duermen parados · versión 1"],
+  ["cachalotes-parados-video-2.mp4","Los cachalotes duermen parados · versión 2"],
+  ["libelula-cazadora-video-1.mp4","La libélula caza mejor que un león · versión 1"],
+  ["libelula-cazadora-video-2.mp4","La libélula caza mejor que un león · versión 2"],
+  ["bomba-aire-video-1.mp4","¿Una bomba puede incendiar el aire? · versión 1"],
+  ["bomba-aire-video-2.mp4","¿Una bomba puede incendiar el aire? · versión 2"]]},
+ {dia:"30 dic",videos:[
   ["osos-pinguinos-video-1.mp4","Por qué los osos polares no comen pingüinos · versión 1"],
   ["osos-pinguinos-video-2.mp4","Por qué los osos polares no comen pingüinos · versión 2"],
   ["agua-fuego-video-1.mp4","Por qué el agua apaga el fuego · versión 1"],
@@ -80,14 +87,7 @@ const DIAS=[
   ["rana-congelada-video-1.mp4","La rana que se congela y revive · versión 1"],
   ["rana-congelada-video-2.mp4","La rana que se congela y revive · versión 2"],
   ["amazonas-puentes-video-1.mp4","¿Por qué el Amazonas no tiene puentes? · versión 1"],
-  ["amazonas-puentes-video-2.mp4","¿Por qué el Amazonas no tiene puentes? · versión 2"]]},
- {dia:"24 dic",videos:[
-  ["atun-nadar-video-1.mp4","Por qué el atún nunca deja de nadar · versión 1"],
-  ["atun-nadar-video-2.mp4","Por qué el atún nunca deja de nadar · versión 2"],
-  ["papel-doblar-video-1.mp4","¿Se puede doblar un papel más de 7 veces? · versión 1"],
-  ["papel-doblar-video-2.mp4","¿Se puede doblar un papel más de 7 veces? · versión 2"],
-  ["mineros-chile-video-1.mp4","Los 33 mineros de Chile: 69 días bajo tierra · versión 1"],
-  ["mineros-chile-video-2.mp4","Los 33 mineros de Chile: 69 días bajo tierra · versión 2"]]}
+  ["amazonas-puentes-video-2.mp4","¿Por qué el Amazonas no tiene puentes? · versión 2"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");

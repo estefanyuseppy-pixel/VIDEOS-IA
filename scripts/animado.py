@@ -478,6 +478,10 @@ def esc_cta(d, t, dur, P, a):
         d.ellipse([W / 2 + 125, 1380, W / 2 + 275, 1530], fill=hx("#3fa9ff"), outline=hx("#111111"), width=4)
     elif a.get("personaje") == "mazorca":
         mazorca(d, W / 2 + 200, 1430, 0.5 * pop(t, 0.4))
+    elif a.get("personaje") == "cachalote_v":
+        cachalote_vertical(d, W / 2 + 220, 1430, 0.35 * pop(t, 0.4), t)
+    elif a.get("personaje") == "libelula":
+        libelula(d, W / 2 + 200, 1450, 0.45 * pop(t, 0.4), t)
     elif a.get("personaje") == "persona":
         figura(d, W / 2 + 230, 1560, 1.3 * pop(t, 0.4), brazos=1.0, abrazo=0.5 + 0.5 * math.sin(t * 3))
     else:
@@ -6101,6 +6105,267 @@ def esc_mapa_mexico(d, t, dur, P, a):
     texto_centrado(d, 480, 680, "MÉXICO", 56, "#ffffff", borde=6, color_borde="#111111")
     if a.get("valor"):
         texto_centrado(d, W / 2, a.get("y_valor", 1450), a["valor"], 84 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: cachalotes que duermen parados
+def cachalote_vertical(d, cx, cy, s, t, color="#4a5f9e"):
+    """Cachalote en vertical, cabeza arriba (dibujado de lado y rotado a mano)."""
+    if s <= 0.02:
+        return
+    lw = max(2, int(5 * s))
+    sway = math.sin(t * 0.8) * 6 * s
+    # cuerpo: cabeza cuadrada arriba, se afina hacia abajo
+    top = cy - 330 * s
+    d.rounded_rectangle([cx - 95 * s + sway, top, cx + 95 * s + sway, cy + 40 * s], int(60 * s), fill=hx(color), outline=hx("#111111"), width=lw)
+    d.polygon([(cx - 90 * s + sway, cy + 20 * s), (cx + 90 * s + sway, cy + 20 * s), (cx + 35 * s, cy + 300 * s), (cx - 35 * s, cy + 300 * s)], fill=hx(color), outline=hx("#111111"))
+    d.polygon([(cx, cy + 290 * s), (cx - 110 * s, cy + 360 * s), (cx, cy + 330 * s), (cx + 110 * s, cy + 360 * s)], fill=hx(color), outline=hx("#111111"))
+    d.ellipse([cx + 40 * s + sway, top + 130 * s, cx + 62 * s + sway, top + 152 * s], fill=hx("#111111"))
+    d.line([(cx + 60 * s + sway, top + 220 * s), (cx + 95 * s + sway, top + 200 * s)], fill=hx("#111111"), width=lw)
+
+
+def esc_cachalotes_parados(d, t, dur, P, a):
+    agua(d, 620, t, "#174d80", 230)
+    n = a.get("n", 4)
+    for i in range(n):
+        x = W / 2 + (i - (n - 1) / 2) * 240
+        y = 1160 + (i % 2) * 90
+        cachalote_vertical(d, x, y + math.sin(t + i) * 8, 0.62 * pop(t, 0.1 + i * 0.2), t + i)
+    if a.get("zzz"):
+        for i in range(3):
+            q = (t * 0.6 + i / 3) % 1
+            texto_centrado(d, W / 2 + 260 + q * 60, 760 - q * 160, "Z", int(50 + 30 * i), "#ffffff", borde=5, color_borde="#111111")
+    if a.get("barco"):
+        bx = lerp(-200, W / 2 - 60, ease_out(clamp(t / 2.5)))
+        bote(d, bx, 620, 1.0, t)
+    if a.get("grande"):
+        texto_centrado(d, W / 2, a.get("y_grande", 1640), a["grande"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 530), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_sensor(d, t, dur, P, a):
+    """Cachalote con una ventosa-sensor y una gráfica de profundidad."""
+    agua(d, 620, t, "#174d80", 230)
+    cachalote(d, W / 2, 900, 0.9 * pop(t, 0.05), t)
+    s = pop(t, 0.5)
+    if s > 0.02:
+        x, y = W / 2 - 40, 830
+        d.rounded_rectangle([x - 30 * s, y - 22 * s, x + 30 * s, y + 22 * s], int(8 * s), fill=hx(P["dato"]), outline=hx("#111111"), width=4)
+        for i in range(3):
+            r = 50 + i * 35 + (t * 60) % 35
+            d.arc([x - r, y - r, x + r, y + r], 220, 320, fill=hx("#ffffff", 150), width=4)
+    # gráfica
+    gx0, gx1, gy0 = 140, W - 140, 1250
+    d.rounded_rectangle([gx0 - 20, gy0 - 30, gx1 + 20, gy0 + 380], 20, fill=hx("#0d1a2c", 220), outline=hx("#ffffff"), width=3)
+    k = ease_out(clamp((t - 0.6) / 2.0))
+    pts = []
+    for i in range(61):
+        q = i / 60
+        if q > k:
+            break
+        x = lerp(gx0, gx1, q)
+        if 0.35 < q < 0.6:
+            y = gy0 + 60  # deriva quieta cerca de la superficie
+        else:
+            y = gy0 + 60 + 270 * abs(math.sin(q * 9))
+        pts.append((x, y))
+    if len(pts) > 1:
+        d.line(pts, fill=hx(P["dato"]), width=6)
+    if k > 0.6:
+        texto_centrado(d, W / 2, gy0 + 20, "QUIETOS Y PARADOS", 36, P["dato"], borde=4, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 530), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_reloj_sueno(d, t, dur, P, a):
+    """Rueda del día con una tajada pequeña de sueño."""
+    cx, cy, R = W / 2, 1100, 330
+    k = ease_out(clamp((t - 0.3) / 1.2))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=hx("#1d3554"), outline=hx("#ffffff"), width=6)
+    pct = a.get("pct", 7)
+    d.pieslice([cx - R, cy - R, cx + R, cy + R], -90, -90 + 360 * pct / 100 * k, fill=hx(P["dato"]), outline=hx("#111111"), width=4)
+    texto_centrado(d, cx, cy, a.get("valor", "≈ 7%"), 110 * max(pop(t, 0.6), 0.01), "#ffffff", borde=8, color_borde="#111111")
+    texto_centrado(d, cx, cy + R + 80, a.get("txt", "DEL TIEMPO DURMIENDO"), 50, P["dato"], borde=6, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: la libélula cazadora
+def libelula(d, cx, cy, s, t, mira=1, color="#2fb7a8"):
+    if s <= 0.02:
+        return
+    m = mira
+    lw = max(2, int(4 * s))
+    ale = math.sin(t * 40) * 0.5 + 0.5
+    for dx, dy in ((-10, -1), (25, -1)):
+        for sg in (-1, 1):
+            w = 200 * s
+            h = (40 + 20 * ale) * s
+            x = cx + m * dx * s
+            d.ellipse([x - 30 * s, cy + sg * 10 * s - (h if sg < 0 else 0), x + w * 0.0 + 30 * s + 0, cy + sg * 10 * s + (h if sg > 0 else 0)], fill=None)
+            d.polygon([(x, cy), (x - m * 20 * s, cy + sg * (h + 120 * s)), (x + m * 40 * s, cy + sg * (h + 130 * s)), (x + m * 30 * s, cy + sg * 10 * s)], fill=hx("#cfefff", 140), outline=hx("#ffffff", 200))
+    d.rounded_rectangle([cx - m * 260 * s if m > 0 else cx + 10 * s, cy - 12 * s, cx - 10 * s if m > 0 else cx + m * -260 * s + 0, cy + 12 * s], int(10 * s), fill=hx(color), outline=hx("#111111"), width=lw)
+    d.ellipse([cx - 40 * s, cy - 30 * s, cx + 40 * s, cy + 30 * s], fill=hx(color), outline=hx("#111111"), width=lw)
+    hx1 = cx + m * 70 * s
+    d.ellipse([hx1 - 42 * s, cy - 40 * s, hx1 + 42 * s, cy + 40 * s], fill=hx("#2a5a8a"), outline=hx("#111111"), width=lw)
+    d.ellipse([hx1 - 20 * s, cy - 28 * s, hx1 + 5 * s, cy - 8 * s], fill=hx("#ffffff", 160))
+
+
+def mosca(d, cx, cy, s, t):
+    if s <= 0.02:
+        return
+    a = math.sin(t * 50) * 0.5 + 0.5
+    d.ellipse([cx - 18 * s, cy - 24 * s - 10 * a * s, cx + 6 * s, cy - 2 * s], fill=hx("#ffffff", 150))
+    d.ellipse([cx - 6 * s, cy - 24 * s - 10 * a * s, cx + 18 * s, cy - 2 * s], fill=hx("#ffffff", 150))
+    d.ellipse([cx - 14 * s, cy - 10 * s, cx + 14 * s, cy + 10 * s], fill=hx("#333333"), outline=hx("#111111"))
+    d.ellipse([cx + 8 * s, cy - 7 * s, cx + 20 * s, cy + 5 * s], fill=hx("#aa2222"))
+
+
+def esc_libelula_caza(d, t, dur, P, a):
+    """La libélula intercepta a la mosca: vuela hacia donde VA a estar."""
+    k = clamp((t - 0.3) / 2.0)
+    mx, my = lerp(W - 100, 560, k), 900 + math.sin(k * 6) * 60
+    if a.get("atrapa", True) and k >= 1:
+        lx, ly = 560 + 60, my
+    else:
+        px, py = lerp(W - 100, 560, min(1, k + 0.35)), 900
+        lx, ly = lerp(420, px, ease_out(k)), lerp(1500, py, ease_out(k))
+    if a.get("ruta", True):
+        fx, fy = 560, 900
+        for i in range(12):
+            q = i / 11
+            d.ellipse([lerp(420, fx, q) - 5, lerp(1500, fy, q) - 5, lerp(420, fx, q) + 5, lerp(1500, fy, q) + 5], fill=hx(P["dato"], 160))
+        d.ellipse([fx - 30, fy - 30, fx + 30, fy + 30], outline=hx(P["dato"]), width=5)
+    if not (a.get("atrapa", True) and k >= 1):
+        mosca(d, mx, my, 1.6, t)
+    libelula(d, lx, ly, 1.3, t, mira=1)
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1640), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_marcador_caza(d, t, dur, P, a):
+    """10 intentos por animal: verdes = atrapó, grises = falló."""
+    filas = a.get("filas", [["LIBÉLULA", 9], ["LEÓN", 3]])
+    for j, (nom, ok) in enumerate(filas):
+        y = 880 + j * 380
+        texto_centrado(d, W / 2, y - 120, nom, 60 * max(pop(t, 0.2 + j * 0.8), 0.01), "#ffffff", borde=6, color_borde="#111111")
+        for i in range(10):
+            s = pop(t, 0.4 + j * 0.8 + i * 0.06)
+            if s <= 0.02:
+                continue
+            x = 150 + i * 87
+            c = P["dato"] if i < ok else "#555555"
+            d.ellipse([x - 32 * s, y - 32 * s, x + 32 * s, y + 32 * s], fill=hx(c), outline=hx("#111111"), width=4)
+        if pop(t, 1.2 + j * 0.8) > 0.5:
+            texto_centrado(d, W / 2, y + 90, a.get("txts", ["MÁS DE 9 DE CADA 10", "UNOS 3 DE CADA 10"])[j], 46, P["dato"] if j == 0 else "#ff7a5a", borde=5, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_ojo_libelula(d, t, dur, P, a):
+    """Ojo compuesto: miles de lentecitos hexagonales."""
+    cx, cy, R = W / 2, 1100, 380
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=hx("#1f4d7a"), outline=hx("#111111"), width=8)
+    k = ease_out(clamp((t - 0.2) / 1.5))
+    r = 26
+    rows = int(2 * R / (r * 1.5))
+    for i in range(rows):
+        for j in range(int(2 * R / (r * 1.73)) + 1):
+            x = cx - R + j * r * 1.73 + (i % 2) * r * 0.86
+            y = cy - R + i * r * 1.5
+            if (x - cx) ** 2 + (y - cy) ** 2 > (R - 20) ** 2:
+                continue
+            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 > R * k:
+                continue
+            pts = [(x + r * 0.85 * math.cos(math.pi / 3 * q + math.pi / 6), y + r * 0.85 * math.sin(math.pi / 3 * q + math.pi / 6)) for q in range(6)]
+            d.polygon(pts, fill=hx("#3f86c4"), outline=hx("#9fd0ff"))
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1620), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+# ---------------------------------------------------------------- escenas: la bomba y el aire
+def esc_desierto_prueba(d, t, dur, P, a):
+    """Desierto de noche, torre de prueba y, si 'boom', destello y hongo genérico."""
+    d.rectangle([0, 0, W, 1400], fill=hx("#101428"))
+    estrellas(d)
+    d.rectangle([0, 1400, W, H], fill=hx("#8a6a44"))
+    for x in (180, 820):
+        d.polygon([(x - 60, 1400), (x, 1300), (x + 60, 1400)], fill=hx("#5d4a30"))
+    tx = W / 2
+    d.line([(tx - 60, 1400), (tx, 1000)], fill=hx("#999999"), width=6)
+    d.line([(tx + 60, 1400), (tx, 1000)], fill=hx("#999999"), width=6)
+    for i in range(6):
+        y = 1400 - i * 65
+        w = 60 * (1 - i / 6.2)
+        d.line([(tx - w, y), (tx + w, y)], fill=hx("#999999"), width=4)
+    d.rectangle([tx - 30, 970, tx + 30, 1010], fill=hx("#cccccc"), outline=hx("#111111"), width=3)
+    if a.get("boom"):
+        k = ease_out(clamp((t - 0.4) / 1.6))
+        if k > 0:
+            d.rectangle([0, 0, W, H], fill=hx("#ffffff", int(200 * (1 - k))))
+            r = 120 + 260 * k
+            cy = lerp(1000, 760, k)
+            d.rectangle([tx - 50 * k - 20, cy, tx + 50 * k + 20, 1400], fill=hx("#ff9a3a", 220))
+            d.ellipse([tx - r * 1.3, cy - r * 0.8, tx + r * 1.3, cy + r * 0.6], fill=hx("#ffb84a", 240), outline=hx("#ff6a1a"), width=6)
+            d.ellipse([tx - r * 0.8, cy - r * 0.5, tx + r * 0.8, cy + r * 0.3], fill=hx("#fff1a8", 230))
+    if a.get("fecha"):
+        texto_centrado(d, W / 2, 1600, a["fecha"], 80 * max(pop(t, 0.4), 0.01), P["dato"], borde=8, color_borde="#111111")
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_aire_arde(d, t, dur, P, a):
+    """Planeta con atmósfera; 'miedo': el aire se pone naranja; 'no': se apaga solo."""
+    cx, cy, R = W / 2, 1100, 330
+    modo = a.get("modo", "miedo")
+    k = ease_out(clamp((t - 0.4) / 1.5))
+    atm = "#5aa9ff"
+    if modo == "miedo":
+        atm = lerp_color("#5aa9ff", "#ff6a1a", k)
+    elif modo == "no":
+        atm = lerp_color("#ff6a1a", "#5aa9ff", k)
+    d.ellipse([cx - R - 60, cy - R - 60, cx + R + 60, cy + R + 60], fill=hx(atm, 120))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=hx("#1f5f8a"), outline=hx("#111111"), width=6)
+    d.polygon([(cx - 200, cy - 100), (cx - 60, cy - 220), (cx + 40, cy - 120), (cx - 60, cy + 40)], fill=hx("#3f7a4a"))
+    d.polygon([(cx + 80, cy + 20), (cx + 230, cy - 40), (cx + 200, cy + 180), (cx + 90, cy + 220)], fill=hx("#3f7a4a"))
+    if modo == "miedo" and k > 0.3:
+        for i in range(14):
+            ang = i / 14 * math.tau + t
+            r1 = R + 40 + 20 * math.sin(t * 6 + i)
+            d.polygon([(cx + math.cos(ang) * r1, cy + math.sin(ang) * r1), (cx + math.cos(ang + 0.12) * (r1 + 70 * k), cy + math.sin(ang + 0.12) * (r1 + 70 * k)), (cx + math.cos(ang + 0.24) * r1, cy + math.sin(ang + 0.24) * r1)], fill=hx("#ffb84a", 200))
+        texto_centrado(d, cx, cy + R + 140, "?", 160, P["dato"], borde=10, color_borde="#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1620), a["valor"], 76 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
+    if a.get("etiqueta"):
+        etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
+
+
+def esc_calculos(d, t, dur, P, a):
+    """Pizarra con cuentas y una balanza: calor que se pierde vs calor que se gana."""
+    d.rounded_rectangle([100, 700, W - 100, 1500], 20, fill=hx("#1e3a2a"), outline=hx("#6b4a2a"), width=18)
+    rnd = random.Random(5)
+    lineas = ["N + N → ?", "E = mc²", "T ≈ ...", "pierde > gana", "σT⁴", "∫ dE/dt"]
+    for i, l in enumerate(lineas):
+        if pop(t, 0.2 + i * 0.25) > 0.5:
+            texto_centrado(d, 300 + (i % 2) * 480, 800 + (i // 2) * 160, l, 52, "#e8f0e8")
+    if a.get("balanza"):
+        k = ease_out(clamp((t - 0.6) / 1.0))
+        cx, cy = W / 2, 1320
+        ang = 0.25 * k
+        x1, y1 = cx - 260 * math.cos(ang), cy - 260 * math.sin(ang)
+        x2, y2 = cx + 260 * math.cos(ang), cy + 260 * math.sin(ang)
+        d.line([(x1, y1), (x2, y2)], fill=hx("#ffffff"), width=8)
+        d.polygon([(cx - 30, cy + 60), (cx + 30, cy + 60), (cx, cy)], fill=hx("#ffffff"))
+        texto_centrado(d, x1, y1 + 60, "SE GANA", 40, "#ff9a3a", borde=4, color_borde="#111111")
+        texto_centrado(d, x2, y2 + 60, "SE PIERDE", 40, "#5aa9ff", borde=4, color_borde="#111111")
+    if a.get("valor"):
+        texto_centrado(d, W / 2, a.get("y_valor", 1620), a["valor"], 70 * max(pop(t, 0.5), 0.01), P["dato"], borde=8, color_borde="#111111", ancho_max=980)
     if a.get("etiqueta"):
         etiqueta(d, W / 2, a.get("y_etiqueta", 560), a["etiqueta"], pop(t, 0.3), fondo_c=P["dato"], tam=46, sub=a.get("sub"))
 

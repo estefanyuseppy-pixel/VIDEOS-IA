@@ -1,0 +1,141 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "¿Puede una bomba incendiar el aire? (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (¿puede una bomba nuclear incendiar el aire del planeta?). Guion, voz, gráficos y música originales. Hechos históricos: prueba Trinity, 16 de julio de 1945, desierto de Nuevo México (EE. UU.). Informe LA-602 'Ignition of the Atmosphere with Nuclear Bombs' (Konopinski, Marvin y Teller, Los Alamos, 1946; desclasificado en 1973): concluyó que la energía se pierde más rápido de lo que se produce, así que el aire no puede encenderse. Fuente: Physics Today, 'Manhattan Project astrophysics'; archivo FAS/LANL. Sin personas reales dibujadas; hongo y torre genéricos.",
+ "gancho": "¿Y SI ARDE EL AIRE?",
+ "paleta": {
+  "fondo": [
+   "#2a1a10",
+   "#0b0705"
+  ],
+  "fondo2": [
+   "#33200f",
+   "#0e0806"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "planeta?": "dato",
+  "México.": "dato",
+  "nitrógeno": "dato",
+  "genera.": "dato",
+  "ardió.": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "En mil novecientos cuarenta y cinco, unos científicos se hicieron una pregunta aterradora: ¿y si nuestra bomba incendia todo el aire del planeta?",
+  "Estaban a punto de probar la primera bomba atómica, en el desierto de Nuevo México.",
+  "Y algunos temían que el calor de la explosión fuera tan grande que hiciera arder el nitrógeno del aire.",
+  "Si eso pasaba, el fuego podría extenderse por toda la atmósfera.",
+  "Así que se pusieron a hacer cuentas.",
+  "Y la respuesta fue clara: el calor se escapa mucho más rápido de lo que se genera. El aire no puede encenderse así.",
+  "El dieciséis de julio de mil novecientos cuarenta y cinco hicieron la prueba. Y el aire, por supuesto, no ardió.",
+  "Años después, ese estudio se hizo público, y otros cálculos llegaron a la misma conclusión.",
+  "Fue una de las preguntas más peligrosas que la ciencia se ha hecho.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "aire_arde"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "desierto_prueba",
+   "etiqueta": "NUEVO MÉXICO, 1945"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "aire_arde",
+   "etiqueta": "¿Y SI ARDE EL AIRE?"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "aire_arde",
+   "etiqueta": "TODA LA ATMÓSFERA"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "calculos",
+   "etiqueta": "A HACER CUENTAS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "calculos",
+   "balanza": true,
+   "valor": "NO PUEDE ENCENDERSE",
+   "etiqueta": "LA RESPUESTA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "desierto_prueba",
+   "boom": true,
+   "fecha": "16 DE JULIO DE 1945",
+   "etiqueta": "LA PRUEBA"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "aire_arde",
+   "modo": "no",
+   "valor": "EL AIRE NO ARDIÓ",
+   "etiqueta": "MISMA CONCLUSIÓN"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "aire_arde",
+   "modo": "normal",
+   "etiqueta": "UNA PREGUNTA PELIGROSA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "tronco"
+  }
+ ],
+ "descripcion_tiktok": "En 1945 temían que una bomba incendiara TODO el aire 🔥🌍",
+ "hashtags": "#historia #ciencia #fisica #1945 #datoscuriosos #sabiasque #curiosidades",
+ "portada": {
+  "linea1": "¿Y SI ARDE",
+  "linea2": "EL AIRE?",
+  "escena": "aire_arde",
+  "args": {},
+  "etiqueta": "1945"
+ }
+}

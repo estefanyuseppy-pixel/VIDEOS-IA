@@ -1,0 +1,140 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué los cachalotes duermen parados (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué los cachalotes duermen parados). Guion, voz, gráficos y música originales. Fuente: Miller, Aoki, Rendell y Amano (2008), Current Biology 18(1): R21-R23, 'Stereotypical resting behavior of the sperm whale' (sensores con ventosa en 59 cachalotes; inmersiones de deriva en posición vertical cerca de la superficie, cerca del 7% del tiempo; los animales casi no reaccionaron a un barco hasta que los tocó; los autores proponen que podría ser sueño). Universidad de St Andrews, nota de prensa 2008.",
+ "gancho": "DUERMEN PARADOS",
+ "paleta": {
+  "fondo": [
+   "#0f2c4f",
+   "#04101e"
+  ],
+  "fondo2": [
+   "#12345a",
+   "#051222"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "parados.": "dato",
+  "vertical,": "dato",
+  "cachalotes": "dato",
+  "ciento": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "Esto no es un grupo de cachalotes muertos. Están durmiendo… parados.",
+  "Los cachalotes, las ballenas de cabeza cuadrada, a veces se quedan quietos en vertical, justo debajo de la superficie del mar.",
+  "Parecen columnas flotando.",
+  "Unos científicos les pusieron sensores con ventosas a cincuenta y nueve cachalotes en distintos mares.",
+  "Y vieron algo raro: de vez en cuando dejaban de nadar y se quedaban flotando quietos, en esta posición.",
+  "En un encuentro, un barco pasó junto a un grupo así y no reaccionaron… hasta que el barco los tocó sin querer.",
+  "Por eso los investigadores creen que en esos momentos están dormidos.",
+  "Y lo más sorprendente: pasaban así solo alrededor del siete por ciento del tiempo.",
+  "O sea, podrían ser de los mamíferos que menos duermen.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "cachalotes_parados",
+   "zzz": true
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "cachalotes_parados",
+   "etiqueta": "EN VERTICAL"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "cachalotes_parados",
+   "n": 5,
+   "etiqueta": "COMO COLUMNAS"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "sensor",
+   "etiqueta": "59 CACHALOTES CON SENSOR"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "sensor",
+   "etiqueta": "DE PRONTO, QUIETOS"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "cachalotes_parados",
+   "barco": true,
+   "etiqueta": "NI SE MOVIERON"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cachalotes_parados",
+   "zzz": true,
+   "etiqueta": "ESTÁN DORMIDOS"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "reloj_sueno",
+   "etiqueta": "SOLO UN POQUITO"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "reloj_sueno",
+   "txt": "DE LOS QUE MENOS DUERMEN",
+   "etiqueta": "CASI NADA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "cachalote_v"
+  }
+ ],
+ "descripcion_tiktok": "No están muertos: están durmiendo parados 🐋💤",
+ "hashtags": "#cachalote #ballenas #oceano #animales #datoscuriosos #sabiasque #naturaleza",
+ "portada": {
+  "linea1": "DUERMEN",
+  "linea2": "PARADOS",
+  "escena": "cachalotes_parados",
+  "args": {
+   "zzz": true
+  },
+  "etiqueta": "¿CACHALOTES?"
+ }
+}

@@ -33,3 +33,33 @@ Al publicar: activar "Contenido generado por IA".
 - descripcion_tiktok: ¿Por qué los osos polares no comen pingüinos? 🐻‍❄️🐧
 - hashtags: #osopolar #pinguinos #galapagos #datoscuriosos #animales
 - URL: (pendiente Netlify)
+
+## 2026-12-31 · bomba-aire-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: En 1945 temían que una bomba incendiara TODO el aire 🔥🌍
+- hashtags: #historia #ciencia #fisica #1945 #datoscuriosos #sabiasque #curiosidades
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · bomba-aire-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: ¿Una bomba puede incendiar el aire? 🔥🌍
+- hashtags: #historia #ciencia #fisica #datoscuriosos #1945
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · cachalotes-parados-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: No están muertos: están durmiendo parados 🐋💤
+- hashtags: #cachalote #ballenas #oceano #animales #datoscuriosos #sabiasque #naturaleza
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · cachalotes-parados-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: Los cachalotes duermen parados 🐋💤
+- hashtags: #cachalote #ballenas #oceano #datoscuriosos #animales
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · libelula-cazadora-video-1.mp4 · estado: esperando sí
+- descripcion_tiktok: El mejor cazador del mundo no es el león 🦁… es la libélula
+- hashtags: #libelula #insectos #animales #naturaleza #datoscuriosos #sabiasque #ciencia
+- URL: (pendiente Netlify)
+
+## 2026-12-31 · libelula-cazadora-video-2.mp4 · estado: esperando sí
+- descripcion_tiktok: ¿Quién caza mejor: un león o una libélula? 🦁🪰
+- hashtags: #libelula #animales #insectos #datoscuriosos #naturaleza
+- URL: (pendiente Netlify)

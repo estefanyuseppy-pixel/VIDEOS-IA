@@ -1,0 +1,148 @@
+{
+ "voz": "es-MX-JorgeNeural",
+ "velocidad": "+6%",
+ "gancho_dur": 2.4,
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "arriba",
+ "palabras_sub": 4,
+ "portada_t": 1.5,
+ "titulo": "Por qué la libélula caza mejor que un león (réplica mejorada)",
+ "referencia": "Tema de @dateunshortxtra (por qué una libélula caza mejor que un león). Guion, voz, gráficos y música originales. Fuentes: Combes et al. (2012-2013), Harvard / Integrative and Comparative Biology (éxito de captura de libélulas de hasta 95-97% en experimentos); Mischiati et al. (2015), Nature (las libélulas interceptan: vuelan hacia donde va a estar la presa); Live Science, 'Which animal is the best hunter?' (leones: éxito aproximado de 1 de cada 4 a 3 de cada 10 cacerías, según estudios). Cifras presentadas como aproximadas.",
+ "gancho": "MEJOR QUE UN LEÓN",
+ "paleta": {
+  "fondo": [
+   "#0f3a2c",
+   "#04120c"
+  ],
+  "fondo2": [
+   "#12452f",
+   "#05150e"
+  ],
+  "dato": "#c8f53b",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "insecto.": "dato",
+  "diez": "dato",
+  "tres": "dato",
+  "punto": "dato"
+ },
+ "audio": {
+  "bpm": 94,
+  "tono": -3,
+  "vol_musica": 0.42,
+  "vol_fx": 0.45
+ },
+ "guion": [
+  "El cazador más efectivo del mundo no es el león. Es este insecto.",
+  "La libélula.",
+  "En experimentos, las libélulas atraparon a su presa en más de nueve de cada diez intentos.",
+  "Un león, en cambio, logra cazar más o menos en tres de cada diez, según varios estudios.",
+  "¿Su secreto? No persigue a la presa por detrás, como haría un perro.",
+  "Calcula hacia dónde va a moverse la mosca, y vuela directo a ese punto para cortarle el paso.",
+  "Para eso tiene ojos enormes, hechos de miles de lentes diminutos, que ven casi todo a su alrededor.",
+  "Y cuatro alas que mueve por separado, así puede frenar, girar o quedarse quieta en el aire.",
+  "Pequeña, pero letal.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "marcador_caza"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "libelula_caza",
+   "ruta": false,
+   "etiqueta": "LA LIBÉLULA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "marcador_caza",
+   "filas": [
+    [
+     "LIBÉLULA",
+     9
+    ]
+   ],
+   "txts": [
+    "MÁS DE 9 DE CADA 10"
+   ],
+   "etiqueta": "CASI NUNCA FALLA"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "marcador_caza",
+   "etiqueta": "EL LEÓN FALLA MÁS"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "libelula_caza",
+   "ruta": false,
+   "atrapa": false,
+   "etiqueta": "¿SU SECRETO?"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "libelula_caza",
+   "etiqueta": "LE CORTA EL PASO"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "ojo_libelula",
+   "valor": "MILES DE LENTES",
+   "etiqueta": "OJOS GIGANTES"
+  },
+  {
+   "frases": [
+    7
+   ],
+   "tipo": "libelula_caza",
+   "ruta": false,
+   "etiqueta": "4 ALAS INDEPENDIENTES"
+  },
+  {
+   "frases": [
+    8
+   ],
+   "tipo": "libelula_caza",
+   "valor": "PEQUEÑA, PERO LETAL",
+   "etiqueta": "LA MEJOR CAZADORA"
+  },
+  {
+   "frases": [
+    9
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "libelula"
+  }
+ ],
+ "descripcion_tiktok": "El mejor cazador del mundo no es el león 🦁… es la libélula",
+ "hashtags": "#libelula #insectos #animales #naturaleza #datoscuriosos #sabiasque #ciencia",
+ "portada": {
+  "linea1": "MEJOR QUE",
+  "linea2": "UN LEÓN",
+  "escena": "marcador_caza",
+  "args": {},
+  "etiqueta": "LA LIBÉLULA"
+ }
+}

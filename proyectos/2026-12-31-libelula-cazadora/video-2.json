@@ -1,0 +1,113 @@
+{
+ "voz": "es-MX-DaliaNeural",
+ "velocidad": "+8%",
+ "aviso_ia": "Voz y animación hechas con IA",
+ "estilo_sub": "centro",
+ "palabras_sub": 2,
+ "inicio_voz": 0.1,
+ "portada_t": 1.0,
+ "titulo": "La libélula cazadora (versión alternativa)",
+ "referencia": "Tema de @dateunshortxtra (por qué una libélula caza mejor que un león). Guion, voz, gráficos y música originales. Fuentes: Combes et al. (2012-2013), Harvard / Integrative and Comparative Biology (éxito de captura de libélulas de hasta 95-97% en experimentos); Mischiati et al. (2015), Nature (las libélulas interceptan: vuelan hacia donde va a estar la presa); Live Science, 'Which animal is the best hunter?' (leones: éxito aproximado de 1 de cada 4 a 3 de cada 10 cacerías, según estudios). Cifras presentadas como aproximadas.",
+ "paleta": {
+  "fondo": [
+   "#0f3a2c",
+   "#04120c"
+  ],
+  "fondo2": [
+   "#12452f",
+   "#05150e"
+  ],
+  "dato": "#ffcc00",
+  "rojo": "#ff4a3d",
+  "texto": "#ffffff",
+  "gris": "#9aa3c0",
+  "bacteria": "#7ed957",
+  "plastico": "#7fd3ff"
+ },
+ "resaltar": {
+  "libélula?": "dato",
+  "diez.": "dato",
+  "paso.": "dato"
+ },
+ "audio": {
+  "bpm": 118,
+  "tono": -1,
+  "vol_musica": 0.5,
+  "vol_fx": 0.6
+ },
+ "guion": [
+  "¿Qué caza mejor: un león o una libélula?",
+  "La libélula. En experimentos atrapó a su presa en más de nueve de cada diez intentos. Un león, en unos tres de cada diez.",
+  "Su truco: no persigue a la mosca, calcula hacia dónde va y le corta el paso.",
+  "Tiene ojos de miles de lentes que ven casi todo a su alrededor.",
+  "Y cuatro alas que mueve por separado, para frenar o girar en el aire.",
+  "Pequeña, pero letal.",
+  "¿Lo sabías? Comenta."
+ ],
+ "escenas": [
+  {
+   "frases": [
+    0
+   ],
+   "tipo": "marcador_caza",
+   "etiqueta": "¿QUIÉN CAZA MEJOR?"
+  },
+  {
+   "frases": [
+    1
+   ],
+   "tipo": "marcador_caza",
+   "etiqueta": "GANA LA LIBÉLULA"
+  },
+  {
+   "frases": [
+    2
+   ],
+   "tipo": "libelula_caza",
+   "etiqueta": "LE CORTA EL PASO"
+  },
+  {
+   "frases": [
+    3
+   ],
+   "tipo": "ojo_libelula",
+   "valor": "MILES DE LENTES",
+   "y_valor": 1440,
+   "etiqueta": "OJOS GIGANTES"
+  },
+  {
+   "frases": [
+    4
+   ],
+   "tipo": "libelula_caza",
+   "ruta": false,
+   "etiqueta": "4 ALAS INDEPENDIENTES"
+  },
+  {
+   "frases": [
+    5
+   ],
+   "tipo": "libelula_caza",
+   "valor": "PEQUEÑA, PERO LETAL",
+   "y_valor": 1440,
+   "etiqueta": "LA MEJOR CAZADORA"
+  },
+  {
+   "frases": [
+    6
+   ],
+   "tipo": "cta",
+   "texto": "¿SABÍAS?",
+   "personaje": "libelula"
+  }
+ ],
+ "descripcion_tiktok": "¿Quién caza mejor: un león o una libélula? 🦁🪰",
+ "hashtags": "#libelula #animales #insectos #datoscuriosos #naturaleza",
+ "portada": {
+  "linea1": "LEÓN VS.",
+  "linea2": "LIBÉLULA",
+  "escena": "marcador_caza",
+  "args": {},
+  "etiqueta": "¿QUIÉN GANA?"
+ }
+}
