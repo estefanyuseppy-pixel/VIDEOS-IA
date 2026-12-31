@@ -39,58 +39,9 @@ button:disabled{opacity:.6}
 <script>
 {
 const DIAS=[
- {dia:"31 dic (nuevos de hoy)",videos:[
-  ["cachalotes-parados-video-1.mp4","Los cachalotes duermen parados · versión 1"],
-  ["cachalotes-parados-video-2.mp4","Los cachalotes duermen parados · versión 2"],
-  ["libelula-cazadora-video-1.mp4","La libélula caza mejor que un león · versión 1"],
-  ["libelula-cazadora-video-2.mp4","La libélula caza mejor que un león · versión 2"],
-  ["bomba-aire-video-1.mp4","¿Una bomba puede incendiar el aire? · versión 1"],
-  ["bomba-aire-video-2.mp4","¿Una bomba puede incendiar el aire? · versión 2"]]},
- {dia:"30 dic",videos:[
-  ["osos-pinguinos-video-1.mp4","Por qué los osos polares no comen pingüinos · versión 1"],
-  ["osos-pinguinos-video-2.mp4","Por qué los osos polares no comen pingüinos · versión 2"],
-  ["agua-fuego-video-1.mp4","Por qué el agua apaga el fuego · versión 1"],
-  ["agua-fuego-video-2.mp4","Por qué el agua apaga el fuego · versión 2"],
-  ["maiz-origen-video-1.mp4","Por qué el maíz no se parece a su antepasado · versión 1"],
-  ["maiz-origen-video-2.mp4","Por qué el maíz no se parece a su antepasado · versión 2"]]},
- {dia:"29 dic",videos:[
-  ["ballena-azul-tamano-video-1.mp4","Por qué ningún animal ha sido más grande que la ballena azul · versión 1"],
-  ["ballena-azul-tamano-video-2.mp4","Por qué ningún animal ha sido más grande que la ballena azul · versión 2"],
-  ["pajaros-cables-video-1.mp4","Por qué los pájaros no se electrocutan · versión 1"],
-  ["pajaros-cables-video-2.mp4","Por qué los pájaros no se electrocutan · versión 2"],
-  ["tiburon-blanco-nacer-video-1.mp4","Nadie ha visto nacer a un tiburón blanco · versión 1"],
-  ["tiburon-blanco-nacer-video-2.mp4","Nadie ha visto nacer a un tiburón blanco · versión 2"]]},
- {dia:"28 dic",videos:[
-  ["pez-profundo-video-1.mp4","Por qué ningún pez vive más abajo de 8.400 m · versión 1"],
-  ["pez-profundo-video-2.mp4","Por qué ningún pez vive más abajo de 8.400 m · versión 2"],
-  ["tiburon-groenlandia-video-1.mp4","El tiburón que vive siglos · versión 1"],
-  ["tiburon-groenlandia-video-2.mp4","El tiburón que vive siglos · versión 2"],
-  ["cola-humana-video-1.mp4","Por qué los humanos perdimos la cola · versión 1"],
-  ["cola-humana-video-2.mp4","Por qué los humanos perdimos la cola · versión 2"]]},
- {dia:"27 dic",videos:[
-  ["madera-derrite-video-1.mp4","Por qué la madera no se derrite · versión 1"],
-  ["madera-derrite-video-2.mp4","Por qué la madera no se derrite · versión 2"],
-  ["camaron-pistola-video-1.mp4","El camarón pistola · versión 1"],
-  ["camaron-pistola-video-2.mp4","El camarón pistola · versión 2"],
-  ["salida-africa-video-1.mp4","Por qué todos venimos de África · versión 1"],
-  ["salida-africa-video-2.mp4","Por qué todos venimos de África · versión 2"]]},
- {dia:"26 dic",videos:[
-  ["hormiga-caida-video-1.mp4","Por qué casi ninguna caída mata a una hormiga · versión 1"],
-  ["hormiga-caida-video-2.mp4","Por qué casi ninguna caída mata a una hormiga · versión 2"],
-  ["pinguino-pies-video-1.mp4","Por qué no se congelan los pies del pingüino · versión 1"],
-  ["pinguino-pies-video-2.mp4","Por qué no se congelan los pies del pingüino · versión 2"],
-  ["ballena-gris-video-1.mp4","La ballena gris que volvió al Atlántico · versión 1"],
-  ["ballena-gris-video-2.mp4","La ballena gris que volvió al Atlántico · versión 2"]]},
- {dia:"25 dic",videos:[
-  ["calamar-volador-video-1.mp4","El calamar que vuela · versión 1"],
-  ["calamar-volador-video-2.mp4","El calamar que vuela · versión 2"],
-  ["rana-congelada-video-1.mp4","La rana que se congela y revive · versión 1"],
-  ["rana-congelada-video-2.mp4","La rana que se congela y revive · versión 2"],
-  ["amazonas-puentes-video-1.mp4","¿Por qué el Amazonas no tiene puentes? · versión 1"],
-  ["amazonas-puentes-video-2.mp4","¿Por qué el Amazonas no tiene puentes? · versión 2"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");
+document.getElementById("lista").innerHTML=DIAS.length?"":"<p>Ya descargaste todo. Los videos nuevos aparecerán aquí cada mañana.</p>";if(DIAS.length)document.getElementById("lista").innerHTML=DIAS.map(d=>`<h2>Videos del ${esc(d.dia)}</h2><div class="grid">`+d.videos.map(([f,t])=>`<article><video src="videos/${esc(f)}" controls playsinline preload="metadata"></video><h3>${esc(t)}</h3><button data-f="${esc(f)}">Descargar</button><div class="st"></div></article>`).join("")+`</div>`).join("");
 let dl=null;
 const aviso=m=>{const a=document.getElementById("aviso");a.textContent=m;a.style.display="block"};
 (window.claude?.use?.("downloads")??Promise.resolve(null)).then(x=>{dl=x;if(!dl)aviso("Desde aquí no se puede descargar. Abre esta página en la app de Claude o en claude.ai con tu cuenta.")});
