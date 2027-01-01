@@ -59,3 +59,9 @@ Nunca inventar datos ni dar un video por listo si no se exportó.
 - Agrega los 6 videos del día a `entregas/cola-publicar.md` (descripción TikTok, hashtags, estado "esperando sí").
 - Cuando exista el sitio de Netlify (clave guardada en Network secrets para api.netlify.com), sube los mp4 y anota la URL pública de cada uno.
 - En el resumen del día, pídele a Giuseppe un solo "sí" por video. NO publiques nada en TikTok sin ese sí.
+
+## Cambio pedido por Giuseppe (31 dic): aprobar temas antes de producir
+- Después de investigar, NO produzcas los videos de inmediato: mándale a Giuseppe la lista de
+  temas candidatos (ya filtrados) con una línea de qué trata cada uno y sus vistas.
+- Espera su aprobación ("apruebo X, Y, Z") y recién entonces verifica datos, escribe guiones,
+  renderiza, empaqueta y sube a la página.
