@@ -65,3 +65,18 @@ Nunca inventar datos ni dar un video por listo si no se exportó.
   temas candidatos (ya filtrados) con una línea de qué trata cada uno y sus vistas.
 - Espera su aprobación ("apruebo X, Y, Z") y recién entonces verifica datos, escribe guiones,
   renderiza, empaqueta y sube a la página.
+
+
+## MODO 5 DIARIOS (desde 1 ene 2027, reemplaza lo de arriba)
+Cada día 5:41 am (Ecuador), solo si la semana en `investigacion/temas-semana-*.md` está `aprobada`:
+1. Toma los 5 temas de HOY. Verifica datos con WebSearch (si un dato no se confirma, cambia el
+   tema por otro de la lista o recórtalo; nunca inventes).
+2. Un guion por tema (formato v1: voz Jorge o Dalia alternando, subtítulos arriba, 40-60 s, gancho en 2 s).
+3. Renderiza con `scripts/animado.py`, revisa hojas de contacto y corrige.
+4. Copias ligeras en `descargas/videos/`, súbelas al sitio público con
+   `python3 scripts/netlify_subir.py descargas/videos/<los 5>.mp4` y agrégalas a la página de descargas.
+5. En `entregas/cola-publicar.md` agrega una sección `# FECHA` con los 5 videos asignados a los
+   horarios 7:17, 12:17, 15:17, 19:17 y 21:17 (archivo, URL, descripción TikTok + hashtags),
+   estado `aprobado (semana FECHA)`.
+6. Actualiza temas-usados.txt, commit y push. Mensaje de 2 líneas a Giuseppe con los 5 temas de hoy.
+Si la semana no está aprobada, no produzcas nada: una línea recordando que escriba "aprobado".

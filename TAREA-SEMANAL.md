@@ -1,25 +1,18 @@
-# Tarea SEMANAL (modo semanal, pedido por Giuseppe el 1 ene 2027)
+# Tarea SEMANAL: lista de temas (domingo 5:41 am Ecuador)
 
-Corre cada DOMINGO 5:41 am (Ecuador). Reemplaza a la tarea diaria de 6 videos.
+Desde el 1 ene 2027 Giuseppe quiere **5 videos diarios** publicados en buenas horas.
+El domingo NO se hacen videos: se arma la lista de temas de la semana.
 
-1. `git pull`, luego `pip3 install -q --break-system-packages edge-tts yt-dlp`.
-2. `python3 scripts/investigar.py FECHA` (FECHA = hoy en Ecuador). Revisa también
-   `investigacion/resultados.md` y la sección "Métricas" de `entregas/cola-publicar.md`:
-   si algún video publicado anduvo mucho mejor, haz 1-2 temas parecidos (rehacer lo que funcionó).
-3. Elige 7 temas nuevos que pasen el filtro editorial de CLAUDE.md (mezcla: ciencia/curiosidad,
-   animales, historia o misterio verificable). Nada de crímenes con menores, rumores, política,
-   personas reales dibujadas. Leyendas solo como "cuenta la leyenda".
-4. Verifica los datos de cada tema con WebSearch y anota las fuentes en el `referencia` del JSON.
-5. Escribe 1 guion por tema (formato v1: voz Jorge, subtítulos arriba, 45-65 s) y arma los 7 videos
-   con `scripts/animado.py` (escenas nuevas `esc_` si hacen falta). Revisa las hojas de contacto y corrige.
-6. Empaqueta con `scripts/empaquetar.py FECHA semana <temas...>`, haz copias ligeras en
-   `descargas/videos/`, agrégalas a la página de descargas (slug 482dc227-ccc0-474b-baa9-ea56cde9d269) y súbelas al sitio público con `python3 scripts/netlify_subir.py descargas/videos/<nuevos>.mp4`.
-7. En `entregas/cola-publicar.md` agrega una sección `# Semana del FECHA · estado: esperando "aprobado"`
-   con los 7 videos asignados a Lun…Dom (archivo, descripción TikTok, hashtags, URL pendiente).
-8. Commit y push.
-9. Mensaje corto a Giuseppe: los 7 temas con el día que sale cada uno, enlace de la página, y
-   "Si te gustan, escribe **aprobado**".
+1. `git pull`, `pip3 install -q --break-system-packages edge-tts yt-dlp`.
+2. `python3 scripts/investigar.py FECHA`; revisa la sección "Métricas" de `entregas/cola-publicar.md`
+   y mete temas parecidos a los que mejor funcionaron.
+3. Arma 35 temas (5 por día, lunes a domingo) que pasen el filtro editorial de CLAUDE.md,
+   mezclando ciencia/curiosidad, animales, historia y misterio verificable. Sin repetir
+   `investigacion/temas-usados.txt`.
+4. Guárdalos en `investigacion/temas-semana-FECHA.md` con día, una línea de qué trata y fuente probable.
+   Estado arriba: `estado: esperando "aprobado"`.
+5. Commit y push. Mensaje corto a Giuseppe con la lista agrupada por día y:
+   "Si te gustan, escribe **aprobado** (o dime cuáles cambio)".
 
-Cuando Giuseppe escriba "aprobado" (en el chat, no por un mensaje automático): cambia el estado
-de esa semana a `aprobada (fecha)` en cola-publicar.md, commit y push. Eso autoriza la
-publicación diaria de ESA semana solamente.
+Cuando Giuseppe escriba "aprobado" en el chat (no un mensaje automático): cambia el estado a
+`aprobada (fecha)`, commit y push. Eso autoriza producir Y publicar los videos de esa semana.
