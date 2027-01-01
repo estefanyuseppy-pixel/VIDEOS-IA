@@ -43,11 +43,9 @@ El plan detallado por fases está en `PLAN.md`.
 - **Voz (decisión de Giuseppe, 14 dic 2026):** usar la voz gratuita (edge-tts, voces
   neuronales de Microsoft: es-MX-JorgeNeural hombre, es-MX-DaliaNeural mujer). No usar
   ElevenLabs por ahora. El programa ya lo soporta si algún día cambia (`VOZ_MOTOR=elevenlabs`).
-- No publicar nada sin que Giuseppe lo haya aprobado, hasta que él diga lo contrario.
-- **Zips sin confirmar (pedido de Giuseppe, 15 dic 2026):** Claude no puede ver si un zip se descargó.
-  Cada zip enviado queda en `entregas/pendientes.md` hasta que él escriba que lo bajó. Al entregarlo,
-  recordarle que lo descargue. Tareas programadas (Ecuador): 8:29 am le recuerda descargarlo y
-  3:17 pm le pregunta si ya lo descargó; ambas lo reenvían si sigue pendiente.
+- No publicar nada sin que Giuseppe lo haya aprobado. Desde el 1 ene 2027: él aprueba la lista semanal de 35 temas escribiendo "aprobado" y eso autoriza producir y publicar 5 videos diarios en TikTok (VYRAL) a las 7:17, 12:17, 15:17, 19:17 y 21:17 (ver TAREA-SEMANAL.md, TAREA-DIARIA.md, PUBLICAR-DIARIO.md).
+- **Mensajes (pedido de Giuseppe, 1 ene 2027):** no mandarle recordatorios ni avisos de rutina. Solo escribirle para pedir la aprobación semanal, o si algo falla.
+- (Hasta el 1 ene 2027 había recordatorios de descarga a las 8:29 y 3:17; Giuseppe pidió quitarlos y están apagados.)
 
 ## Cuentas de referencia (TikTok)
 - https://www.tiktok.com/@red.fits
