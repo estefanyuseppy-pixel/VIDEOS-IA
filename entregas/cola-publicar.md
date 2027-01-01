@@ -74,7 +74,7 @@ Al publicar: activar "Contenido generado por IA".
 - hashtags: #diamante #ciencia #datoscuriosos #fisica #curiosidades
 - URL: https://video-viral-ia-giuseppe.netlify.app/v/diamante-martillo-video-2.mp4
 
-## 2026-12-31 · hormiga-sola-video-1.mp4 · estado: esperando sí
+## 2026-12-31 · hormiga-sola-video-1.mp4 · estado: publicado (1 ene 2027, prueba pedida por Giuseppe; TikTok no devolvió id)
 - descripcion_tiktok: Cuando una hormiga va a morir, se va sola del hormiguero 🐜💔
 - hashtags: #hormigas #insectos #animales #naturaleza #datoscuriosos #sabiasque #ciencia
 - URL: https://video-viral-ia-giuseppe.netlify.app/v/hormiga-sola-video-1.mp4

@@ -17,3 +17,7 @@ Corre 5 veces al día: 7:17, 12:17, 15:17, 19:17 y 21:17 (Ecuador). En cada corr
 6. Si hay videos publicados hace 2+ días, lee sus vistas con Windsor (tiktok_organic, get_data)
    y anótalas en la sección "Métricas" de cola-publicar.md (sirve para rehacer lo que funciona).
 7. Commit y push. Mensaje a Giuseppe de 1 línea: qué se publicó. Si falla, dilo en simple.
+
+Nota (1 ene 2027): el equipo de Netlify tenía la protección "login del equipo" activada y Windsor
+recibía 401. Se apagó por API (`sso_login: false` en el sitio). Si vuelve a salir 401, revisa eso.
+La primera publicación de prueba (hormiga-sola-video-1) salió bien.
