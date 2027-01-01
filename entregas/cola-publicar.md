@@ -1,6 +1,6 @@
 # Cola para publicar en TikTok (VYRAL)
 
-Cada video espera el "sí" de Giuseppe para ESE video antes de publicarse.
+MODO SEMANAL (desde 1 ene 2027): cada domingo se arman 7 videos; Giuseppe escribe "aprobado" una vez y se publica 1 por día (ver PUBLICAR-DIARIO.md). Los videos de abajo, de antes del modo semanal, quedan como reserva: solo se publican si Giuseppe los aprueba.
 URL pública: pendiente (falta la clave de Netlify; luego será https://video-viral-ia.netlify.app/videos/<archivo>).
 Al publicar: activar "Contenido generado por IA".
 
@@ -93,3 +93,7 @@ Al publicar: activar "Contenido generado por IA".
 - descripcion_tiktok: Nadie lo notó en más de 2 años 📺 Historia real
 - hashtags: #historiareal #reflexion #soledad #historias #londres
 - URL: (pendiente Netlify)
+
+
+## Métricas
+(vistas de los videos publicados, se llena sola)
