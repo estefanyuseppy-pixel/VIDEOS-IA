@@ -13,7 +13,7 @@ Corre cada DOMINGO 5:41 am (Ecuador). Reemplaza a la tarea diaria de 6 videos.
 5. Escribe 1 guion por tema (formato v1: voz Jorge, subtítulos arriba, 45-65 s) y arma los 7 videos
    con `scripts/animado.py` (escenas nuevas `esc_` si hacen falta). Revisa las hojas de contacto y corrige.
 6. Empaqueta con `scripts/empaquetar.py FECHA semana <temas...>`, haz copias ligeras en
-   `descargas/videos/`, agrégalas a la página de descargas (slug 482dc227-ccc0-474b-baa9-ea56cde9d269).
+   `descargas/videos/`, agrégalas a la página de descargas (slug 482dc227-ccc0-474b-baa9-ea56cde9d269) y súbelas al sitio público con `python3 scripts/netlify_subir.py descargas/videos/<nuevos>.mp4`.
 7. En `entregas/cola-publicar.md` agrega una sección `# Semana del FECHA · estado: esperando "aprobado"`
    con los 7 videos asignados a Lun…Dom (archivo, descripción TikTok, hashtags, URL pendiente).
 8. Commit y push.

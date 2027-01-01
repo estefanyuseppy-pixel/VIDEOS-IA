@@ -7,7 +7,7 @@ Corre todos los días a las 6:47 pm (Ecuador).
    escriba "aprobado" si le gustan los videos de la semana.
 2. Toma el video asignado a HOY. Si ya está marcado `publicado`, no hagas nada.
 3. URL pública: si el sitio de Netlify existe (clave en Network secrets para api.netlify.com),
-   sube el mp4 y anota la URL directa. Si Netlify no responde / no hay clave, NO publiques:
+   sube el mp4 con `python3 scripts/netlify_subir.py <mp4>` (sitio video-viral-ia-giuseppe) y anota la URL directa. Si Netlify no responde / no hay clave, NO publiques:
    avísale en 2 líneas que hoy toca el video X, que lo baje de la página y lo suba él
    (con "Contenido generado por IA" activado), y que falta la clave de Netlify para hacerlo solo.
 4. Con URL lista: publica con Windsor `tiktok_organic_create_video_post` en la cuenta VYRAL,

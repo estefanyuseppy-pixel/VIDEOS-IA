@@ -15,8 +15,8 @@ verificado para la app de TikTok de Windsor.
 
 Mis videos están en este sitio, con un enlace público directo a cada archivo .mp4:
 
-- Dominio: `https://[NOMBRE-DEL-SITIO].netlify.app`
-- Ejemplo de video: `https://[NOMBRE-DEL-SITIO].netlify.app/videos/[video].mp4`
+- Dominio: `https://video-viral-ia-giuseppe.netlify.app`
+- Ejemplo de video: `https://video-viral-ia-giuseppe.netlify.app/v/hormiga-sola-video-1.mp4`
 
 ¿Pueden agregar este dominio (o el prefijo de URL) a los verificados de su app de TikTok?
 Si no aceptan subdominios de netlify.app, ¿qué opción me recomiendan (por ejemplo, un
@@ -39,8 +39,8 @@ verified for Windsor's TikTok app.
 
 My videos are hosted here, each with a direct public .mp4 link:
 
-- Domain: `https://[SITE-NAME].netlify.app`
-- Sample video: `https://[SITE-NAME].netlify.app/videos/[video].mp4`
+- Domain: `https://video-viral-ia-giuseppe.netlify.app`
+- Sample video: `https://video-viral-ia-giuseppe.netlify.app/v/hormiga-sola-video-1.mp4`
 
 Could you add this domain (or URL prefix) to your TikTok app's verified domains? If
 netlify.app subdomains can't be verified, what do you recommend instead (e.g. a custom
